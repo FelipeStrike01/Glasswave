@@ -176,6 +176,8 @@ function command(cmd) {
 function start() {
   settings = require("./settings/settings")({
     track: () => latest,
+    library: () => dock?.library() || [],
+    spotlight: () => dock?.openPanel("search"),
     change: applySettings,
     command,
   });
@@ -276,11 +278,28 @@ function start() {
         } else command(id);
       },
       settings.payload,
+      (rows) => emit("widgets", rows),
     );
+  pill.webContents.on("did-finish-load", () => dock?.refreshWidgets());
   connect();
 }
 ipcMain.on("system", (e, cmd, value) => {
   if (e.sender !== pill?.webContents || typeof cmd !== "string") return;
+  if (cmd === "editWidgets") {
+    toLine();
+    settings.editWidgets();
+    return;
+  }
+  if (cmd === "spotlight" || cmd === "mixer") {
+    toLine();
+    dock?.openPanel(cmd === "mixer" ? "mixer" : "search");
+    return;
+  }
+  if (cmd === "widget" && typeof value === "string") {
+    toLine();
+    dock?.widget(value);
+    return;
+  }
   if (cmd === "controls") {
     locked = false;
     setOpen(true);

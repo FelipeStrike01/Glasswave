@@ -1,6 +1,7 @@
 function createCenter() {
   const call = window.glass.system;
-  let visible = false,
+  let page = 0,
+    visible = false,
     details = false,
     pin = false,
     latest = {},
@@ -8,7 +9,7 @@ function createCenter() {
     errorTimer,
     hovered = "";
   function expand(on) {
-    details = on && visible;
+    details = on && page === 1;
     $("all").inert = !details;
     $("expand").setAttribute("aria-expanded", String(details));
     motion.details.target = +details;
@@ -17,14 +18,18 @@ function createCenter() {
     animate();
   }
   function show(value) {
-    if (value === visible) return;
-    visible = value;
-    if (!value && details) expand(false);
-    motion.panel.target = Number(value);
-    $("center").inert = !value;
-    $("player").inert = value;
-    $("dots").classList.toggle("second", value);
-    call("watch", value);
+    const next = Number(value);
+    if (next === page) return;
+    page = next;
+    visible = page !== 0;
+    if (page !== 1 && details) expand(false);
+    motion.panel.target = page;
+    ["player", "center", "today"].forEach((name, i) => {
+      $(name).inert = page !== i;
+      $("dots").children[i].setAttribute("aria-pressed", String(page === i));
+    });
+    if (visible) focusTime();
+    call("watch", visible);
     animate();
   }
   function back() {
@@ -36,7 +41,56 @@ function createCenter() {
     show(true);
   };
   $("toCenter").onclick = () => show(true);
+  $("toToday").onclick = () => show(2);
   window.glass.onControls?.(show);
+  for (const [id, cmd] of Object.entries({
+    findApp: "spotlight",
+    mixApp: "mixer",
+    focusApp: "focus",
+    editToday: "editWidgets",
+  }))
+    $(id).onclick = () => call(cmd);
+  function widgets(items) {
+    const root = $("widgets");
+    root.replaceChildren();
+    if (!items.length) {
+      const add = document.createElement("button");
+      add.innerHTML =
+        "<b>＋</b><strong>Adicionar widgets</strong><small>Escolha seus aplicativos em Preferências</small>";
+      add.className = "addWidget";
+      add.onclick = () => call("editWidgets");
+      root.append(add);
+    }
+    for (const item of items) {
+      const b = document.createElement("button"),
+        img = new Image(),
+        name = document.createElement("strong"),
+        status = document.createElement("small");
+      img.alt = "";
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = "../dock/app.svg";
+      };
+      img.src = item.icon || "../dock/app.svg";
+      name.textContent = item.name;
+      b.title = item.id;
+      b.disabled = !item.available;
+      status.textContent = !item.available
+        ? "Indisponível"
+        : item.action === "audio"
+          ? "Mixer"
+          : item.action === "launch"
+            ? "Iniciar"
+            : item.count
+              ? item.count + " janela" + (item.count > 1 ? "s" : "")
+              : "Abrir";
+      b.append(img, name, status);
+      b.onclick = () => call("widget", item.id);
+      root.append(b);
+    }
+  }
+  widgets([]);
+  window.glass.onWidgets?.(widgets);
   $("back").onclick =
     $("toMusic").onclick =
     $("toPlayer").onclick =
@@ -60,7 +114,7 @@ function createCenter() {
       stamp = e.timeStamp;
       amount += e.deltaY * (e.deltaMode ? 24 : 1);
       if (Math.abs(amount) < 14) return;
-      show(prefs.flip ? amount < 0 : amount > 0);
+      show(clamp(page + Math.sign(amount) * (prefs.flip ? -1 : 1), 0, 2));
       amount = 0;
     },
     { passive: false },
@@ -71,8 +125,12 @@ function createCenter() {
       d = clamp(motion.details.value);
     a.transform = "translate3d(0," + -548 * p + "px,0)";
     a.opacity = (1 - smooth(0.53, 1, p)) * (visible ? smooth(0.32, 0.9, f) : 1);
-    b.opacity = smooth(0, 0.53, p) * smooth(0.38, 0.94, f);
-    b.transform = "translate3d(0," + 548 * (1 - p) + "px,0)";
+    const t = $("today").style;
+    t.opacity = smooth(1.1, 1.82, p) * smooth(0.38, 0.94, f);
+    t.transform = "translate3d(0," + 548 * (2 - p) + "px,0)";
+    t.visibility = p <= 1 ? "hidden" : "visible";
+    b.opacity = smooth(0, 0.65, 1 - Math.abs(1 - p)) * smooth(0.38, 0.94, f);
+    b.transform = "translate3d(0," + 548 * (1 - p) + "px,0) scale(.9)";
     b.visibility = p === 0 ? "hidden" : "visible";
     $("dots").style.opacity = smooth(0.85, 1, f);
     $("dots").inert = f < 0.85;
@@ -142,6 +200,19 @@ function createCenter() {
     const seconds = Math.ceil(
       Math.max(0, (latest.focus || 0) - Date.now()) / 1000,
     );
+    $("now").textContent = new Date().toLocaleTimeString("pt-BR", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    $("date").textContent = new Date().toLocaleDateString("pt-BR", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+    });
+    $("focusApp").querySelector("span").textContent = seconds
+      ? format(seconds)
+      : "Foco";
+    $("focusApp").setAttribute("aria-pressed", String(seconds > 0));
     $("focus").querySelector("span").textContent = seconds
       ? format(seconds)
       : "Foco";
@@ -149,7 +220,9 @@ function createCenter() {
       rows.get("focus").querySelector("small").textContent =
         "Tempo restante · " + format(seconds);
   }
-  setInterval(focusTime, 1000);
+  setInterval(() => {
+    if (visible) focusTime();
+  }, 1000);
   for (const [id, name, explain] of options) {
     const btn = $(id),
       row = document.createElement("button");

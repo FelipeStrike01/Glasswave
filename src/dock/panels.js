@@ -1,8 +1,8 @@
-const { BrowserWindow, ipcMain, shell, app } = require("electron");
+const { BrowserWindow, ipcMain, shell, app, screen } = require("electron");
 const path = require("node:path");
 const { spawn } = require("node:child_process");
 const readline = require("node:readline");
-const { symbol, geometry, normalize } = require("./panel-model");
+const { symbol, geometry, normalize, appId } = require("./panel-model");
 const backdrop = require("../windows/backdrop");
 const helper = path.join(
   app.isPackaged ? process.resourcesPath : path.join(__dirname, "../../native"),
@@ -29,12 +29,18 @@ function worker(op, receive) {
   return child;
 }
 
-module.exports = function panels({ restore, settings, nativeTray }) {
+module.exports = function panels({
+  restore,
+  settings,
+  nativeTray,
+  attach,
+  widgets,
+}) {
   let win,
     blur,
     mode,
     ready = false,
-    prefs,
+    prefs = {},
     apps = [],
     shortcuts = [],
     minimized = [],
@@ -49,7 +55,98 @@ module.exports = function panels({ restore, settings, nativeTray }) {
     if (ready && win && !win.isDestroyed())
       win.webContents.send("panel-data", key, value);
   };
+  let seam = null;
+  let screenKey = "",
+    lastWidgets = "",
+    focusAudio = "",
+    playing = null;
+  const mixer = require("./mixer")(
+    (rows) => send("audio", rows),
+    () => prefs.iconTheme,
+  );
+  const iconFor = (a) =>
+    symbol(a.name, prefs.iconTheme) ||
+    require("../icons").themedIcon(a.key, a.name, prefs.iconTheme) ||
+    a.icon;
+  const waiters = new Set();
+  function library() {
+    index();
+    const snapshot = () =>
+      apps
+        .map((a) => ({ id: a.id, name: a.name, icon: iconFor(a) }))
+        .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+    if (!indexer) return Promise.resolve(snapshot());
+    return new Promise((resolve) => {
+      const done = () => {
+        clearTimeout(timer);
+        waiters.delete(done);
+        resolve(snapshot());
+      };
+      const timer = setTimeout(done, 4500);
+      waiters.add(done);
+    });
+  }
+  function matching(a) {
+    if (!a) return;
+    if (prefs.nativeBar) return;
+    const icon = iconFor(a);
+    return shortcuts.find(
+      (s) =>
+        s.id === a.key.toLowerCase() ||
+        normalize(s.name) === normalize(a.name) ||
+        (icon?.endsWith(".svg") && icon === s.icon),
+    );
+  }
+  function syncWidgets() {
+    const data = (prefs.widgets || []).map((w) => {
+      const a = apps.find((a) => a.id === w.id);
+      const live = matching(a);
+      return {
+        ...w,
+        name: w.label || a?.name || w.id,
+        icon: a ? iconFor(a) : null,
+        count: live?.count || 0,
+        available: !!a,
+      };
+    });
+    const key = JSON.stringify(data);
+    if (key !== lastWidgets) {
+      lastWidgets = key;
+      widgets(data);
+    }
+  }
+  function configure(options) {
+    prefs = options;
+    if (prefs.widgets?.length) index();
+    syncWidgets();
+  }
+  function launch(item) {
+    close();
+    const proc = worker("launch");
+    proc.stdin.end(JSON.stringify(item.key) + "\n");
+  }
+  function widget(id) {
+    const w = prefs.widgets?.find((w) => w.id === id),
+      item = apps.find((a) => a.id === id);
+    if (!w || !item) return;
+    const live = matching(item);
+    if (w.action === "audio") {
+      if (mode === "mixer") close();
+      focusAudio = item.name;
+      toggle("mixer");
+      return;
+    }
+    if (w.action === "focus" && live?.count) {
+      close();
+      restore(live.id);
+      return;
+    }
+    launch(item);
+  }
   function close() {
+    if (mode === "start") attach(0);
+    mixer.stop();
+    screenKey = "";
     mode = null;
     trayProcess?.stdin.end();
     trayProcess = null;
@@ -58,9 +155,29 @@ module.exports = function panels({ restore, settings, nativeTray }) {
     if (blur && !blur.plane.isDestroyed()) blur.plane.hide();
   }
   function place() {
-    if (!win || !mode || !position) return;
-    const { monitor, layout, bounds } = position;
-    const b = geometry(monitor, layout, bounds, mode === "start");
+    if (!win || !mode) return;
+    const monitor = screen.getPrimaryDisplay().bounds;
+    const floating = mode === "search" || !position || prefs.nativeBar;
+    const width = Math.min(620, monitor.width - 32),
+      height = Math.min(420, monitor.height - 32);
+    const b = floating
+      ? {
+          width,
+          height,
+          x: monitor.x + Math.round((monitor.width - width) / 2),
+          y: monitor.y + Math.round((monitor.height - height) * 0.34),
+        }
+      : geometry(monitor, position.layout, position.bounds, mode === "start");
+    const stamp = JSON.stringify(b);
+    if (stamp === screenKey) return;
+    screenKey = stamp;
+    seam = null;
+    if (mode === "start" && !floating) {
+      seam = [position.layout.base, b.height, position.layout.bar];
+      attach({ width: b.width, height: b.height });
+      send("seam", seam);
+    }
+
     win.setBounds(b);
     blur?.position(b);
     blur?.mask(b, {
@@ -73,13 +190,14 @@ module.exports = function panels({ restore, settings, nativeTray }) {
     });
   }
   function list() {
-    if (mode !== "start") return;
+    if (mode !== "start" && mode !== "search") return;
     send(
       "apps",
-      apps.map(({ name, icon }, id) => ({
-        name,
+      apps.map((a, id) => ({
+        name: a.name,
+        uid: a.id,
         id,
-        icon: symbol(name, prefs.iconTheme) || icon,
+        icon: iconFor(a),
       })),
     );
   }
@@ -88,21 +206,26 @@ module.exports = function panels({ restore, settings, nativeTray }) {
     const proc = (indexer = worker("apps", (data) => {
       if (proc !== indexer) return;
       if (Array.isArray(data)) {
-        apps = data;
+        apps = data.map((a) => ({ ...a, id: appId(a) }));
+        syncWidgets();
         indexed = Date.now();
         list();
         proc.stdin.end(JSON.stringify(apps.map((_, i) => i)) + "\n");
       } else if (apps[data.index]) {
         const item = apps[data.index];
         item.icon = data.image;
-        if (mode === "start" && !symbol(item.name, prefs.iconTheme))
+        if (
+          (mode === "start" || mode === "search") &&
+          iconFor(item) === data.image
+        )
           send("icon", { id: data.index, icon: data.image });
       }
     }));
     proc.on("close", () => {
       if (proc === indexer) {
         indexer = null;
-        list();
+        for (const done of waiters) done();
+        syncWidgets();
       }
     });
   }
@@ -131,13 +254,26 @@ module.exports = function panels({ restore, settings, nativeTray }) {
     place();
     send("open", {
       mode,
-      prefs: { motion: prefs.motion, wall: prefs.wall, density: prefs.density },
+      seam,
+      prefs: {
+        motion: prefs.motion,
+        wall: prefs.wall,
+        density: prefs.density,
+        palette: prefs.palette,
+        accent: prefs.accent,
+        art: playing,
+        radius: prefs.radius,
+      },
+      focusAudio,
       shortcuts,
       minimized,
     });
-    if (mode === "start") {
+    if (mode === "start" || mode === "search") {
       list();
       index();
+    } else if (mode === "mixer") {
+      focusAudio = "";
+      mixer.start();
     } else background();
     blur?.plane.showInactive();
     win.show();
@@ -193,11 +329,14 @@ module.exports = function panels({ restore, settings, nativeTray }) {
   function update(state, rows, items, options) {
     position = state;
     prefs = options;
+    if (mode && mode !== "search" && ready) place();
     shortcuts = rows.map(({ name, icon }, i) => ({
       name,
       icon,
       id: items[i].key,
+      count: items[i].windows.length,
     }));
+    if (prefs.widgets?.length) syncWidgets();
     const next = items.flatMap((item, i) =>
       item.windows
         .filter((w) => w.min)
@@ -213,8 +352,9 @@ module.exports = function panels({ restore, settings, nativeTray }) {
     if (mode === "tray" && key !== signature) send("minimized", next);
     signature = key;
   }
-  function action(e, op, id) {
+  function action(e, op, id, value) {
     if (!mode || e.sender !== win?.webContents) return;
+    if (op === "volume" && mode === "mixer") return mixer.set(id, value);
     if (op === "close") return close();
     if (op === "native") {
       close();
@@ -224,6 +364,11 @@ module.exports = function panels({ restore, settings, nativeTray }) {
     if (op === "settings") {
       close();
       settings();
+      return;
+    }
+    if (op === "audioSettings") {
+      close();
+      void shell.openExternal("ms-settings:sound");
       return;
     }
     if (op === "windows") {
@@ -252,19 +397,27 @@ module.exports = function panels({ restore, settings, nativeTray }) {
       close();
       child.stdin.end(id + "\n");
     }
-    if (op === "launch" && mode === "start" && apps[id]) {
-      close();
-      const proc = worker("launch");
-      proc.stdin.end(JSON.stringify(apps[id].key) + "\n");
-    }
+    if (op === "launch" && (mode === "start" || mode === "search") && apps[id])
+      launch(apps[id]);
   }
   ipcMain.on("panel-action", action);
   return {
+    refreshWidgets() {
+      lastWidgets = "";
+      syncWidgets();
+    },
     toggle,
+    library,
+    configure,
+    widget,
+    album(art) {
+      playing = art;
+      if (mode && prefs.palette === "album") send("album", art);
+    },
     update,
     close,
     get active() {
-      return !!mode;
+      return !!mode && mode !== "search";
     },
     dispose() {
       close();

@@ -1467,5 +1467,754 @@
       "7zg"
     ],
     "aliases": []
+  },
+  {
+    "id": "calendar",
+    "name": "Calendário",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "hxcalendarapp"
+    ],
+    "aliases": [
+      "Calendar"
+    ]
+  },
+  {
+    "id": "camera",
+    "name": "Câmera",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "windowscamera"
+    ],
+    "aliases": [
+      "Camera",
+      "Câmara"
+    ]
+  },
+  {
+    "id": "security",
+    "name": "Segurança do Windows",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "sechealthui",
+      "securityhealthsystray"
+    ],
+    "aliases": [
+      "Windows Security"
+    ]
+  },
+  {
+    "id": "scheduler",
+    "name": "Agendador de Tarefas",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "taskschd"
+    ],
+    "aliases": [
+      "Task Scheduler"
+    ]
+  },
+  {
+    "id": "helpdesk",
+    "name": "Ajuda",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "helppane",
+      "gethelp"
+    ],
+    "aliases": [
+      "Obter Ajuda",
+      "Ajuda do Windows",
+      "Get Help"
+    ]
+  },
+  {
+    "id": "controlpanel",
+    "name": "Painel de Controle",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "control"
+    ],
+    "aliases": [
+      "Control Panel"
+    ]
+  },
+  {
+    "id": "backup",
+    "name": "Backup",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "sdclt"
+    ],
+    "aliases": [
+      "Windows Backup"
+    ]
+  },
+  {
+    "id": "devices",
+    "name": "Gerenciador de Dispositivos",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "devmgmt"
+    ],
+    "aliases": [
+      "Device Manager"
+    ]
+  },
+  {
+    "id": "recorder",
+    "name": "Gravador de Som",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "soundrecorder"
+    ],
+    "aliases": [
+      "Gravador de Voz",
+      "Voice Recorder"
+    ]
+  },
+  {
+    "id": "disk",
+    "name": "Limpeza de Disco",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "cleanmgr"
+    ],
+    "aliases": [
+      "Disk Cleanup"
+    ]
+  },
+  {
+    "id": "magnifier",
+    "name": "Lupa",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "magnify"
+    ],
+    "aliases": [
+      "Magnifier"
+    ]
+  },
+  {
+    "id": "keypad",
+    "name": "Teclado Virtual",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "osk"
+    ],
+    "aliases": [
+      "On-Screen Keyboard"
+    ]
+  },
+  {
+    "id": "remote",
+    "name": "Área de Trabalho Remota",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "mstsc"
+    ],
+    "aliases": [
+      "Conexão de Área de Trabalho Remota",
+      "Remote Desktop Connection"
+    ]
+  },
+  {
+    "id": "maps",
+    "name": "Mapas",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "maps"
+    ],
+    "aliases": [
+      "Maps"
+    ]
+  },
+  {
+    "id": "notes",
+    "name": "Notas Autoadesivas",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "microsoft.notes",
+      "stickynotes"
+    ],
+    "aliases": [
+      "Sticky Notes"
+    ]
+  },
+  {
+    "id": "sos",
+    "name": "Assistência Rápida",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "quickassist"
+    ],
+    "aliases": [
+      "Quick Assist"
+    ]
+  },
+  {
+    "id": "mail",
+    "name": "Email",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "winmail"
+    ],
+    "aliases": [
+      "Correio",
+      "Mail"
+    ]
+  },
+  {
+    "id": "people",
+    "name": "Pessoas",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "peopleapp"
+    ],
+    "aliases": [
+      "People",
+      "Contatos"
+    ]
+  },
+  {
+    "id": "registry",
+    "name": "Registro",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "regedit"
+    ],
+    "aliases": [
+      "Editor do Registro",
+      "Registry Editor"
+    ]
+  },
+  {
+    "id": "print",
+    "name": "Impressoras",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "printmanagement"
+    ],
+    "aliases": [
+      "Gerenciamento de Impressão"
+    ]
+  },
+  {
+    "id": "services",
+    "name": "Serviços",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "services"
+    ],
+    "aliases": [
+      "Services"
+    ]
+  },
+  {
+    "id": "drive",
+    "name": "Discos",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "dfrgui"
+    ],
+    "aliases": [
+      "Desfragmentar e Otimizar Unidades"
+    ]
+  },
+  {
+    "id": "library",
+    "name": "Biblioteca",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "wmplayer",
+      "microsoft.media.player"
+    ],
+    "aliases": [
+      "Media Player",
+      "Reprodutor Multimídia",
+      "Windows Media Player"
+    ]
+  },
+  {
+    "id": "phone",
+    "name": "Vincular ao Celular",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "phoneexperiencehost",
+      "yourphone"
+    ],
+    "aliases": [
+      "Phone Link",
+      "Seu Telefone"
+    ]
+  },
+  {
+    "id": "fonts",
+    "name": "Mapa de Caracteres",
+    "category": "Ferramentas do Windows",
+    "exe": [
+      "charmap"
+    ],
+    "aliases": [
+      "Character Map"
+    ]
+  },
+  {
+    "id": "trello",
+    "name": "Trello",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "trello"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "asana",
+    "name": "Asana",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "asana"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "clickup",
+    "name": "ClickUp",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "clickup"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "miro",
+    "name": "Miro",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "miro"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "linear",
+    "name": "Linear",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "linear"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "mattermost",
+    "name": "Mattermost",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "mattermost"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "element",
+    "name": "Element",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "element"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "viber",
+    "name": "Viber",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "viber"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "wechat",
+    "name": "WeChat",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "wechat",
+      "weixin"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "line",
+    "name": "LINE",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "line"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "teamspeak",
+    "name": "TeamSpeak",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "ts3client_win64",
+      "teamspeak"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "guilded",
+    "name": "Guilded",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "guilded"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "protonmail",
+    "name": "Proton Mail",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "proton mail"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "ticktick",
+    "name": "TickTick",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "ticktick"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "simplenote",
+    "name": "Simplenote",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "simplenote"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "joplin",
+    "name": "Joplin",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "joplin"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "logseq",
+    "name": "Logseq",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "logseq"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "zotero",
+    "name": "Zotero",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "zotero"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "bitdefender",
+    "name": "Bitdefender",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "bdagent"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "malwarebytes",
+    "name": "Malwarebytes",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "mbam",
+      "mbamtray"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "nordvpn",
+    "name": "NordVPN",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "nordvpn"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "tailscale",
+    "name": "Tailscale",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "tailscale-ipn"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "nextcloud",
+    "name": "Nextcloud",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "nextcloud"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "syncthing",
+    "name": "Syncthing",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "syncthing"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "mega",
+    "name": "MEGA",
+    "category": "Trabalho e comunicação",
+    "exe": [
+      "megasync"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "audible",
+    "name": "Audible",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "audible"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "lastdotfm",
+    "name": "Last.fm",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "last.fm"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "tiktok",
+    "name": "TikTok",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "tiktok"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "bandcamp",
+    "name": "Bandcamp",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "bandcamp"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "pandora",
+    "name": "Pandora",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "pandora"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "sourcetree",
+    "name": "Sourcetree",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "sourcetree"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "filezilla",
+    "name": "FileZilla",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "filezilla"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "gitlab",
+    "name": "GitLab",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "gitlab"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "wireshark",
+    "name": "Wireshark",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "wireshark"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "vscodium",
+    "name": "VSCodium",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "vscodium",
+      "codium"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "zedindustries",
+    "name": "Zed",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "zed"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "vim",
+    "name": "Vim",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "gvim",
+      "vim"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "gnuemacs",
+    "name": "Emacs",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "emacs",
+      "runemacs"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "anaconda",
+    "name": "Anaconda",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "anaconda-navigator"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "jupyter",
+    "name": "Jupyter",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "jupyterlab",
+      "jupyter-notebook"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "rstudio",
+    "name": "RStudio",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "rstudio"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "arduino",
+    "name": "Arduino IDE",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "arduino ide",
+      "arduino"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "jetbrains",
+    "name": "JetBrains Toolbox",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "jetbrains-toolbox"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "datagrip",
+    "name": "DataGrip",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "datagrip64"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "rubymine",
+    "name": "RubyMine",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "rubymine64"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "goland",
+    "name": "GoLand",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "goland64"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "gitea",
+    "name": "Gitea",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "gitea"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "ubuntu",
+    "name": "Ubuntu",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "ubuntu"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "itchdotio",
+    "name": "itch.io",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "itch"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "retroarch",
+    "name": "RetroArch",
+    "category": "Ferramentas e mídia",
+    "exe": [
+      "retroarch"
+    ],
+    "aliases": []
   }
 ]

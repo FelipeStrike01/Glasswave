@@ -95,7 +95,7 @@ function draw() {
   set($("handle"), 176, 4);
   const { progress: slide, colors } = carousel.draw();
   lens?.draw(b, f, motion.lightX.value, motion.lightY.value, slide, colors);
-  center.draw(f, clamp(motion.panel.value));
+  center.draw(f, clamp(motion.panel.value, 0, 2));
   $("pages").style.clipPath =
     "inset(" +
     y +
@@ -109,18 +109,18 @@ function draw() {
     radius +
     "px)";
   // One cover, one source, one transform. The two axes always share a scale.
-  const side = mix(42, 348, 1);
-  set($("sleeve"), mix(87, 36, 209.5), mix(17, 24, 5), side / 348);
+  const side = mix(42, 314, 1);
+  set($("sleeve"), mix(87, 53, 209.5), mix(17, 24, 5), side / 348);
   $("sleeve").style.borderRadius = (348 * mix(11, 22, 0.5)) / side + "px";
   $("sleeve").style.opacity = smooth(0.02, 0.22, 1 - l);
   const textAlpha = smooth(0.77, 0.99, c) + smooth(0.69, 0.98, f);
-  set($("info"), mix(140, 46, 100), mix(21, 387, 8), mix(0.68, 1, 0.62));
+  set($("info"), mix(140, 46, 100), mix(21, 350, 8), mix(0.68, 1, 0.62));
   $("info").style.width = (f > 0.5 ? 277 : 218) + "px";
   $("info").style.opacity = clamp(textAlpha);
-  set($("open"), mix(301, 334, 189), mix(23, 389, 6), mix(0.7, 1, 0.6));
+  set($("open"), mix(301, 334, 189), mix(23, 352, 6), mix(0.7, 1, 0.6));
   $("open").style.opacity = clamp(textAlpha);
   $("open").inert = textAlpha < 0.5;
-  set($("deck"), 46, 439 - 170 * (1 - f));
+  set($("deck"), 46, 401 - 170 * (1 - f));
   $("deck").style.opacity = smooth(0.91, 1, f);
   $("deck").inert = f < 0.86;
 }

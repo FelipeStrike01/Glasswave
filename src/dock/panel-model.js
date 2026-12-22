@@ -25,10 +25,30 @@ function symbol(name, theme) {
     )?.[1];
   return id ? "../icons/" + theme + "/" + id + ".svg" : null;
 }
+function appId(item) {
+  const raw = item.appId || item.key;
+  if (raw && raw.length < 220 && !/[\\/:\r\n]/.test(raw)) return raw;
+  // Do not put local file paths into exported profiles.
+  const path = require("node:path").win32;
+  const base = path.basename(item.key).replace(/\.exe$/i, "");
+  return (
+    base +
+    "." +
+    require("node:crypto")
+      .createHash("sha256")
+      .update(item.key.toLowerCase())
+      .digest("hex")
+      .slice(0, 8)
+  );
+}
 function geometry(screen, layout, bounds, start) {
-  const width = Math.min(start ? 506 : 370, screen.width - 20);
-  const bottom = screen.y + screen.height - layout.bottom - layout.bar - 13;
-  const height = Math.min(start ? 526 : 397, bottom - screen.y - 10);
+  const width = Math.min(
+    start ? Math.min(520, Math.max(392, layout.base)) : 376,
+    screen.width - 20,
+  );
+  const bottom =
+    screen.y + screen.height - layout.bottom - layout.bar - (start ? 0 : 9);
+  const height = Math.min(start ? 512 : 425, bottom - screen.y - 10);
   const left = bounds.x + layout.margin;
   const x = start ? left : left + layout.base - layout.player - width;
   return {
@@ -43,4 +63,4 @@ function geometry(screen, layout, bounds, start) {
     y: bottom - height,
   };
 }
-module.exports = { symbol, geometry, normalize };
+module.exports = { symbol, geometry, normalize, appId };

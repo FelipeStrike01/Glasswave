@@ -23,7 +23,7 @@ class Panels {
     static string Icon(string path){
         var id=typeof(IImageFactory).GUID;
         IImageFactory image;
-        if(SHCreateItemFromParsingName(@"shell:AppsFolder\"+path,IntPtr.Zero,ref id,out image)!=0)return null;
+        if(SHCreateItemFromParsingName(Path.IsPathRooted(path)?path:@"shell:AppsFolder\"+path,IntPtr.Zero,ref id,out image)!=0)return null;
         var h=IntPtr.Zero;
         try{
             if(image.GetImage(new Size(64,64),4,out h)!=0||h==IntPtr.Zero)return null;
@@ -60,7 +60,9 @@ class Panels {
                     item.InvokeVerb();
                     return;
                 }
-                items.Add(new {name,key});
+                string appId=null;
+                try{appId=item.ExtendedProperty("System.AppUserModel.ID") as string;}catch{}
+                items.Add(new {name,key,appId});
                 paths.Add(key);
             }catch(COMException){}
         }

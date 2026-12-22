@@ -33,7 +33,7 @@ interface IVolume {
     void GetMute([MarshalAs(UnmanagedType.Bool)] out bool muted);
 }
 
-class Levels {
+partial class Levels {
     [StructLayout(LayoutKind.Sequential, CharSet=CharSet.Unicode)]
     struct Monitor {
         public IntPtr handle;
@@ -140,6 +140,10 @@ class Levels {
         Console.OutputEncoding=new System.Text.UTF8Encoding(false);
         string command;
         while((command=Console.ReadLine())!=null){
+            if(command.StartsWith("mix ")){
+                try { Mix(command.Split(' ')); }catch{ Console.WriteLine("[]"); }
+                continue;
+            }
             var bits=command.Split(' ');
             int target=-1;
             if(bits.Length>1&&(!Int32.TryParse(bits[1],out target)||target<0||target>100))continue;

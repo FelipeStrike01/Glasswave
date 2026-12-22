@@ -329,11 +329,52 @@
             ><span aria-hidden="true">›</span>
           </button>
         </section>
+        <section id="today" inert>
+          <header>
+            <div>
+              <time id="now"></time>
+              <div id="date"></div>
+            </div>
+            <button
+              id="editToday"
+              title="Preferências"
+              aria-label="Preferências"
+            >
+              <svg class="glyph" viewBox="0 0 24 24">
+                <path d="M3 6h3m4 0h11M3 12h11m4 0h3M3 18h5m4 0h9" />
+                <circle cx="8" cy="6" r="2" />
+                <circle cx="16" cy="12" r="2" />
+                <circle cx="10" cy="18" r="2" />
+              </svg>
+            </button>
+          </header>
+          <div id="quick">
+            <button id="findApp">
+              <svg class="glyph" viewBox="0 0 24 24">
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 6 6" /></svg
+              >Buscar
+            </button>
+            <button id="mixApp">
+              <svg class="glyph" viewBox="0 0 24 24">
+                <path d="M3 10v4m5-9v14m4-17v20m5-16v12m4-8v4" /></svg
+              >Mixer
+            </button>
+            <button id="focusApp">
+              <svg class="glyph" viewBox="0 0 24 24">
+                <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" /></svg
+              ><span>Foco</span>
+            </button>
+          </div>
+          <h2>Meus widgets</h2>
+          <div id="widgets"></div>
+        </section>
       </div>
       <button id="bar" aria-label="Abrir Central de Controle"></button>
-      <div id="dots">
-        <button id="toPlayer" aria-label="Player"></button
-        ><button id="toCenter" aria-label="Controles"></button>
+      <div id="dots" role="group" aria-label="Páginas da Ilha">
+        <button id="toPlayer" aria-pressed="true">Música</button>
+        <button id="toCenter" aria-pressed="false">Controles</button>
+        <button id="toToday" aria-pressed="false">Hoje</button>
       </div>
       <aside id="all" inert>
         <header>

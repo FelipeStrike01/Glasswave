@@ -154,3 +154,81 @@ anydesk|AnyDesk|anydesk
 teamviewer|TeamViewer|teamviewer
 qbittorrent|qBittorrent|qbittorrent
 7zip|7-Zip|7zfm,7zg
+# Ferramentas do Windows
+calendar|Calendário|hxcalendarapp|Calendar
+camera|Câmera|windowscamera|Camera,Câmara
+security|Segurança do Windows|sechealthui,securityhealthsystray|Windows Security
+scheduler|Agendador de Tarefas|taskschd|Task Scheduler
+helpdesk|Ajuda|helppane,gethelp|Obter Ajuda,Ajuda do Windows,Get Help
+controlpanel|Painel de Controle|control|Control Panel
+backup|Backup|sdclt|Windows Backup
+devices|Gerenciador de Dispositivos|devmgmt|Device Manager
+recorder|Gravador de Som|soundrecorder|Gravador de Voz,Voice Recorder
+disk|Limpeza de Disco|cleanmgr|Disk Cleanup
+magnifier|Lupa|magnify|Magnifier
+keypad|Teclado Virtual|osk|On-Screen Keyboard
+remote|Área de Trabalho Remota|mstsc|Conexão de Área de Trabalho Remota,Remote Desktop Connection
+maps|Mapas|maps|Maps
+notes|Notas Autoadesivas|microsoft.notes,stickynotes|Sticky Notes
+sos|Assistência Rápida|quickassist|Quick Assist
+mail|Email|winmail|Correio,Mail
+people|Pessoas|peopleapp|People,Contatos
+registry|Registro|regedit|Editor do Registro,Registry Editor
+print|Impressoras|printmanagement|Gerenciamento de Impressão
+services|Serviços|services|Services
+drive|Discos|dfrgui|Desfragmentar e Otimizar Unidades
+library|Biblioteca|wmplayer,microsoft.media.player|Media Player,Reprodutor Multimídia,Windows Media Player
+phone|Vincular ao Celular|phoneexperiencehost,yourphone|Phone Link,Seu Telefone
+fonts|Mapa de Caracteres|charmap|Character Map
+# Trabalho e comunicação
+trello|Trello|trello
+asana|Asana|asana
+clickup|ClickUp|clickup
+miro|Miro|miro
+linear|Linear|linear
+mattermost|Mattermost|mattermost
+element|Element|element
+viber|Viber|viber
+wechat|WeChat|wechat,weixin
+line|LINE|line
+teamspeak|TeamSpeak|ts3client_win64,teamspeak
+guilded|Guilded|guilded
+protonmail|Proton Mail|proton mail
+ticktick|TickTick|ticktick
+simplenote|Simplenote|simplenote
+joplin|Joplin|joplin
+logseq|Logseq|logseq
+zotero|Zotero|zotero
+bitdefender|Bitdefender|bdagent
+malwarebytes|Malwarebytes|mbam,mbamtray
+nordvpn|NordVPN|nordvpn
+tailscale|Tailscale|tailscale-ipn
+nextcloud|Nextcloud|nextcloud
+syncthing|Syncthing|syncthing
+mega|MEGA|megasync
+# Ferramentas e mídia
+audible|Audible|audible
+lastdotfm|Last.fm|last.fm
+tiktok|TikTok|tiktok
+bandcamp|Bandcamp|bandcamp
+pandora|Pandora|pandora
+sourcetree|Sourcetree|sourcetree
+filezilla|FileZilla|filezilla
+gitlab|GitLab|gitlab
+wireshark|Wireshark|wireshark
+vscodium|VSCodium|vscodium,codium
+zedindustries|Zed|zed
+vim|Vim|gvim,vim
+gnuemacs|Emacs|emacs,runemacs
+anaconda|Anaconda|anaconda-navigator
+jupyter|Jupyter|jupyterlab,jupyter-notebook
+rstudio|RStudio|rstudio
+arduino|Arduino IDE|arduino ide,arduino
+jetbrains|JetBrains Toolbox|jetbrains-toolbox
+datagrip|DataGrip|datagrip64
+rubymine|RubyMine|rubymine64
+goland|GoLand|goland64
+gitea|Gitea|gitea
+ubuntu|Ubuntu|ubuntu
+itchdotio|itch.io|itch
+retroarch|RetroArch|retroarch

@@ -36,6 +36,10 @@
           <button id="all">Todos os apps ›</button>
         </div>
         <div id="apps" class="grid scroll"></div>
+        <div id="searchKeys">
+          <span>↑ ↓ &nbsp; Navegar</span><span>Enter &nbsp; Abrir</span
+          ><span>Esc &nbsp; Fechar</span>
+        </div>
         <footer>
           <button data-op="folder">
             <svg viewBox="0 0 24 24">
@@ -52,6 +56,12 @@
               <path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-8v6" /></svg
             >Glasswave
           </button>
+        </footer>
+      </section>
+      <section id="mixer" hidden>
+        <div id="audioList" class="scroll" aria-label="Canais de áudio"></div>
+        <footer>
+          <button data-op="audioSettings">Configurações de som ↗</button>
         </footer>
       </section>
       <section id="tray">

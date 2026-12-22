@@ -136,3 +136,53 @@ AnyDesk · https://anydesk.com
 TeamViewer · https://www.teamviewer.com/en-us
 qbittorrent · https://github.com/qbittorrent/qBittorrent/blob/73028f9930d9ab9d89edb60ed4aedb66d75669d9/src/icons/qbittorrent-tray-light.svg
 7Zip · https://commons.wikimedia.org/wiki/File:7ziplogo.svg
+Trello · https://atlassian.design/resources/logo-library · https://atlassian.design/foundations/logos
+Asana · https://asana.com/brand · https://asana.com/brand
+ClickUp · https://clickup.com/brand
+Miro · https://miro.com
+Linear · https://linear.app
+Mattermost · https://www.mattermost.org/brand-guidelines/ · https://www.mattermost.org/brand-guidelines/
+Element · https://element.io
+Viber · https://www.viber.com/brand-center · https://www.viber.com/brand-center
+WeChat · https://wechat.design/tool/brand · https://wechat.design/brand/main-brand
+LINE · https://line.me/en/logo · https://line.me/en/logo
+TeamSpeak · https://teamspeak.com
+Guilded · https://www.guilded.gg/brand · https://www.guilded.gg/brand
+Proton Mail · https://proton.me/media/kit
+TickTick · https://ticktick.com
+Simplenote · https://en.wikipedia.org/wiki/File:Simplenote_logo.svg
+Joplin · https://github.com/laurent22/joplin/blob/45e35576bd8b1bb0ffe958309cc1ab3736cc266b/Assets/JoplinLetter.svg
+Logseq · https://github.com/logseq/logseq/blob/c4d15ec8487c9fb6b6f41780fc1abddab89491e4/resources/icon.png
+Zotero · https://www.zotero.org/support/brand
+Bitdefender · https://brand.bitdefender.com
+Malwarebytes · https://www.malwarebytes.com
+NordVPN · https://nordvpn.com/press-area/ · https://nordvpn.com/press-area/
+Tailscale · https://tailscale.com/press
+Nextcloud · https://nextcloud.com/press/ · https://nextcloud.com/trademarks/
+Syncthing · https://github.com/syncthing/syncthing/blob/bdfd0f0548d2f6fc4b5500690dbd383baa3b0561/assets/logo-only.svg
+MEGA · https://mega.io/corporate
+Audible · https://commons.wikimedia.org/wiki/File:Audible_logo.svg
+Last.fm · https://commons.wikimedia.org/wiki/File:Lastfm_logo.svg
+TikTok · https://tiktok.com
+Bandcamp · https://bandcamp.com/buttons
+Pandora · https://www.pandoraforbrands.com
+Sourcetree · https://atlassian.design/resources/logo-library · https://atlassian.design/foundations/logos/
+FileZilla · https://commons.wikimedia.org/wiki/File:FileZilla_logo.svg
+GitLab · https://about.gitlab.com/press/press-kit/ · https://about.gitlab.com/handbook/marketing/corporate-marketing/brand-activation/trademark-guidelines/
+Wireshark · https://gitlab.com/wanduow/wireshark/-/blob/cd5539b0f76975474869984a9d2f0fce29d5c21e/image/wsicon.svg
+VSCodium · https://github.com/VSCodium/vscodium.github.io/blob/ed028c57f10e6432ec55dfc34d4db1a83fba941d/img/codium_cnl.svg
+Zed Industries · https://github.com/zed-industries/zed/blob/ccc939124fa2f366b3029926447fd0a0c46a85c7/assets/icons/logo_96.svg
+Vim · https://commons.wikimedia.org/wiki/File:Vimlogo.svg
+GNU Emacs · https://git.savannah.gnu.org/cgit/emacs.git/tree/etc/images/icons/hicolor/scalable/apps/emacs.svg · https://spdx.org/licenses/GPL-2.0-or-later
+Anaconda · https://www.anaconda.com
+Jupyter · https://github.com/jupyter/design/blob/80716ee75dd7b2a6ec6abcd89922d020483589b1/logos/Logo%20Mark/logomark-whitebody-whitemoons/logomark-whitebody-whitemoons.svg · https://github.com/jupyter/design
+RStudio · https://www.rstudio.com/about/logos/ · https://www.rstudio.com/about/logos/
+Arduino · https://www.arduino.cc · https://www.arduino.cc/en/trademark
+JetBrains · https://www.jetbrains.com/company/brand/logos/ · https://www.jetbrains.com/company/brand/
+DataGrip · https://www.jetbrains.com/company/brand/logos/ · https://www.jetbrains.com/company/brand/
+RubyMine · https://www.jetbrains.com/company/brand/logos · https://www.jetbrains.com/company/brand
+GoLand · https://www.jetbrains.com/company/brand/#logos-and-icons-jetbrains-logos · https://www.jetbrains.com/company/brand/#brand-guidelines
+Gitea · https://github.com/go-gitea/gitea/blob/e0c753e770a64cda5e3900aa1da3d7e1f3263c9a/assets/logo.svg
+Ubuntu · https://design.ubuntu.com/resources · https://design.ubuntu.com/brand
+Itch.io · https://itch.io/press-kit · https://itch.io/press-kit
+RetroArch · https://github.com/libretro/RetroArch/blob/b01aabf7d1f025999ad0f7812e6e6816d011e631/media/retroarch.svg

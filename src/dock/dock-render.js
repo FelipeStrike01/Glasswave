@@ -138,6 +138,7 @@ function tick(t) {
   const b = {
     x: left,
     density: prefs.density / 100,
+    seam: attached ? [attached.width, attached.height, 0] : null,
     offset,
     y: height - bottom - bar,
     width: length,
@@ -187,7 +188,15 @@ function tick(t) {
       "px,0)";
   if (moving) frame = requestAnimationFrame(tick);
 }
+let attached = null;
+window.dock.attached?.((v) => {
+  attached = v;
+  card.classList.toggle("joined", !!v);
+  point(null);
+  animate();
+});
 function point(x, y) {
+  if (attached) x = null;
   if (!layout) return;
   const { step, pad, margin, base, height, bottom, bar, growth } = layout;
   if (
@@ -261,16 +270,15 @@ function render(items, metrics) {
         art = document.createElement("span");
       el.setAttribute("aria-label", name);
       art.className = "art";
-      if (icon) {
-        const img = new Image();
-        img.src = icon;
-        img.alt = "";
-        img.draggable = false;
-        art.append(img);
-      } else {
-        art.classList.add("letter");
-        art.textContent = name[0];
-      }
+      const img = new Image();
+      img.alt = "";
+      img.draggable = false;
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = "app.svg";
+      };
+      img.src = icon || "app.svg";
+      art.append(img);
       el.append(art);
       el.onclick = () => window.dock.action(i);
       el.oncontextmenu = (e) => {

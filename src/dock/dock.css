@@ -387,3 +387,11 @@ svg.outputIcon {
 #pop .rail {
   margin-top: 7px;
 }
+
+.joined #shadow {
+  box-shadow: 0 5px 10px -6px #0008;
+  border-top-left-radius: 0;
+}
+.joined #tip {
+  display: none;
+}

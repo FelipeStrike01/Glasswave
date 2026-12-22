@@ -39,6 +39,7 @@ function makeLens(canvas) {
 uniform float fade, oldMip;
     uniform vec3 first, second;
     uniform vec4 bounds;
+    uniform vec3 seam;
     uniform vec2 pointer;
     uniform float radius, reveal, frost, mip;
     vec3 sampleArt(vec2 uv,float level) {
@@ -48,6 +49,11 @@ uniform float fade, oldMip;
       vec2 halfSize=bounds.zw*.5;
       vec2 p=position-bounds.xy-halfSize;
       vec2 q=abs(p)-halfSize+radius;
+      // Both WebGL surfaces continue through the joint with a common UV space.
+      vec2 local=position-bounds.xy;
+      if(seam.x>0. && (local.y<0. || local.y>=bounds.w)){pixel=vec4(0);return;}
+      if(seam.z>0. && p.y>0. && local.x<seam.x) q.y=-radius;
+      if(seam.z==0. && seam.x>0. && p.y<0. && local.x<seam.x) q.y=-radius;
       float d=radius-length(max(q,0.))-min(max(q.x,q.y),0.);
       if(d<-.8){pixel=vec4(0);return;}
       float edge=1.-smoothstep(0.,mix(6.,15.,reveal),d);
@@ -56,6 +62,11 @@ uniform float fade, oldMip;
       vec3 normal=vec3(n*slope,sqrt(max(.0,1.-slope*slope)));
       vec3 ray=refract(vec3(0,0,-1),normal,1./1.49);
       vec2 uv=p/bounds.zw+.5;
+      if(seam.x>0.) {
+         float span=seam.z>0.?seam.x:bounds.z;
+         uv.x=local.x/span;
+         uv.y=seam.z>0.?local.y/(bounds.w+seam.z):(local.y+seam.y)/(bounds.w+seam.y);
+      }
       vec2 bent=uv+ray.xy/max(.2,-ray.z)*mix(22.,74.,reveal)/bounds.zw;
       vec3 room=sampleArt(.5+(uv-.5)*.92, mix(2.6,1.85,reveal));
       vec3 refracted=sampleArt(bent, mix(2.,4.6,edge));
@@ -88,6 +99,7 @@ uniform float fade, oldMip;
   const u = Object.fromEntries(
     [
       "bounds",
+      "seam",
       "radius",
       "reveal",
       "frost",
@@ -156,6 +168,7 @@ uniform float fade, oldMip;
     resize,
     draw(b, p, x, y, fade, palette) {
       gl.uniform1f(u.fade, fade);
+      gl.uniform3fv(u.seam, b.seam || [0, 0, 0]);
       gl.uniform1f(u.density, b.density ?? 0.78);
       gl.uniform3fv(u.first, palette.slice(0, 3));
       gl.uniform3fv(u.second, palette.slice(3));

@@ -6,7 +6,7 @@
 
 **Um Dock na base da tela. Sua música e os controles do Windows no topo.**
 
-[![Baixar para Windows x64](https://img.shields.io/badge/Baixar_para_Windows_x64-v1.1.1-7562D9?style=for-the-badge)](https://github.com/FelipeStrike01/Glasswave/releases/download/v1.1.1/Glasswave-Setup-1.1.1-x64.exe)
+[![Baixar para Windows x64](https://img.shields.io/badge/Baixar_para_Windows_x64-v1.2.0-7562D9?style=for-the-badge)](https://github.com/FelipeStrike01/Glasswave/releases/download/v1.2.0/Glasswave-Setup-1.2.0-x64.exe)
 [![Compilação no Windows](https://github.com/FelipeStrike01/Glasswave/actions/workflows/windows.yml/badge.svg)](https://github.com/FelipeStrike01/Glasswave/actions/workflows/windows.yml)
 
 [Instalação](#instalação) · [Temas](#temas-do-dock) · [Atualizações](#atualizações) · [Escolher a barra](#escolher-a-barra) · [Atalhos](#atalhos) · [Compilar](#desenvolvimento) · [Releases](https://github.com/FelipeStrike01/Glasswave/releases)
@@ -28,15 +28,15 @@ O Glasswave acompanha a sessão de mídia ativa do Windows. Se dois apps estiver
 
 ## Instalação
 
-1. [Baixe o instalador x64 da versão 1.1.1](https://github.com/FelipeStrike01/Glasswave/releases/download/v1.1.1/Glasswave-Setup-1.1.1-x64.exe).
-2. Execute `Glasswave-Setup-1.1.1-x64.exe`, escolha a pasta e abra o Glasswave pelo menu Iniciar.
+1. [Baixe o instalador x64 da versão 1.2.0](https://github.com/FelipeStrike01/Glasswave/releases/download/v1.2.0/Glasswave-Setup-1.2.0-x64.exe).
+2. Execute `Glasswave-Setup-1.2.0-x64.exe`, escolha a pasta e abra o Glasswave pelo menu Iniciar.
 3. Pressione <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> para personalizar o app.
 
-O instalador ainda não tem assinatura digital. O Windows pode exibir um aviso de fornecedor desconhecido. A [página da versão](https://github.com/FelipeStrike01/Glasswave/releases/tag/v1.1.1) traz o SHA-256 para conferir o download.
+O instalador ainda não tem assinatura digital. O Windows pode exibir um aviso de fornecedor desconhecido. A [página da versão](https://github.com/FelipeStrike01/Glasswave/releases/tag/v1.2.0) traz o SHA-256 para conferir o download.
 
 ## Atualizações
 
-**Quem usa a v1.0.0 precisa instalar a v1.1.1 uma vez.** Desde a v1.1.0, o Glasswave consulta a versão estável no GitHub ao iniciar e a cada seis horas. Para conferir manualmente, abra **Preferências → Atualizações → Verificar agora**.
+**Quem usa a v1.0.0 precisa instalar a v1.2.0 uma vez.** Desde a v1.1.0, o Glasswave consulta a versão estável no GitHub ao iniciar e a cada seis horas. Para conferir manualmente, abra **Preferências → Atualizações → Verificar agora**.
 
 Quando houver uma versão nova, clique em **Baixar atualização**. Depois da conferência do SHA-512, escolha **Instalar e reiniciar**. Salve o trabalho antes de confirmar. O instalador do Windows será aberto. Quem estiver executando a pasta portátil também receberá o instalador e deverá usar o atalho da nova instalação.
 
@@ -49,14 +49,14 @@ Quando houver uma versão nova, clique em **Baixar atualização**. Depois da co
 
 ## Temas do Dock
 
-Escolha **Dark**, **White** ou **Originais** em **Preferências → Ícones**. A galeria tem busca e seis páginas com 25 apps cada. A mudança é imediata e vale só para o Dock. Os apps sem correspondência continuam com o ícone do Windows.
+Escolha **Dark**, **White** ou **Originais** em **Preferências → Ícones**. A galeria tem busca e nove páginas com 25 apps cada. O tema vale para o Dock e o Iniciar. Aplicativos sem correspondência usam o ícone do Windows quando disponível.
 
 <p align="center">
 <img src="docs/icons/dark-1.png" width="49%" alt="Ícones Dark">
 <img src="docs/icons/white-1.png" width="49%" alt="Ícones White">
 </p>
 
-[Ver as 12 páginas](docs/icons/README.md) · [Baixar os 300 SVG](https://github.com/FelipeStrike01/Glasswave/releases/download/v1.1.0/Glasswave-Icons-1.1.0.zip)
+[Ver as 18 páginas](docs/icons/README.md) · [Baixar os 450 SVG](https://github.com/FelipeStrike01/Glasswave/releases/download/v1.2.0/Glasswave-Icons-1.2.0.zip)
 
 Em **Aparência → Cor do vidro**, escolha **Papel de parede**. Com a integração do Wallpaper Engine ligada, a cor vem da prévia do projeto selecionado no monitor principal. A verificação ocorre a cada 15 segundos. A paleta acompanha a troca de cena, sem amostrar cada quadro da animação. Se a cena estiver indisponível ou sem prévia, o Glasswave tenta usar o fundo do Windows.
 
@@ -74,9 +74,15 @@ Em **Preferências → Dock**, escolha onde as janelas maximizadas devem termina
 
 _As capturas mostram a interface do Glasswave com música, ícones e fundo de demonstração._
 
-## Atalhos
+## Iniciar e pesquisa
 
-O **símbolo do Windows** à esquerda abre o Iniciar do Glasswave. Digite o nome de um aplicativo e pressione Enter para abrir o primeiro resultado ou clique em **Todos os apps**. A tecla Windows continua abrindo o menu nativo.
+O **símbolo do Windows** à esquerda abre o Iniciar do Glasswave. Digite o nome de um aplicativo e pressione Enter para abrir o primeiro resultado ou clique em **Todos os apps**. Com o Dock ativo, pressione **Windows** para abrir o mesmo painel, integrado à borda e à paleta da barra. **Ctrl + Esc** continua abrindo o Iniciar do Windows.
+
+Use **Win + S** ou **Alt + Espaço** para abrir o Spotlight. Digite um nome ou ID de aplicativo, escolha um resultado com ↑ ou ↓ e pressione Enter. Esc fecha a pesquisa. Os resultados vêm dos aplicativos locais registrados no Windows.
+
+Em **Preferências → Sistema**, desligue **Tecla Windows** para devolver Win e Win + S ao sistema. Isso também acontece ao restaurar a barra original ou sair do Glasswave. O atalho Alt + Espaço é independente e pode ser desligado em **Spotlight** se você já usa outro iniciador.
+
+<p align="center"><img src="docs/images/spotlight.png" width="620" alt="Pesquisa por nome ou ID com navegação por teclado"></p>
 
 A **seta à direita** abre o painel de aplicativos. Clique no título de uma janela minimizada para restaurá-la. Na seção **Em segundo plano**, os itens da bandeja usam a ação padrão informada pelo Windows. Quando o sistema não expõe esses itens ao Glasswave, use **Abrir bandeja do Windows**. Se o painel nativo não abrir diretamente, a barra original aparece por nove segundos. Feche os painéis com Esc ou clique fora deles.
 
@@ -85,10 +91,25 @@ A **seta à direita** abre o painel de aplicativos. Clique no título de uma jan
 <img src="docs/images/bandeja.png" width="40%" alt="Painel de aplicativos com janelas minimizadas e bandeja">
 </p>
 
+## Mixer e widgets
+
+Clique no ícone de ondas do Dock para controlar a saída padrão e silenciar ou ajustar cada aplicativo. O mixer agrupa sessões pelo nome do processo. Só aparecem programas com uma sessão de áudio disponível na saída atual.
+
+Na Ilha, alterne entre **Música**, **Controles** e **Hoje** com a roda ou pelas abas. Em **Hoje**, o botão de ajustes abre **Widgets**. Busque um aplicativo pelo nome ou ID, clique em **+** e escolha se quer iniciar, abrir ou focar a janela, ou destacar o canal no mixer. Você pode renomear e ordenar até seis widgets.
+
+<p align="center">
+<img src="docs/images/mixer.png" width="42%" alt="Controle de volume por aplicativo">
+<img src="docs/images/hoje.png" width="42%" alt="Ilha com seis widgets, busca, mixer e foco">
+</p>
+
+## Atalhos
+
 Em **Preferências → Música**, use **Instalar Spicetify** para abrir o [guia oficial de instalação](https://spicetify.app/docs/getting-started/).
 
 | Ação | Como fazer |
 | --- | --- |
+| Iniciar do Glasswave | Windows com o Dock ativo |
+| Pesquisa de aplicativos | Win + S com o Dock ativo ou Alt + Espaço |
 | Preferências | Ctrl + Alt + Shift + G ou clique direito no Dock |
 | Player principal | Passe o mouse no travessão superior |
 | Central de Controle | Clique no travessão ou role o player para baixo |
@@ -154,7 +175,7 @@ A integração contínua em `.github/workflows/windows.yml` testa e empacota em 
 
 ## Dados e distribuição
 
-A paleta usa apenas a miniatura do Windows ou a prévia local do Wallpaper Engine. A verificação de versões faz requisições ao GitHub e pode ser desligada em **Atualizações**. A arte, a lista de janelas e os metadados de mídia são processados localmente. Preferências ficam em `preferences.json` na pasta de dados do Electron. O perfil exportado pode incluir o identificador do app de mídia selecionado.
+A paleta usa apenas a miniatura do Windows ou a prévia local do Wallpaper Engine. A verificação de versões faz requisições ao GitHub e pode ser desligada em **Atualizações**. A arte, a lista de janelas e os metadados de mídia são processados localmente. Preferências ficam em `preferences.json` na pasta de dados do Electron. O perfil exportado pode incluir o identificador do app de mídia e os IDs e nomes dos widgets. Com a opção Tecla Windows ligada e o Dock ativo, o auxiliar StartKey identifica os atalhos localmente e envia apenas comandos de abertura ao Glasswave. Ele não grava o texto digitado.
 
 ## Licença
 

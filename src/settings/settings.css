@@ -499,3 +499,102 @@ nav .news:after {
     transform: none;
   }
 }
+
+nav button {
+  padding-block: 9px;
+  margin-bottom: 3px;
+}
+footer {
+  padding-top: 18px;
+}
+.widgets {
+  padding: 20px;
+}
+.widgetTitle,
+.widgetRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.widgetTitle {
+  justify-content: space-between;
+  font-size: 16px;
+}
+.widgetTitle output {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+.widgets p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #c7c8d6;
+  margin: 6px 0 12px;
+}
+.widgetRow {
+  padding: 9px 0;
+  border-top: 1px solid #ffffff12;
+}
+.widgetRow > div {
+  flex: 1;
+  min-width: 0;
+}
+.widgetRow img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+.widgetRow small,
+.widgetRow strong {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  display: block;
+}
+.widgetRow strong {
+  font-size: 14px;
+  font-weight: 550;
+}
+.widgetRow small {
+  font-size: 12px;
+  color: #bbc0d0;
+  margin-top: 2px;
+  user-select: text;
+}
+.widgetRow button {
+  height: 30px;
+  width: 30px;
+  padding: 0;
+  color: #cee1ff;
+  background: #ffffff0d;
+  border-radius: 9px;
+  font-size: 19px;
+}
+.widgetRow button:disabled {
+  opacity: 0.28;
+}
+.widgetRow button:enabled:hover {
+  background: #ffffff20;
+}
+.widgets input {
+  padding: 5px 8px;
+  background: #14161c88;
+  width: 100%;
+  border: 1px solid #fff2;
+  border-radius: 7px;
+  color: white;
+}
+.widgets input::placeholder {
+  color: #c9ccd7;
+}
+.widgets .find {
+  font-size: 14px;
+  padding: 11px 14px;
+  margin: 14px 0 8px;
+}
+.widgets .matches {
+  overflow-y: auto;
+  max-height: 290px;
+  padding-right: 6px;
+  scrollbar-width: thin;
+}

@@ -254,6 +254,18 @@ const groups = [
     "Sistema",
     [
       [
+        "replaceStart",
+        "Tecla Windows",
+        "Com o Dock ativo, Win abre o Iniciar e Win + S abre a busca. Ctrl + Esc continua nativo.",
+        true,
+      ],
+      [
+        "spotlight",
+        "Spotlight",
+        "Alt + Espaço abre a busca do Glasswave.",
+        true,
+      ],
+      [
         "login",
         "Iniciar com o Windows",
         "Iniciar em segundo plano após o login.",
@@ -302,6 +314,17 @@ const groups = [
       ],
     ],
   ],
+  [
+    "Widgets",
+    [
+      [
+        "widgets",
+        "Widgets por aplicativo",
+        "Personalize os atalhos da Ilha pelo ID do aplicativo.",
+        [],
+      ],
+    ],
+  ],
 ];
 const fields = groups.flatMap((g) => g[1]);
 const defaults = Object.fromEntries(
@@ -311,6 +334,32 @@ function validate(input) {
   const out = { ...defaults };
   for (const [k, , , d, opts, max] of fields) {
     const v = input?.[k];
+    if (k === "widgets") {
+      const ids = new Set();
+      if (Array.isArray(v))
+        out.widgets = v
+          .filter((w) => {
+            if (
+              !w ||
+              typeof w.id !== "string" ||
+              !w.id.trim() ||
+              w.id.length > 320 ||
+              /[\r\n\0]/.test(w.id) ||
+              ids.has(w.id)
+            )
+              return false;
+            ids.add(w.id);
+            return true;
+          })
+          .slice(0, 6)
+          .map((w) => ({
+            id: w.id,
+            label:
+              typeof w.label === "string" ? w.label.trim().slice(0, 32) : "",
+            action: ["launch", "audio"].includes(w.action) ? w.action : "focus",
+          }));
+      continue;
+    }
     if (typeof v !== typeof d) continue;
     if (typeof d === "number") {
       if (Number.isFinite(v))

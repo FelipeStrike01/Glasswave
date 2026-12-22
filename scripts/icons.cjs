@@ -9,6 +9,37 @@ const lines = fs
   .trim()
   .split(/\r?\n/);
 const glyphs = {
+  calendar: "M3 5H21V21H3ZM7 3v4m10-4v4M3 10h18M8 14h1m4 0h1m-6 3h1",
+  camera: "M2 7h5l2-3h6l2 3h5v13H2ZM8 13a4 4 0 1 0 8 0 4 4 0 1 0-8 0",
+  security: "M12 2 3 6q0 12 9 16 9-4 9-16ZM8 12l3 3 5-6",
+  scheduler: "M5 5a10 10 0 1 1-2 11M2 2v6h6m4-2v6l4 2",
+  helpdesk:
+    "M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.1",
+  controlpanel: "M2 4h20v16H2zM2 9h20M8 9v11m4-7h6m-6 3h3",
+  backup:
+    "M6 18a5 5 0 0 1-1-10 7 7 0 0 1 14 1 5 5 0 0 1-1 9M8 14l4-4 4 4m-4-4v12",
+  devices: "M2 4h14v12H2zM9 16v4m-4 0h8m5-11h4v11h-4z",
+  recorder:
+    "M8 6a4 4 0 1 1 8 0v5a4 4 0 0 1-8 0zM4 10q0 8 8 8t8-8M12 18v4m-4 0h8",
+  disk: "M2 14l3-9h14l3 9v5H2ZM2 14h20m-5 2.5h1",
+  magnifier: "M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M15 15l7 7M7 10h6m-3-3v6",
+  keypad:
+    "M2 5h20v14H2ZM6 9h.1m4 0h.1m4 0h.1m4 0h.1M6 12h.1m4 0h.1m4 0h.1m4 0h.1M8 15h8",
+  remote: "M2 4h20v14H2ZM8 21h8M7 11h10m-3-3 3 3-3 3",
+  maps: "M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17",
+  notes: "M3 3h18v12l-6 6H3zM15 21v-6h6M7 8h10M7 12h6",
+  sos: "M2 13v-2a10 9 0 0 1 20 0v5q0 5-7 5h-2M2 11h4v6H2zM18 11h4v6h-4z",
+  mail: "M2 5h20v14H2ZM2 6l10 8 10-8",
+  people:
+    "M5 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0M2 20q0-6 7-6t7 6M16 4a4 4 0 0 1 0 8m2 3q4 1 4 5",
+  registry: "M3 3h6v6H3zM15 15h6v6h-6zM3 15h6v6H3zM16 2l6 3-3 6-6-3Z",
+  print: "M6 8V3h12v5M6 17H2V8h20v9h-4M6 13h12v8H6z",
+  services: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 17h8m-4-4v8",
+  drive: "M2 4h20v16H2ZM7 4v16M17 4v16M10 8h4m-4 4h4m-4 4h4",
+  library: "M3 3v18m4-18v18M11 3l7-1 3 18-7 1Z",
+  phone: "M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2ZM10 18h4M10 5h4",
+  fonts: "M2 20 9 4l7 16M5 14h8m3-5h6m-3 0v11",
+
   minecraft:
     "M2 7l10-5 10 5v11l-10 5-10-5ZM2 7l10 5 10-5M12 12v11M2 11l4 2v2l3 1v-2l3 1 4-2v2l3-1v-2l3-2",
   explorer: "M2 19V5q0-1 1-1h6l2 3h10q1 0 1 1v11q0 1-1 1H3q-1 0-1-1ZM2 10h20",

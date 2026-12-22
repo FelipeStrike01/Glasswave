@@ -19,7 +19,13 @@ try {
     delete previous.radius;
   config = validate(previous);
 } catch {}
-module.exports = function settings({ track, change, command }) {
+module.exports = function settings({
+  track,
+  change,
+  command,
+  library,
+  spotlight,
+}) {
   let win,
     until = 0,
     timeout,
@@ -128,6 +134,11 @@ module.exports = function settings({ track, change, command }) {
       else warning = "Atalho em uso • " + combo;
     };
     register("G", show);
+    if (config.spotlight) {
+      if (globalShortcut.register("Alt+Space", spotlight))
+        shortcuts.add("Alt+Space");
+      else warning = "Alt + Espaço já está em uso";
+    }
     if (config.copy)
       register("C", () => {
         const s = track();
@@ -154,7 +165,12 @@ module.exports = function settings({ track, change, command }) {
         openAtLogin: next.login,
         args: ["--background"],
       });
-    if (old.copy !== next.copy || old.keys !== next.keys) bind();
+    if (
+      old.copy !== next.copy ||
+      old.keys !== next.keys ||
+      old.spotlight !== next.spotlight
+    )
+      bind();
     if (next.engine !== old.engine) void wallpaper();
     if (next.autoCheck && !old.autoCheck) scheduledCheck();
     change(next, old);
@@ -183,6 +199,7 @@ module.exports = function settings({ track, change, command }) {
       await require("electron").shell.openExternal(
         "https://spicetify.app/docs/getting-started/",
       );
+    if (op === "library") return library();
     if (op === "catalog")
       return require("../icons").catalog.map(({ id, name, category }) => ({
         id,
@@ -245,6 +262,13 @@ module.exports = function settings({ track, change, command }) {
       return { ...config, wall, deviceInfo: device };
     },
     show,
+    editWidgets() {
+      show();
+      const view = win.webContents;
+      const open = () => view.send("show-widgets");
+      if (view.isLoading()) view.once("did-finish-load", open);
+      else open();
+    },
     ping,
     output(v) {
       device = v;

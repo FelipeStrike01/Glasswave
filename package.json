@@ -1,6 +1,6 @@
 {
   "name": "glasswave-desktop",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Dock, mídia e controles de tela para Windows",
   "main": "src/main.js",
   "author": "Glasswave",

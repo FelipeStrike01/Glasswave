@@ -9,6 +9,7 @@ const glyphs = [
   "M5 3v11m0 4v3M12 3v3m0 4v11M19 3v8m0 4v6M3 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0ZM10 8a2 2 0 1 0 4 0 2 2 0 1 0-4 0ZM17 13a2 2 0 1 0 4 0 2 2 0 1 0-4 0Z",
   "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   "M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4",
+  "M4 4h7v10H4zM15 4h5v5h-5zM15 13h5v7h-5zM4 18h7",
 ];
 const icon = (i) =>
   '<svg viewBox="0 0 24 24"><path d="' + glyphs[i] + '"/></svg>';
@@ -51,7 +52,7 @@ function gallery() {
   $("hint").textContent =
     data.config.iconTheme === "native"
       ? "Prévia do tema Dark. Selecione Dark ou White para aplicar ao Dock."
-      : "150 aplicativos · Os demais mantêm seus ícones originais.";
+      : apps.length + " aplicativos · Os demais usam os ícones do sistema.";
 }
 $("findApp").oninput = () => {
   page = 0;
@@ -71,7 +72,7 @@ api.call("catalog").then((v) => {
 });
 function updatePanel() {
   const u = data.update || { phase: "dev" };
-  const dot = document.querySelector("nav button:last-child");
+  const dot = document.querySelector("nav button:nth-child(7)");
   dot?.classList.toggle("news", ["available", "ready"].includes(u.phase));
   const [text, button, op] = {
     idle: [
@@ -171,7 +172,128 @@ async function execute(op, v, redraw = true) {
     $("saved").textContent = "Não foi possível aplicar o ajuste";
   }
 }
+function widgetEditor() {
+  const host = document.createElement("div");
+  host.className = "widgets";
+  host.innerHTML =
+    '<div class="widgetTitle"><strong>Minha Ilha</strong><output></output></div><p>Escolha o nome e a ação de cada aplicativo. O mixer destaca o canal quando há áudio ativo.</p><div class="configured"></div><input class="find" type="search" placeholder="Adicionar por nome ou ID do aplicativo" aria-label="Localizar aplicativo"><div class="matches">Lendo aplicativos…</div>';
+  const list = data.config.widgets.map((w) => ({ ...w })),
+    input = host.querySelector(".find"),
+    matches = host.querySelector(".matches");
+  host.querySelector("output").textContent = list.length + " / 6";
+  const save = (redraw = true) => execute("set", { widgets: list }, redraw);
+  function row(app) {
+    const el = document.createElement("div");
+    el.className = "widgetRow";
+    const img = new Image();
+    img.alt = "";
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = "../dock/app.svg";
+    };
+    img.src = app.icon || "../dock/app.svg";
+    const text = document.createElement("div"),
+      id = document.createElement("small");
+    id.textContent = app.id;
+    id.title = app.id;
+    text.append(id);
+    el.append(img, text);
+    return el;
+  }
+  function button(text, title, action) {
+    const b = document.createElement("button");
+    b.textContent = text;
+    b.title = title;
+    b.setAttribute("aria-label", title);
+    b.onclick = action;
+    return b;
+  }
+  api
+    .call("library")
+    .then((library) => {
+      list.forEach((w, i) => {
+        const app = library.find((a) => a.id === w.id) || {
+          name: "Indisponível",
+          id: w.id,
+        };
+        const el = row(app),
+          label = document.createElement("input"),
+          action = document.createElement("select");
+        label.maxLength = 32;
+        label.value = w.label;
+        label.placeholder = app.name;
+        label.setAttribute("aria-label", "Nome de " + app.name);
+        label.onchange = () => {
+          w.label = label.value.trim();
+          save(false);
+        };
+        action.setAttribute("aria-label", "Ação de " + app.name);
+        action.add(new Option("Abrir ou focar", "focus"));
+        action.add(new Option("Iniciar app", "launch"));
+        action.add(new Option("Mixer de áudio", "audio"));
+        action.value = w.action;
+        action.onchange = () => {
+          w.action = action.value;
+          save(false);
+        };
+        const up = button("↑", "Mover para cima", () => {
+          [list[i - 1], list[i]] = [list[i], list[i - 1]];
+          save();
+        });
+        up.disabled = !i;
+        el.lastChild.prepend(label);
+        el.append(
+          action,
+          up,
+          button("×", "Remover " + app.name, () => {
+            list.splice(i, 1);
+            save();
+          }),
+        );
+        host.querySelector(".configured").append(el);
+      });
+      input.disabled = list.length >= 6;
+      if (input.disabled) {
+        input.placeholder = "Remova um widget para incluir outro.";
+        matches.replaceChildren();
+        return;
+      }
+      input.oninput = () => {
+        const query = simplify(input.value.trim());
+        const results = library.filter(
+          (a) =>
+            !list.some((w) => w.id === a.id) &&
+            simplify(a.name + " " + a.id).includes(query),
+        );
+        matches.replaceChildren(
+          ...results.map((a) => {
+            const el = row(a),
+              name = document.createElement("strong");
+            name.textContent = a.name;
+            el.lastChild.prepend(name);
+            el.append(
+              button("+", "Adicionar " + a.name, () => {
+                if (list.length < 6 && !list.some((w) => w.id === a.id)) {
+                  list.push({ id: a.id, label: "", action: "focus" });
+                  save();
+                }
+              }),
+            );
+            return el;
+          }),
+        );
+        if (!results.length)
+          matches.textContent = "Nenhum aplicativo encontrado.";
+      };
+      input.oninput();
+    })
+    .catch(() => {
+      matches.textContent = "Não foi possível carregar os aplicativos.";
+    });
+  return host;
+}
 function field([key, name, desc, def, opts, max, unit]) {
+  if (key === "widgets") return widgetEditor();
   const row = document.createElement("label");
   row.className = "field";
   row.innerHTML =
@@ -300,6 +422,7 @@ function draw() {
         "Ctrl + Alt + Shift + G abre estas preferências.",
         "",
         "",
+        "Na Ilha, abra Hoje para usar seus widgets.",
       ][section];
   $("gallery").hidden = !!search || section !== 5;
   $("updates").hidden = !!search || section !== 6;
@@ -340,6 +463,11 @@ api.listen((v) => {
   data = v;
   if (refresh && !document.activeElement?.id.startsWith("set-")) draw();
   else preview();
+});
+api.onWidgets?.(() => {
+  section = 7;
+  $("query").value = "";
+  if (data) draw();
 });
 api.onUpdates?.(() => {
   section = 6;

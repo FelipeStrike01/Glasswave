@@ -7,10 +7,10 @@ const { catalog, identify, themedIcon } = require("../src/icons");
 const { validate } = require("../src/settings/preferences");
 const { selected } = require("../src/windows/wallpaper");
 const updates = require("../src/updates");
-test("150 apps em seis grupos de 25, cada um com dois SVG únicos", () => {
+test("225 apps em nove grupos de 25, cada um com dois SVG únicos", () => {
   const count = new Map(),
     files = new Set();
-  assert.equal(catalog.length, 150);
+  assert.equal(catalog.length, 225);
   for (const app of catalog) {
     count.set(app.category, (count.get(app.category) || 0) + 1);
     for (const exe of app.exe)
@@ -27,8 +27,8 @@ test("150 apps em seis grupos de 25, cada um com dois SVG únicos", () => {
       files.add(svg);
     }
   }
-  assert.equal(files.size, 300);
-  assert.deepEqual([...count.values()], [25, 25, 25, 25, 25, 25]);
+  assert.equal(files.size, 450);
+  assert.deepEqual([...count.values()], Array(9).fill(25));
 });
 test("Ícones nativos, apps da Store e perfis importados", () => {
   assert.equal(themedIcon("chrome.exe", "Chrome", "native"), null);

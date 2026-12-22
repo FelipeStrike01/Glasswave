@@ -1,6 +1,6 @@
 # Ícones do Glasswave
 
-150 aplicativos em dois temas. Selecione uma imagem para ampliar. Os desenhos vetoriais estão nas pastas [Dark](../../src/icons/dark) e [White](../../src/icons/white).
+225 aplicativos em dois temas. Selecione uma imagem para ampliar. Os desenhos vetoriais estão nas pastas [Dark](../../src/icons/dark) e [White](../../src/icons/white).
 
 ## 1 · Essenciais
 
@@ -39,3 +39,21 @@
 [![Jogos e utilitários White](white-6.png)](white-6.png)
 
 [Fontes e marcas](../../src/icons/SOURCES.txt) · [Voltar ao Glasswave](../../README.md)
+
+## 7 · Ferramentas do Windows
+
+[![Ferramentas do Windows Dark](dark-7.png)](dark-7.png)
+
+[![Ferramentas do Windows White](white-7.png)](white-7.png)
+
+## 8 · Trabalho e comunicação
+
+[![Trabalho e comunicação Dark](dark-8.png)](dark-8.png)
+
+[![Trabalho e comunicação White](white-8.png)](white-8.png)
+
+## 9 · Ferramentas e mídia
+
+[![Ferramentas e mídia Dark](dark-9.png)](dark-9.png)
+
+[![Ferramentas e mídia White](white-9.png)](white-9.png)

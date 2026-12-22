@@ -16,7 +16,7 @@ Execute `npm ci`, `npm test` e `npm run build` em uma cópia limpa. Faça a veri
 
 ## Atualizações, temas e paleta
 
-- [ ] Conferir os 25 ícones em cada uma das seis páginas de cada tema, incluindo a busca e os botões de navegação. Alternar para Originais.
+- [ ] Conferir os 25 ícones em cada uma das nove páginas de cada tema, incluindo a busca e os botões de navegação. Alternar para Originais.
 - [ ] Ativar e desativar Wallpaper Engine em Aparência e confirmar a fonte da paleta com uma cena ativa e com o app fechado.
 - [ ] Conferir se o instalador corresponde ao tamanho e ao SHA-512 do arquivo `latest.yml`.
 - [ ] Conferir o estado da versão atual, uma versão anterior e a recuperação após uma consulta offline. O instalador só pode abrir após a confirmação.
@@ -29,3 +29,8 @@ Execute `npm ci`, `npm test` e `npm run build` em uma cópia limpa. Faça a veri
 - [ ] Abrir o Iniciar, pesquisar um aplicativo, iniciar com Enter e fechar o painel com Esc.
 - [ ] Minimizar uma janela e restaurá-la pela seta. Verificar o painel de segundo plano e o acesso à bandeja nativa.
 - [ ] Em Música, abrir o guia do Spicetify sem executar comandos de instalação.
+- [ ] Testar Win esquerdo e direito, Win + S, Alt + Espaço, seleção com setas, Enter e Esc. Verificar se Win + E, Win + D e Ctrl + Esc mantêm a ação nativa.
+- [ ] Desativar a opção Tecla Windows e alternar a barra original. Confirmar que StartKey encerra e que o atalho independente do Spotlight respeita seu próprio ajuste.
+- [ ] Abrir o mixer, ajustar e silenciar um app de teste, conferir outros canais e restaurar os valores. Trocar a saída do sistema.
+- [ ] Adicionar e reordenar seis widgets, importar o perfil, testar ações e verificar o estado de um app ausente.
+- [ ] Reverter a rolagem no meio da transição entre Música, Controles e Hoje. Repetir com movimento reduzido.

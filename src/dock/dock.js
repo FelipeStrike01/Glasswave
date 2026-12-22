@@ -39,9 +39,12 @@ module.exports = function createDock(
   getTrack = () => ({ connected: false }),
   control = () => {},
   prefs,
+  widgets = () => {},
 ) {
   const panels = require("./panels")({
     nativeTray: tray,
+    widgets,
+    attach: (value) => send("attached", value),
     settings: () => control("settings"),
     restore(id) {
       if (typeof id === "number") {
@@ -175,6 +178,7 @@ module.exports = function createDock(
     icons = new Map(),
     byWindow = new Map();
   const names = {
+    robloxplayerbeta: "Roblox",
     explorer: "Explorador de Arquivos",
     chrome: "Google Chrome",
     steamwebhelper: "Steam",
@@ -249,10 +253,41 @@ module.exports = function createDock(
     );
     if (guard.stdin.writable) guard.stdin.write(`keep ${reserve}\n`);
   }
+  let keys;
+  function bindStart() {
+    if (!enabled || !prefs.replaceStart || !guard) {
+      keys?.stdin.end();
+      keys = null;
+      return;
+    }
+    if (keys) return;
+    const proc = (keys = spawn(
+      path.join(path.dirname(exe), "StartKey.exe"),
+      [],
+      { windowsHide: true, stdio: ["pipe", "pipe", "ignore"] },
+    ));
+    proc.stdin.on("error", () => {});
+    proc.on("error", () => {});
+    proc.once("close", () => {
+      if (keys === proc) keys = null;
+    });
+    readline.createInterface({ input: proc.stdout }).on("line", (cmd) => {
+      if (
+        proc !== keys ||
+        !enabled ||
+        !layout ||
+        !["start", "search"].includes(cmd)
+      )
+        return;
+      if (popup) send("dismiss-player");
+      panels.toggle(cmd);
+    });
+  }
   function stop() {
     panels.close();
     popup = false;
     enabled = false;
+    bindStart();
     visible = false;
     restore();
     clearInterval(interval);
@@ -340,6 +375,7 @@ module.exports = function createDock(
     items = next;
 
     rows.unshift({ name: "Iniciar", icon: "start.svg" });
+    rows.push({ name: "Mixer de áudio", icon: "mixer.svg" });
     rows.push({ name: "Minimizados e bandeja", icon: "tray.svg" });
     const { bounds: b, scaleFactor: scale } = screen.getPrimaryDisplay();
     const bar = prefs.height,
@@ -430,7 +466,7 @@ module.exports = function createDock(
       }
       win.webContents.send("icons", rows, layout);
     }
-    panels.update({ monitor, layout, bounds }, rows.slice(1, -1), items, prefs);
+    panels.update({ monitor, layout, bounds }, rows.slice(1, -2), items, prefs);
     if (!visible) {
       // Start with both layers fully offscreen. The renderer publishes the
       // actual glass position each frame, even on mid-flight reversal.
@@ -512,9 +548,11 @@ module.exports = function createDock(
       menu(i - 1);
       return;
     }
-    if (i === 0 || i === items.length + 1) {
+    if (i === 0 || i === items.length + 1 || i === items.length + 2) {
       if (popup) send("dismiss-player");
-      panels.toggle(i === 0 ? "start" : "tray");
+      panels.toggle(
+        i === 0 ? "start" : i === items.length + 1 ? "mixer" : "tray",
+      );
       return;
     }
     panels.close();
@@ -605,6 +643,7 @@ module.exports = function createDock(
       lastBeat = Date.now();
       if (layout && !guard) {
         renew();
+        bindStart();
         notify(true);
       }
     }
@@ -619,6 +658,8 @@ module.exports = function createDock(
   ipcMain.on("dock-beat", beat);
   const registered = globalShortcut.register(shortcut, toggle);
   if (!registered) console.warn("Atalho do Dock em uso");
+  panels.configure(prefs);
+  panels.album(getTrack().art);
   if (!prefs.nativeBar) start();
   return {
     configure(v) {
@@ -630,13 +671,22 @@ module.exports = function createDock(
       )
         panels.close();
       prefs = v;
+      panels.configure(v);
+      bindStart();
       if (v.nativeBar !== old.nativeBar && !v.nativeBar !== enabled) toggle();
       if (!v.art) popup = false;
       send("options", prefs);
       lastFrame = "";
     },
     toggle,
-    update: (s) => send("track", s),
+    refreshWidgets: panels.refreshWidgets,
+    library: panels.library,
+    openPanel: panels.toggle,
+    widget: panels.widget,
+    update(s) {
+      if ("art" in s || !s.connected) panels.album(s.art);
+      send("track", s);
+    },
     command: (id) => send("media-command", id),
     get enabled() {
       return enabled;
