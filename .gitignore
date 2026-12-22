@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+native/*.exe
+*.log
+*.pdb
+.env
+Thumbs.db
+.vscode/
+.idea/

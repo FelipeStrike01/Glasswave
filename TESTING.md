@@ -1,0 +1,14 @@
+# Validação de uma versão
+
+Execute `npm ci`, `npm test` e `npm run build` em uma cópia limpa. Faça a verificação manual abaixo em Windows 10 e 11 x64. Não confunda a execução da CI com testes visuais nos dois desktops.
+
+- [ ] Instalar sem elevação, abrir, fechar e desinstalar em perfil de teste.
+- [ ] Com o Chrome já maximizado, ligar o Dock e verificar a última linha da tela. Desligar o Dock e conferir a restauração.
+- [ ] Em Preferências → Dock, escolha **Fixo, reservar espaço**. Mude altura e distância da borda com um app maximizado. Ative **Manter a barra do Windows** e confira a volta da barra e da área nativa. Desative e volte à ocultação inteligente.
+- [ ] Repetir com 100%, 125% e 150% de escala. Verificar o canto inferior e a transição até a capa.
+- [ ] Verificar o filtro quente e o brilho com e sem a barra nativa, incluindo a última linha e a última coluna. Restaurar os níveis.
+- [ ] Conferir a saída de áudio após trocar entre fones, headset e caixas.
+- [ ] Abrir dois players. Alternar a fonte e verificar anterior, próxima, pausa e busca em cada um, incluindo o caso de controle indisponível.
+- [ ] Conferir a paleta após a troca do wallpaper e a troca de faixa.
+- [ ] Testar menu de contexto, redução de movimento, perfis e restauração dos padrões.
+- [ ] Fechar pelo menu e verificar a liberação dos atalhos e da área de trabalho.

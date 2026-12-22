@@ -1,0 +1,309 @@
+// Descriptors are the single source of truth for both the form and input validation.
+const groups = [
+  [
+    "Dock",
+    [
+      [
+        "nativeBar",
+        "Manter a barra do Windows",
+        "Desativa o Dock e mantém as janelas acima da barra nativa.",
+        false,
+      ],
+      [
+        "hide",
+        "Visibilidade do Dock",
+        "No modo fixo, as janelas maximizadas param acima do Dock.",
+        "smart",
+        {
+          smart: "Ocultar se cobrir uma janela",
+          edge: "Só na borda",
+          always: "Fixo, reservar espaço",
+        },
+      ],
+      ["height", "Altura", "Tamanho do vidro e dos ícones.", 58, 48, 72, "px"],
+      [
+        "gap",
+        "Distância da borda",
+        "Espaço até a base da tela.",
+        8,
+        0,
+        26,
+        "px",
+      ],
+      ["spacing", "Espaçamento", "Distância entre os ícones.", 12, 4, 26, "px"],
+      ["zoom", "Ampliação", "Aumento do ícone sob o ponteiro.", 72, 0, 95, "%"],
+      ["hints", "Nomes dos apps", "Exibir o nome ao passar o mouse.", true],
+      ["dots", "Indicadores", "Marcar apps em execução.", true],
+      [
+        "pinned",
+        "Atalhos fixados",
+        "Incluir os atalhos da barra do Windows.",
+        true,
+      ],
+      [
+        "edge",
+        "Área de ativação",
+        "Sensibilidade da borda inferior.",
+        2,
+        1,
+        10,
+        "px",
+      ],
+      [
+        "delay",
+        "Tempo para recolher",
+        "Espera depois que o ponteiro sai.",
+        120,
+        0,
+        800,
+        "ms",
+      ],
+    ],
+  ],
+  [
+    "Aparência",
+    [
+      [
+        "palette",
+        "Cor do vidro",
+        "Ajuste automático ou cor personalizada.",
+        "wall",
+        {
+          wall: "Papel de parede",
+          album: "Capa do álbum",
+          manual: "Personalizada",
+          neutral: "Grafite",
+        },
+      ],
+      [
+        "accent",
+        "Cor personalizada",
+        "Ative Personalizada no seletor acima.",
+        "#6286dc",
+        "color",
+      ],
+      [
+        "density",
+        "Opacidade do vidro",
+        "Intensidade do material no Dock.",
+        77,
+        38,
+        100,
+        "%",
+      ],
+      ["radius", "Curvatura", "Arredondamento dos cantos.", 21, 8, 36, "px"],
+      [
+        "motion",
+        "Reduzir movimento",
+        "Respeita também o ajuste do Windows.",
+        false,
+      ],
+      ["speed", "Velocidade", "Resposta das animações.", 100, 60, 180, "%"],
+      [
+        "hoverMusic",
+        "Abrir player ao passar o mouse",
+        "O clique no travessão continua abrindo os controles.",
+        true,
+      ],
+      [
+        "linger",
+        "Fechamento do card",
+        "Intervalo após tirar o mouse.",
+        110,
+        0,
+        1000,
+        "ms",
+      ],
+    ],
+  ],
+  [
+    "Música",
+    [
+      [
+        "source",
+        "Fonte de mídia",
+        "Automático prioriza quem está tocando.",
+        "auto",
+        "sources",
+      ],
+      ["art", "Capa no Dock", "Clique na capa para abrir o mini player.", true],
+      [
+        "device",
+        "Ícone da saída",
+        "Identificar o dispositivo de áudio padrão.",
+        true,
+      ],
+      [
+        "flip",
+        "Inverter troca de páginas",
+        "Inverte a direção de rolagem no card superior.",
+        false,
+      ],
+      [
+        "jump",
+        "Avanço e retrocesso",
+        "Use os botões no mini player.",
+        10,
+        5,
+        45,
+        "s",
+      ],
+      ["wheel", "Volume pela capa", "Gire a roda sobre a capa do Dock.", true],
+      [
+        "middle",
+        "Clique do meio",
+        "Pausar ou retomar ao clicar com a roda na capa.",
+        true,
+      ],
+      [
+        "step",
+        "Passo de volume",
+        "Ajuste por movimento da roda.",
+        3,
+        1,
+        10,
+        "%",
+      ],
+      [
+        "remain",
+        "Tempo restante",
+        "Desative para exibir a duração total.",
+        true,
+      ],
+      ["slide", "Deslizar capas", "Animar a troca de faixas.", true],
+    ],
+  ],
+  [
+    "Tela e foco",
+    [
+      [
+        "warm",
+        "Intensidade do filtro",
+        "Tonalidade quente na tela principal.",
+        14,
+        4,
+        40,
+        "%",
+      ],
+      [
+        "schedule",
+        "Filtro automático",
+        "Liga e desliga o filtro quente nos horários abaixo.",
+        false,
+      ],
+      [
+        "from",
+        "Início do filtro",
+        "Hora local, no formato de 24 horas.",
+        20,
+        0,
+        23,
+        "h",
+      ],
+      [
+        "until",
+        "Fim do filtro",
+        "Use horas diferentes para ativar o período.",
+        7,
+        0,
+        23,
+        "h",
+      ],
+      [
+        "limit",
+        "Escurecimento máximo",
+        "Limite do filtro de brilho por software.",
+        78,
+        30,
+        90,
+        "%",
+      ],
+      [
+        "focus",
+        "Sessão de foco",
+        "Duração da próxima sessão.",
+        25,
+        1,
+        120,
+        "min",
+      ],
+      [
+        "notify",
+        "Aviso de conclusão",
+        "Notificar quando a sessão terminar.",
+        true,
+      ],
+      [
+        "sleep",
+        "Pausa programada",
+        "Tempo até pausar o áudio ao iniciar o timer.",
+        30,
+        1,
+        120,
+        "min",
+      ],
+    ],
+  ],
+  [
+    "Sistema",
+    [
+      [
+        "login",
+        "Iniciar com o Windows",
+        "Iniciar em segundo plano após o login.",
+        false,
+      ],
+      [
+        "keys",
+        "Atalhos de mídia",
+        "Ctrl + Alt + Shift com ←, → ou Espaço.",
+        false,
+      ],
+      [
+        "copy",
+        "Atalho para copiar a música",
+        "Ctrl + Alt + Shift + C copia a faixa e o artista.",
+        true,
+      ],
+      [
+        "panel",
+        "Abrir preferências ao iniciar",
+        "Somente no início manual.",
+        false,
+      ],
+    ],
+  ],
+];
+const fields = groups.flatMap((g) => g[1]);
+const defaults = Object.fromEntries(
+  fields.map(([key, , , value]) => [key, value]),
+);
+function validate(input) {
+  const out = { ...defaults };
+  for (const [k, , , d, opts, max] of fields) {
+    const v = input?.[k];
+    if (typeof v !== typeof d) continue;
+    if (typeof d === "number") {
+      if (Number.isFinite(v))
+        out[k] = Math.round(Math.min(max, Math.max(opts, v)));
+      continue;
+    }
+    if (
+      typeof d === "boolean" ||
+      (opts === "sources" && v.length < 300 && !/[\r\n]/.test(v)) ||
+      (opts === "color" && /^#[a-f0-9]{6}$/i.test(v)) ||
+      (typeof opts === "object" && Object.hasOwn(opts, v))
+    )
+      out[k] = v;
+  }
+  // Preserve the taskbar choice made in profiles using the earlier Dock switch.
+  if (typeof input?.nativeBar !== "boolean" && typeof input?.dock === "boolean")
+    out.nativeBar = !input.dock;
+  return out;
+}
+function inPeriod(hour, from, until) {
+  return from < until
+    ? hour >= from && hour < until
+    : from !== until && (hour >= from || hour < until);
+}
+module.exports = { groups, defaults, validate, inPeriod };

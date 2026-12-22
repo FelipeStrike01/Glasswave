@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';img-src 'self' data:; style-src 'self' 'unsafe-inline'"
+    />
+    <title>Glasswave</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <aside>
+      <header>
+        <svg viewBox="0 0 40 40">
+          <path d="M5 15v10m7-19v28m8-22v16m8-20v24m7-16v8" /></svg
+        >Glasswave
+      </header>
+      <div class="search">
+        <svg viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="7" />
+          <path d="m15 15 6 6" /></svg
+        ><input
+          type="search"
+          placeholder="Buscar ajustes"
+          id="query"
+          aria-label="Buscar ajustes"
+        />
+      </div>
+      <nav></nav>
+      <footer>
+        <button id="import">Importar perfil</button
+        ><button id="export">Exportar perfil</button
+        ><button id="reset">Restaurar padrões</button
+        ><small id="version"></small>
+      </footer>
+    </aside>
+    <main>
+      <div class="title">
+        <h1></h1>
+        <span id="saved" role="status"></span>
+      </div>
+      <section id="preview">
+        <div class="art"></div>
+        <div id="mock"></div>
+        <div id="styles">
+          <button>Compacto</button><button>Clássico</button
+          ><button>Amplo</button>
+        </div>
+      </section>
+      <div id="content"></div>
+      <div id="extra"></div>
+      <div id="hint"></div>
+    </main>
+    <dialog>
+      <h2>Restaurar os ajustes?</h2>
+      <p>As alterações atuais serão substituídas pelas opções iniciais.</p>
+      <form method="dialog">
+        <button>Cancelar</button><button value="reset">Restaurar</button>
+      </form>
+    </dialog>
+    <script src="settings-render.js"></script>
+  </body>
+</html>
