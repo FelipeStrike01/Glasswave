@@ -24,6 +24,15 @@ const {
   reservedHeight,
 } = require("./dock-visibility");
 const { themedIcon } = require("../icons");
+const moveDock = user.func(
+  "int SetWindowPos(uintptr_t,uintptr_t,int,int,int,int,uint32_t)",
+);
+const readRect = user.func("int GetWindowRect(uintptr_t,_Out_ int32_t*)");
+const find = user.func(
+  "uintptr_t FindWindowExW(uintptr_t,uintptr_t,str16,str16)",
+);
+const post = user.func("int PostMessageW(uintptr_t,uint,uintptr_t,intptr_t)");
+const isVisible = user.func("int IsWindowVisible(uintptr_t)");
 const shortcut = "Control+Alt+Shift+D";
 module.exports = function createDock(
   notify,
@@ -312,6 +321,7 @@ module.exports = function createDock(
     if (instance !== win || !enabled) return;
     items = next;
 
+    rows.push({ name: "Ícones ocultos do Windows", icon: "../dock/tray.svg" });
     const { bounds: b, scaleFactor: scale } = screen.getPrimaryDisplay();
     const bar = prefs.height,
       bottom = prefs.gap,
@@ -353,13 +363,26 @@ module.exports = function createDock(
       ),
     );
     const frame = JSON.stringify([
-      rows.map(({ icon, ...row }, i) => [row, next[i].key]),
+      rows.map(({ icon, ...row }, i) => [row, next[i]?.key]),
       nextBounds,
       bar,
       prefs.iconTheme,
       prefs.radius,
       prefs.gap,
     ]);
+    // Reanchor after Windows changes the work area during a resize.
+    const hwnd = win.getNativeWindowHandle().readBigUInt64LE();
+    const rect = new Int32Array(4);
+    const dest = screen.dipToScreenRect(win, nextBounds);
+    if (
+      readRect(hwnd, rect) &&
+      (rect[0] !== dest.x ||
+        rect[1] !== dest.y ||
+        rect[2] - rect[0] !== dest.width ||
+        rect[3] - rect[1] !== dest.height)
+    ) {
+      moveDock(hwnd, 0, dest.x, dest.y, dest.width, dest.height, 0x414);
+    }
     if (lastFrame !== frame || data.apps.some((a) => a.icon)) {
       lastFrame = frame;
       const moved =
@@ -383,7 +406,6 @@ module.exports = function createDock(
         width,
       };
       if (moved) {
-        win.setBounds(bounds);
         blur?.position(bounds);
         hit = null;
       }
@@ -422,6 +444,21 @@ module.exports = function createDock(
     if (a.min) show(a.id, 9);
     activate(a.id);
   }
+  function tray() {
+    const shell = find(0, 0, "Shell_TrayWnd", null);
+    const notify = shell && find(shell, 0, "TrayNotifyWnd", null);
+    const button = notify && find(notify, 0, "Button", null);
+    const old = guard;
+    if (button) post(button, 0xf5, 0, 0);
+    setTimeout(() => {
+      if (
+        old === guard &&
+        guard?.stdin.writable &&
+        !isVisible(find(0, 0, "NotifyIconOverflowWindow", null))
+      )
+        guard.stdin.write("tray\n");
+    }, 250);
+  }
   function menu(index) {
     const item = items[index];
     const entries = (item?.windows || []).map((a) => ({
@@ -438,6 +475,7 @@ module.exports = function createDock(
       label: "Preferências do Glasswave",
       click: () => control("settings"),
     });
+    entries.push({ label: "Ícones ocultos do Windows", click: tray });
     entries.push({ label: "Restaurar barra do Windows", click: stop });
     menuOpen = true;
     Menu.buildFromTemplate(entries).popup({
@@ -453,6 +491,7 @@ module.exports = function createDock(
       menu(i);
       return;
     }
+    if (i === items.length) return tray();
     const row = items[i];
     if (!row) return;
     if (row.windows.length > 1) menu(i);

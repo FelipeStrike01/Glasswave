@@ -6,7 +6,7 @@
 
 **Um Dock na base da tela. Sua música e os controles do Windows no topo.**
 
-[![Baixar para Windows x64](https://img.shields.io/badge/Baixar_para_Windows_x64-v1.1.0-7562D9?style=for-the-badge)](https://github.com/FelipeStrike01/Glasswave/releases/download/v1.1.0/Glasswave-Setup-1.1.0-x64.exe)
+[![Baixar para Windows x64](https://img.shields.io/badge/Baixar_para_Windows_x64-v1.1.1-7562D9?style=for-the-badge)](https://github.com/FelipeStrike01/Glasswave/releases/download/v1.1.1/Glasswave-Setup-1.1.1-x64.exe)
 [![Compilação no Windows](https://github.com/FelipeStrike01/Glasswave/actions/workflows/windows.yml/badge.svg)](https://github.com/FelipeStrike01/Glasswave/actions/workflows/windows.yml)
 
 [Instalação](#instalação) · [Temas](#temas-do-dock) · [Atualizações](#atualizações) · [Escolher a barra](#escolher-a-barra) · [Atalhos](#atalhos) · [Compilar](#desenvolvimento) · [Releases](https://github.com/FelipeStrike01/Glasswave/releases)
@@ -28,15 +28,15 @@ O Glasswave acompanha a sessão de mídia ativa do Windows. Se dois apps estiver
 
 ## Instalação
 
-1. [Baixe o instalador x64 da versão 1.1.0](https://github.com/FelipeStrike01/Glasswave/releases/download/v1.1.0/Glasswave-Setup-1.1.0-x64.exe).
-2. Execute `Glasswave-Setup-1.1.0-x64.exe`, escolha a pasta e abra o Glasswave pelo menu Iniciar.
+1. [Baixe o instalador x64 da versão 1.1.1](https://github.com/FelipeStrike01/Glasswave/releases/download/v1.1.1/Glasswave-Setup-1.1.1-x64.exe).
+2. Execute `Glasswave-Setup-1.1.1-x64.exe`, escolha a pasta e abra o Glasswave pelo menu Iniciar.
 3. Pressione <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> para personalizar o app.
 
-O instalador ainda não tem assinatura digital. O Windows pode exibir um aviso de fornecedor desconhecido. A [página da versão](https://github.com/FelipeStrike01/Glasswave/releases/tag/v1.1.0) traz o SHA-256 para conferir o download.
+O instalador ainda não tem assinatura digital. O Windows pode exibir um aviso de fornecedor desconhecido. A [página da versão](https://github.com/FelipeStrike01/Glasswave/releases/tag/v1.1.1) traz o SHA-256 para conferir o download.
 
 ## Atualizações
 
-**Quem usa a v1.0.0 precisa instalar a v1.1.0 uma vez.** A partir dela, o Glasswave consulta a versão estável no GitHub ao iniciar e a cada seis horas. Para conferir manualmente, abra **Preferências → Atualizações → Verificar agora**.
+**Quem usa a v1.0.0 precisa instalar a v1.1.1 uma vez.** Desde a v1.1.0, o Glasswave consulta a versão estável no GitHub ao iniciar e a cada seis horas. Para conferir manualmente, abra **Preferências → Atualizações → Verificar agora**.
 
 Quando houver uma versão nova, clique em **Baixar atualização**. Depois da conferência do SHA-512, escolha **Instalar e reiniciar**. Salve o trabalho antes de confirmar. O instalador do Windows será aberto. Quem estiver executando a pasta portátil também receberá o instalador e deverá usar o atalho da nova instalação.
 
@@ -75,6 +75,8 @@ Em **Preferências → Dock**, escolha onde as janelas maximizadas devem termina
 _As capturas mostram a interface do Glasswave com música, ícones e fundo de demonstração._
 
 ## Atalhos
+
+Clique na seta à direita dos apps para abrir os ícones ocultos. Se o Windows não expuser o painel diretamente, a barra nativa aparece por nove segundos. Em **Preferências → Música**, use **Instalar Spicetify** para abrir o guia oficial.
 
 | Ação | Como fazer |
 | --- | --- |

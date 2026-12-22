@@ -179,6 +179,10 @@ module.exports = function settings({ track, change, command }) {
   }
   ipcMain.handle("settings", async (e, op, value) => {
     if (e.sender !== win?.webContents) return;
+    if (op === "spicetify")
+      await require("electron").shell.openExternal(
+        "https://spicetify.app/docs/getting-started/",
+      );
     if (op === "catalog")
       return require("../icons").catalog.map(({ id, name, category }) => ({
         id,

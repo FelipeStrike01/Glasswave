@@ -153,6 +153,7 @@ class Desktop {
         RectangleNative owned=saved;
         IntPtr hidden=IntPtr.Zero;
         bool restoreRequested=false;
+        DateTime revealUntil=DateTime.MinValue;
         try {
             while(true){
                 var pending=Task.Factory.StartNew(()=>Console.ReadLine());
@@ -160,6 +161,14 @@ class Desktop {
                 int pixels=0;
                 string line=pending.Result;
                 if(line=="restore"){restoreRequested=true;break;}
+                if(line=="tray"){
+                    var shell=FindWindow("Shell_TrayWnd",null);
+                    if(shell==IntPtr.Zero)break;
+                    ShowWindow(shell,4);
+                    revealUntil=DateTime.UtcNow.AddSeconds(9);
+                    continue;
+                }
+                if(DateTime.UtcNow<revealUntil)continue;
                 if(line!="keep" && (!line.StartsWith("keep ") ||
                    !Int32.TryParse(line.Substring(5),out pixels) || pixels<0 || pixels>height/2))break;
                 var target=applied;

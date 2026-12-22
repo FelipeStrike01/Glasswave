@@ -278,7 +278,12 @@ function draw() {
       ? "Cancelar pausa programada"
       : "Iniciar pausa programada";
     b.onclick = () => execute("sleep");
-    $("extra").append(b);
+    const install = document.createElement("button");
+    install.textContent = "Instalar Spicetify ↗";
+    install.title = "Abrir o guia oficial de instalação";
+    install.style.marginLeft = "10px";
+    install.onclick = () => api.call("spicetify");
+    $("extra").append(b, install);
   }
   $("hint").textContent = search
     ? ""
