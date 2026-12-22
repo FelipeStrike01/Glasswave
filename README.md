@@ -6,10 +6,10 @@
 
 **Um Dock na base da tela. Sua música e os controles do Windows no topo.**
 
-[![Baixar para Windows x64](https://img.shields.io/badge/Baixar_para_Windows_x64-v1.0.0-7562D9?style=for-the-badge)](https://github.com/FelipeStrike01/Glasswave/releases/download/v1.0.0/Glasswave-Setup-1.0.0-x64.exe)
+[![Baixar para Windows x64](https://img.shields.io/badge/Baixar_para_Windows_x64-v1.1.0-7562D9?style=for-the-badge)](https://github.com/FelipeStrike01/Glasswave/releases/download/v1.1.0/Glasswave-Setup-1.1.0-x64.exe)
 [![Compilação no Windows](https://github.com/FelipeStrike01/Glasswave/actions/workflows/windows.yml/badge.svg)](https://github.com/FelipeStrike01/Glasswave/actions/workflows/windows.yml)
 
-[Instalação](#instalação) · [Escolher a barra](#escolher-a-barra) · [Atalhos](#atalhos) · [Compilar](#desenvolvimento) · [Releases](https://github.com/FelipeStrike01/Glasswave/releases)
+[Instalação](#instalação) · [Temas](#temas-do-dock) · [Atualizações](#atualizações) · [Escolher a barra](#escolher-a-barra) · [Atalhos](#atalhos) · [Compilar](#desenvolvimento) · [Releases](https://github.com/FelipeStrike01/Glasswave/releases)
 
 <img src="docs/images/dock.png" width="677" alt="Dock do Glasswave com ampliação dos ícones e mini player aberto à direita">
 
@@ -28,11 +28,37 @@ O Glasswave acompanha a sessão de mídia ativa do Windows. Se dois apps estiver
 
 ## Instalação
 
-1. [Baixe o instalador x64 da versão 1.0.0](https://github.com/FelipeStrike01/Glasswave/releases/download/v1.0.0/Glasswave-Setup-1.0.0-x64.exe).
-2. Execute `Glasswave-Setup-1.0.0-x64.exe`, escolha a pasta e abra o Glasswave pelo menu Iniciar.
+1. [Baixe o instalador x64 da versão 1.1.0](https://github.com/FelipeStrike01/Glasswave/releases/download/v1.1.0/Glasswave-Setup-1.1.0-x64.exe).
+2. Execute `Glasswave-Setup-1.1.0-x64.exe`, escolha a pasta e abra o Glasswave pelo menu Iniciar.
 3. Pressione <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> para personalizar o app.
 
-O instalador ainda não tem assinatura digital. O Windows pode exibir um aviso de fornecedor desconhecido. A [página da versão](https://github.com/FelipeStrike01/Glasswave/releases/tag/v1.0.0) traz o SHA-256 para conferir o download.
+O instalador ainda não tem assinatura digital. O Windows pode exibir um aviso de fornecedor desconhecido. A [página da versão](https://github.com/FelipeStrike01/Glasswave/releases/tag/v1.1.0) traz o SHA-256 para conferir o download.
+
+## Atualizações
+
+**Quem usa a v1.0.0 precisa instalar a v1.1.0 uma vez.** A partir dela, o Glasswave consulta a versão estável no GitHub ao iniciar e a cada seis horas. Para conferir manualmente, abra **Preferências → Atualizações → Verificar agora**.
+
+Quando houver uma versão nova, clique em **Baixar atualização**. Depois da conferência do SHA-512, escolha **Instalar e reiniciar**. Salve o trabalho antes de confirmar. O instalador do Windows será aberto. Quem estiver executando a pasta portátil também receberá o instalador e deverá usar o atalho da nova instalação.
+
+<details>
+<summary>Ver a tela de atualizações</summary>
+
+![Preferências de atualização](docs/images/atualizacoes.png)
+
+</details>
+
+## Temas do Dock
+
+Escolha **Dark**, **White** ou **Originais** em **Preferências → Ícones**. A galeria tem busca e seis páginas com 25 apps cada. A mudança é imediata e vale só para o Dock. Os apps sem correspondência continuam com o ícone do Windows.
+
+<p align="center">
+<img src="docs/icons/dark-1.png" width="49%" alt="Ícones Dark">
+<img src="docs/icons/white-1.png" width="49%" alt="Ícones White">
+</p>
+
+[Ver as 12 páginas](docs/icons/README.md) · [Baixar os 300 SVG](https://github.com/FelipeStrike01/Glasswave/releases/download/v1.1.0/Glasswave-Icons-1.1.0.zip)
+
+Em **Aparência → Cor do vidro**, escolha **Papel de parede**. Com a integração do Wallpaper Engine ligada, a cor vem da prévia do projeto selecionado no monitor principal. A verificação ocorre a cada 15 segundos. A paleta acompanha a troca de cena, sem amostrar cada quadro da animação. Se a cena estiver indisponível ou sem prévia, o Glasswave tenta usar o fundo do Windows.
 
 ## Escolher a barra
 
@@ -90,18 +116,21 @@ Use Node.js 24 ou 26 x64, npm e Git no Windows. A primeira compilação baixa de
 
 ```powershell
 npm ci
+npm run icons
 npm test
 npm start
 npm run portable
 npm run build
 ```
 
-O instalador NSIS e a pasta `win-unpacked` são gerados em `dist/`. A compilação padrão não possui certificado de assinatura. Não distribua certificados ou dados pessoais no repositório.
+A compilação em `dist/` gera a pasta `win-unpacked`, o instalador NSIS, o arquivo `.exe.blockmap` e o manifesto `latest.yml`. Publique os três arquivos da mesma compilação juntos na release estável com a tag `vX.Y.Z`. Mantenha os nomes gerados para o [electron-updater](https://www.electron.build/v26/docs/features/auto-update/) encontrar o instalador. A compilação padrão não possui certificado de assinatura. Não distribua certificados ou dados pessoais no repositório.
 
 | Caminho | Função |
 | --- | --- |
 | `src/main.js` | Ciclo de vida, IPC e integração das janelas |
 | `src/dock/` | Visibilidade, ampliação, mini player e barra |
+| `src/icons/` | Catálogo, fontes, associação de apps e SVG |
+| `src/updates/` | Consulta, download e instalação |
 | `src/player/` | Player superior e Central de Controle |
 | `src/settings/` | Preferências, validação e atalhos |
 | `src/shared/` | Movimento, cores, vidro e ícones de saída |
@@ -114,6 +143,8 @@ A integração contínua em `.github/workflows/windows.yml` testa e empacota em 
 
 ## Dados e distribuição
 
-O aplicativo usa a miniatura do papel de parede mantida pelo Windows e não captura a tela para calcular a paleta. A arte, a lista de janelas e os metadados de mídia são processados localmente. Preferências ficam em `preferences.json` na pasta de dados do Electron. O perfil exportado pode incluir o identificador do app de mídia selecionado.
+A paleta usa apenas a miniatura do Windows ou a prévia local do Wallpaper Engine. A verificação de versões faz requisições ao GitHub e pode ser desligada em **Atualizações**. A arte, a lista de janelas e os metadados de mídia são processados localmente. Preferências ficam em `preferences.json` na pasta de dados do Electron. O perfil exportado pode incluir o identificador do app de mídia selecionado.
 
-O projeto ainda não possui uma licença de redistribuição. As dependências mantêm suas respectivas licenças.
+## Licença
+
+O código do Glasswave está sob a [licença MIT](LICENSE). As dependências, marcas e símbolos de terceiros têm condições próprias. Os temas incluem desenhos do projeto e símbolos adaptados de [Simple Icons](https://github.com/simple-icons/simple-icons/tree/11.15.0). Consulte as [fontes por marca](src/icons/SOURCES.txt) e o [aviso de uso](src/icons/SIMPLE-ICONS-DISCLAIMER.md).

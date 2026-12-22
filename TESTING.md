@@ -12,3 +12,12 @@ Execute `npm ci`, `npm test` e `npm run build` em uma cópia limpa. Faça a veri
 - [ ] Conferir a paleta após a troca do wallpaper e a troca de faixa.
 - [ ] Testar menu de contexto, redução de movimento, perfis e restauração dos padrões.
 - [ ] Fechar pelo menu e verificar a liberação dos atalhos e da área de trabalho.
+
+
+## Atualizações, temas e paleta
+
+- [ ] Conferir os 25 ícones em cada uma das seis páginas de cada tema, incluindo a busca e os botões de navegação. Alternar para Originais.
+- [ ] Ativar e desativar Wallpaper Engine em Aparência e confirmar a fonte da paleta com uma cena ativa e com o app fechado.
+- [ ] Conferir se o instalador corresponde ao tamanho e ao SHA-512 do arquivo `latest.yml`.
+- [ ] Conferir o estado da versão atual, uma versão anterior e a recuperação após uma consulta offline. O instalador só pode abrir após a confirmação.
+- [ ] Testar em uma instalação descartável a troca de versão pelo instalador, reabertura e preservação das preferências.

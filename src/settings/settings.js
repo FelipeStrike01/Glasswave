@@ -6,6 +6,7 @@ const {
   dialog,
   clipboard,
   nativeImage,
+  Notification,
 } = require("electron");
 const path = require("node:path"),
   fs = require("node:fs");
@@ -13,17 +14,62 @@ const { groups, defaults, validate } = require("./preferences");
 const filename = path.join(app.getPath("userData"), "preferences.json");
 let config = defaults;
 try {
-  config = validate(JSON.parse(fs.readFileSync(filename, "utf8")));
+  const previous = JSON.parse(fs.readFileSync(filename, "utf8"));
+  if (!Object.hasOwn(previous, "iconTheme") && previous.radius === 21)
+    delete previous.radius;
+  config = validate(previous);
 } catch {}
 module.exports = function settings({ track, change, command }) {
   let win,
     until = 0,
     timeout,
     wall = "",
-    modified = 0,
+    wallKey = null,
+    wallSource = "",
+    closed = false,
+    reading = false,
     device = { kind: "speaker", name: "Saída padrão" },
     warning = "";
   const shortcuts = new Set();
+  const readWall = require("../windows/wallpaper").createReader({
+    app,
+    nativeImage,
+  });
+  let toast;
+  const updates = require("../updates")(
+    app.isPackaged ? require("electron-updater").autoUpdater : null,
+    () => {
+      ping();
+      if (
+        updates.state.phase === "available" &&
+        (!win?.isVisible() || win.isMinimized()) &&
+        Notification.isSupported()
+      ) {
+        toast = new Notification({
+          title: "Glasswave " + updates.state.version + " disponível",
+          body: "Abra as preferências para baixar e instalar a atualização.",
+        });
+        toast.once("click", () => {
+          if (closed) return;
+          show();
+          const open = () => win?.webContents.send("show-updates");
+          if (win.webContents.isLoading())
+            win.webContents.once("did-finish-load", open);
+          else open();
+        });
+        toast.show();
+      }
+    },
+  );
+  function scheduledCheck() {
+    if (
+      config.autoCheck &&
+      ["idle", "current", "error"].includes(updates.state.phase)
+    )
+      void updates.run("check");
+  }
+  const initial = setTimeout(scheduledCheck, 4500);
+  const periodic = setInterval(scheduledCheck, 6 * 60 * 60 * 1000);
   function snapshot() {
     const s = track();
     return {
@@ -33,6 +79,8 @@ module.exports = function settings({ track, change, command }) {
       until,
       warning,
       wall,
+      wallSource,
+      update: updates.state,
       sources: s.sources || [],
       current: s.app,
       version: app.isPackaged ? app.getVersion() : "dev",
@@ -107,32 +155,40 @@ module.exports = function settings({ track, change, command }) {
         args: ["--background"],
       });
     if (old.copy !== next.copy || old.keys !== next.keys) bind();
+    if (next.engine !== old.engine) void wallpaper();
+    if (next.autoCheck && !old.autoCheck) scheduledCheck();
     change(next, old);
     ping();
   }
-  function wallpaper() {
-    const file = path.join(
-      app.getPath("appData"),
-      "Microsoft",
-      "Windows",
-      "Themes",
-      "TranscodedWallpaper",
-    );
+  async function wallpaper() {
+    if (reading || closed) return;
+    reading = true;
+    const engine = config.engine;
     try {
-      const stat = fs.statSync(file);
-      if (stat.mtimeMs === modified || stat.size > 60000000) return;
-      const image = nativeImage.createFromBuffer(fs.readFileSync(file));
-      if (image.isEmpty()) return;
-      modified = stat.mtimeMs;
-      wall = image
-        .resize({ width: 128, height: 72, quality: "good" })
-        .toDataURL();
+      const result = await readWall(engine);
+      if (closed || engine !== config.engine || wallKey === result.key) return;
+      wallKey = result.key;
+      wall = result.wall;
+      wallSource = result.source;
       change(config, config);
       ping();
-    } catch {}
+    } finally {
+      reading = false;
+      if (!closed && engine !== config.engine) void wallpaper();
+    }
   }
   ipcMain.handle("settings", async (e, op, value) => {
     if (e.sender !== win?.webContents) return;
+    if (op === "catalog")
+      return require("../icons").catalog.map(({ id, name, category }) => ({
+        id,
+        name,
+        category,
+      }));
+    if (op === "update") {
+      void updates.run(value);
+      return snapshot();
+    }
     if (op === "set") save({ ...config, ...value });
     if (op === "reset") save(defaults);
 
@@ -195,6 +251,10 @@ module.exports = function settings({ track, change, command }) {
       if (config.nativeBar !== !v) save({ ...config, nativeBar: !v });
     },
     close() {
+      closed = true;
+      toast?.close();
+      clearTimeout(initial);
+      clearInterval(periodic);
       clearInterval(refresh);
       clearTimeout(timeout);
       for (const key of shortcuts) globalShortcut.unregister(key);

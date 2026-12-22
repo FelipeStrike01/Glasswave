@@ -193,6 +193,23 @@ class Desktop {
     static void Main(string[] args){
         SetProcessDPIAware();
         Console.OutputEncoding=new UTF8Encoding(false);
+        if(args[0]=="wallpaper"){
+            foreach(string name in new[]{"wallpaper64","wallpaper32"}){
+                foreach(var process in Process.GetProcessesByName(name)){
+                    using(process){
+                        try {
+                            var folder=Path.GetDirectoryName(process.MainModule.FileName);
+                            if(File.Exists(Path.Combine(folder,"config.json"))){
+                                Console.WriteLine(folder);
+                                return;
+                            }
+                        }catch(System.ComponentModel.Win32Exception){}
+                         catch(InvalidOperationException){}
+                    }
+                }
+            }
+            return;
+        }
         if(args[0]=="guard"){Guard();return;}
         int owner=Int32.Parse(args[0]);
         while(Console.ReadLine()!=null)Windows(owner);

@@ -1,0 +1,1471 @@
+[
+  {
+    "id": "explorer",
+    "name": "Explorador",
+    "category": "Essenciais",
+    "exe": [
+      "explorer"
+    ],
+    "aliases": [
+      "File Explorer",
+      "Explorador de Arquivos"
+    ]
+  },
+  {
+    "id": "googlechrome",
+    "name": "Chrome",
+    "category": "Essenciais",
+    "exe": [
+      "chrome"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "microsoftedge",
+    "name": "Edge",
+    "category": "Essenciais",
+    "exe": [
+      "msedge"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "firefoxbrowser",
+    "name": "Firefox",
+    "category": "Essenciais",
+    "exe": [
+      "firefox"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "brave",
+    "name": "Brave",
+    "category": "Essenciais",
+    "exe": [
+      "brave"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "opera",
+    "name": "Opera",
+    "category": "Essenciais",
+    "exe": [
+      "opera"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "vivaldi",
+    "name": "Vivaldi",
+    "category": "Essenciais",
+    "exe": [
+      "vivaldi"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "torbrowser",
+    "name": "Tor Browser",
+    "category": "Essenciais",
+    "exe": [
+      "torbrowser",
+      "start-tor-browser"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "duckduckgo",
+    "name": "DuckDuckGo",
+    "category": "Essenciais",
+    "exe": [
+      "duckduckgo"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "openai",
+    "name": "ChatGPT",
+    "category": "Essenciais",
+    "exe": [
+      "chatgpt"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "discord",
+    "name": "Discord",
+    "category": "Essenciais",
+    "exe": [
+      "discord",
+      "discordptb",
+      "discordcanary"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "whatsapp",
+    "name": "WhatsApp",
+    "category": "Essenciais",
+    "exe": [
+      "whatsapp",
+      "whatsapp.root",
+      "whatsappdesktop"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "telegram",
+    "name": "Telegram",
+    "category": "Essenciais",
+    "exe": [
+      "telegram"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "signal",
+    "name": "Signal",
+    "category": "Essenciais",
+    "exe": [
+      "signal"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "slack",
+    "name": "Slack",
+    "category": "Essenciais",
+    "exe": [
+      "slack"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "zoom",
+    "name": "Zoom",
+    "category": "Essenciais",
+    "exe": [
+      "zoom"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "microsoftteams",
+    "name": "Teams",
+    "category": "Essenciais",
+    "exe": [
+      "teams",
+      "ms-teams",
+      "msteams"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "skype",
+    "name": "Skype",
+    "category": "Essenciais",
+    "exe": [
+      "skype",
+      "skypeapp"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "messenger",
+    "name": "Messenger",
+    "category": "Essenciais",
+    "exe": [
+      "messenger"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "thunderbird",
+    "name": "Thunderbird",
+    "category": "Essenciais",
+    "exe": [
+      "thunderbird"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "microsoftoutlook",
+    "name": "Outlook",
+    "category": "Essenciais",
+    "exe": [
+      "outlook",
+      "olk",
+      "hxoutlook"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "spotify",
+    "name": "Spotify",
+    "category": "Essenciais",
+    "exe": [
+      "spotify"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "steam",
+    "name": "Steam",
+    "category": "Essenciais",
+    "exe": [
+      "steam",
+      "steamwebhelper"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "roblox",
+    "name": "Roblox",
+    "category": "Essenciais",
+    "exe": [
+      "robloxplayerbeta",
+      "robloxplayer",
+      "windows10universal",
+      "robloxplayerlauncher"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "glasswave",
+    "name": "Glasswave",
+    "category": "Essenciais",
+    "exe": [
+      "glasswave"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "notepad",
+    "name": "Bloco de Notas",
+    "category": "Windows e escritório",
+    "exe": [
+      "notepad"
+    ],
+    "aliases": [
+      "Notepad"
+    ]
+  },
+  {
+    "id": "calculator",
+    "name": "Calculadora",
+    "category": "Windows e escritório",
+    "exe": [
+      "calculator",
+      "calculatorapp",
+      "calc"
+    ],
+    "aliases": [
+      "Calculator"
+    ]
+  },
+  {
+    "id": "photos",
+    "name": "Fotos",
+    "category": "Windows e escritório",
+    "exe": [
+      "microsoft.photos",
+      "photos",
+      "photosapp"
+    ],
+    "aliases": [
+      "Photos",
+      "Microsoft Fotos"
+    ]
+  },
+  {
+    "id": "settings",
+    "name": "Configurações",
+    "category": "Windows e escritório",
+    "exe": [
+      "systemsettings"
+    ],
+    "aliases": [
+      "Settings"
+    ]
+  },
+  {
+    "id": "snipping",
+    "name": "Captura",
+    "category": "Windows e escritório",
+    "exe": [
+      "snippingtool",
+      "screensketch"
+    ],
+    "aliases": [
+      "Ferramenta de Captura",
+      "Snipping Tool"
+    ]
+  },
+  {
+    "id": "paint",
+    "name": "Paint",
+    "category": "Windows e escritório",
+    "exe": [
+      "mspaint",
+      "paint"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "clock",
+    "name": "Relógio",
+    "category": "Windows e escritório",
+    "exe": [
+      "time",
+      "alarms"
+    ],
+    "aliases": [
+      "Clock",
+      "Alarmes e Relógio"
+    ]
+  },
+  {
+    "id": "monitor",
+    "name": "Tarefas",
+    "category": "Windows e escritório",
+    "exe": [
+      "taskmgr"
+    ],
+    "aliases": [
+      "Gerenciador de Tarefas",
+      "Task Manager"
+    ]
+  },
+  {
+    "id": "windowsterminal",
+    "name": "Terminal",
+    "category": "Windows e escritório",
+    "exe": [
+      "windowsterminal",
+      "cmd",
+      "openconsole"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "powershell",
+    "name": "PowerShell",
+    "category": "Windows e escritório",
+    "exe": [
+      "powershell",
+      "pwsh",
+      "powershell_ise"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "microsoftstore",
+    "name": "Microsoft Store",
+    "category": "Windows e escritório",
+    "exe": [
+      "winstore.app",
+      "winstore"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "microsoftonedrive",
+    "name": "OneDrive",
+    "category": "Windows e escritório",
+    "exe": [
+      "onedrive"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "microsoftword",
+    "name": "Word",
+    "category": "Windows e escritório",
+    "exe": [
+      "winword",
+      "word"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "microsoftexcel",
+    "name": "Excel",
+    "category": "Windows e escritório",
+    "exe": [
+      "excel"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "microsoftpowerpoint",
+    "name": "PowerPoint",
+    "category": "Windows e escritório",
+    "exe": [
+      "powerpnt"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "microsoftonenote",
+    "name": "OneNote",
+    "category": "Windows e escritório",
+    "exe": [
+      "onenote",
+      "onenoteim"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "microsoftaccess",
+    "name": "Access",
+    "category": "Windows e escritório",
+    "exe": [
+      "msaccess"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "microsoftvisio",
+    "name": "Visio",
+    "category": "Windows e escritório",
+    "exe": [
+      "visio"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "libreoffice",
+    "name": "LibreOffice",
+    "category": "Windows e escritório",
+    "exe": [
+      "soffice",
+      "soffice.bin",
+      "swriter",
+      "scalc",
+      "simpress"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "googledrive",
+    "name": "Google Drive",
+    "category": "Windows e escritório",
+    "exe": [
+      "googledrivefs"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "dropbox",
+    "name": "Dropbox",
+    "category": "Windows e escritório",
+    "exe": [
+      "dropbox"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "notion",
+    "name": "Notion",
+    "category": "Windows e escritório",
+    "exe": [
+      "notion"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "obsidian",
+    "name": "Obsidian",
+    "category": "Windows e escritório",
+    "exe": [
+      "obsidian"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "evernote",
+    "name": "Evernote",
+    "category": "Windows e escritório",
+    "exe": [
+      "evernote"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "todoist",
+    "name": "Todoist",
+    "category": "Windows e escritório",
+    "exe": [
+      "todoist"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "applemusic",
+    "name": "Apple Music",
+    "category": "Música e vídeo",
+    "exe": [
+      "applemusic"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "itunes",
+    "name": "iTunes",
+    "category": "Música e vídeo",
+    "exe": [
+      "itunes"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "tidal",
+    "name": "TIDAL",
+    "category": "Música e vídeo",
+    "exe": [
+      "tidal"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "deezer",
+    "name": "Deezer",
+    "category": "Música e vídeo",
+    "exe": [
+      "deezer"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "soundcloud",
+    "name": "SoundCloud",
+    "category": "Música e vídeo",
+    "exe": [
+      "soundcloud"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "youtubemusic",
+    "name": "YouTube Music",
+    "category": "Música e vídeo",
+    "exe": [
+      "youtube music",
+      "youtube-music",
+      "youtubemusic"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "youtube",
+    "name": "YouTube",
+    "category": "Música e vídeo",
+    "exe": [
+      "youtube"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "netflix",
+    "name": "Netflix",
+    "category": "Música e vídeo",
+    "exe": [
+      "netflix"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "primevideo",
+    "name": "Prime Video",
+    "category": "Música e vídeo",
+    "exe": [
+      "primevideo",
+      "prime video"
+    ],
+    "aliases": [
+      "Amazon Prime Video"
+    ]
+  },
+  {
+    "id": "twitch",
+    "name": "Twitch",
+    "category": "Música e vídeo",
+    "exe": [
+      "twitch",
+      "twitchstudio"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "vlcmediaplayer",
+    "name": "VLC",
+    "category": "Música e vídeo",
+    "exe": [
+      "vlc"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "mpv",
+    "name": "mpv",
+    "category": "Música e vídeo",
+    "exe": [
+      "mpv",
+      "mpvnet"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kodi",
+    "name": "Kodi",
+    "category": "Música e vídeo",
+    "exe": [
+      "kodi"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "plex",
+    "name": "Plex",
+    "category": "Música e vídeo",
+    "exe": [
+      "plex",
+      "plex htpc",
+      "plex media player"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "jellyfin",
+    "name": "Jellyfin",
+    "category": "Música e vídeo",
+    "exe": [
+      "jellyfin",
+      "jellyfinmediaplayer"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "foobar2000",
+    "name": "foobar2000",
+    "category": "Música e vídeo",
+    "exe": [
+      "foobar2000"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "musicbrainz",
+    "name": "Picard",
+    "category": "Música e vídeo",
+    "exe": [
+      "picard"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "audacity",
+    "name": "Audacity",
+    "category": "Música e vídeo",
+    "exe": [
+      "audacity"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "abletonlive",
+    "name": "Ableton Live",
+    "category": "Música e vídeo",
+    "exe": [
+      "ableton live 12 suite",
+      "ableton live 11 suite",
+      "ableton live 12 standard",
+      "ableton live 12 intro"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "flstudio",
+    "name": "FL Studio",
+    "category": "Música e vídeo",
+    "exe": [
+      "fl64",
+      "fl",
+      "flstudio"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "obsstudio",
+    "name": "OBS Studio",
+    "category": "Música e vídeo",
+    "exe": [
+      "obs64",
+      "obs32",
+      "obs"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "streamlabs",
+    "name": "Streamlabs",
+    "category": "Música e vídeo",
+    "exe": [
+      "streamlabs obs",
+      "streamlabs desktop"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "davinciresolve",
+    "name": "DaVinci Resolve",
+    "category": "Música e vídeo",
+    "exe": [
+      "resolve"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "kdenlive",
+    "name": "Kdenlive",
+    "category": "Música e vídeo",
+    "exe": [
+      "kdenlive"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "shotcut",
+    "name": "Shotcut",
+    "category": "Música e vídeo",
+    "exe": [
+      "shotcut"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "adobephotoshop",
+    "name": "Photoshop",
+    "category": "Criação",
+    "exe": [
+      "photoshop"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "adobeillustrator",
+    "name": "Illustrator",
+    "category": "Criação",
+    "exe": [
+      "illustrator"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "adobepremierepro",
+    "name": "Premiere Pro",
+    "category": "Criação",
+    "exe": [
+      "adobe premiere pro",
+      "premierepro"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "adobeaftereffects",
+    "name": "After Effects",
+    "category": "Criação",
+    "exe": [
+      "afterfx"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "adobelightroom",
+    "name": "Lightroom",
+    "category": "Criação",
+    "exe": [
+      "lightroom"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "adobeindesign",
+    "name": "InDesign",
+    "category": "Criação",
+    "exe": [
+      "indesign"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "adobeaudition",
+    "name": "Audition",
+    "category": "Criação",
+    "exe": [
+      "adobe audition",
+      "audition"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "adobeacrobatreader",
+    "name": "Acrobat",
+    "category": "Criação",
+    "exe": [
+      "acrobat",
+      "acrord32"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "adobecreativecloud",
+    "name": "Creative Cloud",
+    "category": "Criação",
+    "exe": [
+      "creative cloud"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "adobexd",
+    "name": "Adobe XD",
+    "category": "Criação",
+    "exe": [
+      "xd"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "figma",
+    "name": "Figma",
+    "category": "Criação",
+    "exe": [
+      "figma"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "canva",
+    "name": "Canva",
+    "category": "Criação",
+    "exe": [
+      "canva"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "blender",
+    "name": "Blender",
+    "category": "Criação",
+    "exe": [
+      "blender"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "krita",
+    "name": "Krita",
+    "category": "Criação",
+    "exe": [
+      "krita"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "gimp",
+    "name": "GIMP",
+    "category": "Criação",
+    "exe": [
+      "gimp",
+      "gimp-2.10",
+      "gimp-3.0",
+      "gimp-3.2"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "inkscape",
+    "name": "Inkscape",
+    "category": "Criação",
+    "exe": [
+      "inkscape"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "affinitydesigner",
+    "name": "Designer",
+    "category": "Criação",
+    "exe": [
+      "designer",
+      "affinity designer"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "affinityphoto",
+    "name": "Affinity Photo",
+    "category": "Criação",
+    "exe": [
+      "photo",
+      "affinity photo"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "affinitypublisher",
+    "name": "Publisher",
+    "category": "Criação",
+    "exe": [
+      "publisher",
+      "affinity publisher"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "cinema4d",
+    "name": "Cinema 4D",
+    "category": "Criação",
+    "exe": [
+      "cinema 4d"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "autodeskmaya",
+    "name": "Maya",
+    "category": "Criação",
+    "exe": [
+      "maya"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "sketchup",
+    "name": "SketchUp",
+    "category": "Criação",
+    "exe": [
+      "sketchup"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "freecad",
+    "name": "FreeCAD",
+    "category": "Criação",
+    "exe": [
+      "freecad"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "unity",
+    "name": "Unity",
+    "category": "Criação",
+    "exe": [
+      "unity",
+      "unity hub"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "unrealengine",
+    "name": "Unreal Engine",
+    "category": "Criação",
+    "exe": [
+      "unrealeditor",
+      "ue4editor"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "visualstudiocode",
+    "name": "VS Code",
+    "category": "Desenvolvimento",
+    "exe": [
+      "code",
+      "code - insiders"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "visualstudio",
+    "name": "Visual Studio",
+    "category": "Desenvolvimento",
+    "exe": [
+      "devenv"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "github",
+    "name": "GitHub Desktop",
+    "category": "Desenvolvimento",
+    "exe": [
+      "githubdesktop"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "git",
+    "name": "Git",
+    "category": "Desenvolvimento",
+    "exe": [
+      "git-bash",
+      "git-gui",
+      "git"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "gitkraken",
+    "name": "GitKraken",
+    "category": "Desenvolvimento",
+    "exe": [
+      "gitkraken"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "androidstudio",
+    "name": "Android Studio",
+    "category": "Desenvolvimento",
+    "exe": [
+      "studio64",
+      "studio"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "intellijidea",
+    "name": "IntelliJ IDEA",
+    "category": "Desenvolvimento",
+    "exe": [
+      "idea64",
+      "idea"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "pycharm",
+    "name": "PyCharm",
+    "category": "Desenvolvimento",
+    "exe": [
+      "pycharm64",
+      "pycharm"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "webstorm",
+    "name": "WebStorm",
+    "category": "Desenvolvimento",
+    "exe": [
+      "webstorm64",
+      "webstorm"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "rider",
+    "name": "Rider",
+    "category": "Desenvolvimento",
+    "exe": [
+      "rider64",
+      "rider"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "clion",
+    "name": "CLion",
+    "category": "Desenvolvimento",
+    "exe": [
+      "clion64",
+      "clion"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "phpstorm",
+    "name": "PhpStorm",
+    "category": "Desenvolvimento",
+    "exe": [
+      "phpstorm64",
+      "phpstorm"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "sublimetext",
+    "name": "Sublime Text",
+    "category": "Desenvolvimento",
+    "exe": [
+      "sublime_text"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "notepadplusplus",
+    "name": "Notepad++",
+    "category": "Desenvolvimento",
+    "exe": [
+      "notepad++"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "neovim",
+    "name": "Neovim",
+    "category": "Desenvolvimento",
+    "exe": [
+      "nvim",
+      "nvim-qt",
+      "neovide"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "eclipseide",
+    "name": "Eclipse",
+    "category": "Desenvolvimento",
+    "exe": [
+      "eclipse"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "postman",
+    "name": "Postman",
+    "category": "Desenvolvimento",
+    "exe": [
+      "postman"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "insomnia",
+    "name": "Insomnia",
+    "category": "Desenvolvimento",
+    "exe": [
+      "insomnia"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "docker",
+    "name": "Docker",
+    "category": "Desenvolvimento",
+    "exe": [
+      "docker desktop",
+      "docker"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "dbeaver",
+    "name": "DBeaver",
+    "category": "Desenvolvimento",
+    "exe": [
+      "dbeaver"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "mysql",
+    "name": "MySQL",
+    "category": "Desenvolvimento",
+    "exe": [
+      "mysqlworkbench"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "mongodb",
+    "name": "MongoDB",
+    "category": "Desenvolvimento",
+    "exe": [
+      "mongodbcompass"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "godotengine",
+    "name": "Godot",
+    "category": "Desenvolvimento",
+    "exe": [
+      "godot",
+      "godot_v4"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "virtualbox",
+    "name": "VirtualBox",
+    "category": "Desenvolvimento",
+    "exe": [
+      "virtualbox",
+      "virtualboxvm"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "vmware",
+    "name": "VMware",
+    "category": "Desenvolvimento",
+    "exe": [
+      "vmware",
+      "vmplayer"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "epicgames",
+    "name": "Epic Games",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "epicgameslauncher",
+      "epicwebhelper"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "riotgames",
+    "name": "Riot Client",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "riotclientux",
+      "riotclientservices"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "leagueoflegends",
+    "name": "League of Legends",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "leagueclient",
+      "leagueclientux",
+      "league of legends"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "valorant",
+    "name": "VALORANT",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "valorant",
+      "valorant-win64-shipping"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "counterstrike",
+    "name": "Counter-Strike 2",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "cs2",
+      "csgo"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "minecraft",
+    "name": "Minecraft",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "minecraftlauncher",
+      "minecraft.windows",
+      "minecraft"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "battledotnet",
+    "name": "Battle.net",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "battle.net",
+      "battle.net launcher"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "ea",
+    "name": "EA app",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "eadesktop",
+      "ealauncher"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "ubisoft",
+    "name": "Ubisoft Connect",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "ubisoftconnect",
+      "upc"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "gogdotcom",
+    "name": "GOG Galaxy",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "galaxyclient"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "xbox",
+    "name": "Xbox",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "xboxpcapp",
+      "xboxapp"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "robloxstudio",
+    "name": "Roblox Studio",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "robloxstudiobeta",
+      "robloxstudio"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "nvidia",
+    "name": "NVIDIA",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "nvidia app",
+      "nvcplui",
+      "nvidia geforce experience"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "amd",
+    "name": "AMD Software",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "radeonsoftware"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "razer",
+    "name": "Razer Synapse",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "razer synapse",
+      "razerappengine"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "logitechg",
+    "name": "Logitech G HUB",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "lghub",
+      "lghub_agent"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "wallpaper",
+    "name": "Wallpaper Engine",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "wallpaper32",
+      "wallpaper64",
+      "wallpaperui"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "bitwarden",
+    "name": "Bitwarden",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "bitwarden"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "1password",
+    "name": "1Password",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "1password"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "keepassxc",
+    "name": "KeePassXC",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "keepassxc"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "protonvpn",
+    "name": "Proton VPN",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "protonvpn",
+      "protonvpn.client"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "anydesk",
+    "name": "AnyDesk",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "anydesk"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "teamviewer",
+    "name": "TeamViewer",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "teamviewer"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "qbittorrent",
+    "name": "qBittorrent",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "qbittorrent"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "7zip",
+    "name": "7-Zip",
+    "category": "Jogos e utilitários",
+    "exe": [
+      "7zfm",
+      "7zg"
+    ],
+    "aliases": []
+  }
+]

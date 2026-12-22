@@ -76,6 +76,12 @@ const groups = [
         },
       ],
       [
+        "engine",
+        "Wallpaper Engine",
+        "Usar as cores da prévia da cena ativa em Papel de parede.",
+        true,
+      ],
+      [
         "accent",
         "Cor personalizada",
         "Ative Personalizada no seletor acima.",
@@ -91,7 +97,7 @@ const groups = [
         100,
         "%",
       ],
-      ["radius", "Curvatura", "Arredondamento dos cantos.", 21, 8, 36, "px"],
+      ["radius", "Curvatura", "Arredondamento dos cantos.", 14, 8, 36, "px"],
       [
         "motion",
         "Reduzir movimento",
@@ -270,6 +276,29 @@ const groups = [
         "Abrir preferências ao iniciar",
         "Somente no início manual.",
         false,
+      ],
+    ],
+  ],
+  [
+    "Ícones",
+    [
+      [
+        "iconTheme",
+        "Ícones do Dock",
+        "Use o estilo original do Windows ou um dos dois temas.",
+        "dark",
+        { dark: "Dark", white: "White", native: "Originais" },
+      ],
+    ],
+  ],
+  [
+    "Atualizações",
+    [
+      [
+        "autoCheck",
+        "Buscar automaticamente",
+        "Verificar o GitHub ao abrir e a cada seis horas.",
+        true,
       ],
     ],
   ],

@@ -7,8 +7,8 @@ const glyphs = [
   "M9 17V6l12-3v12M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0Zm12-2a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0Z",
   "M4 4h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM12 17v4m-4 0h8",
   "M5 3v11m0 4v3M12 3v3m0 4v11M19 3v8m0 4v6M3 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0ZM10 8a2 2 0 1 0 4 0 2 2 0 1 0-4 0ZM17 13a2 2 0 1 0 4 0 2 2 0 1 0-4 0Z",
-  "M3 12h3l3-9 5 18 3-9h4",
-  "M2 6l10 8 10-8M2 6h20v13H2Z",
+  "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+  "M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4",
 ];
 const icon = (i) =>
   '<svg viewBox="0 0 24 24"><path d="' + glyphs[i] + '"/></svg>';
@@ -19,20 +19,134 @@ const presets = [
 ];
 let data,
   section = 0,
-  timer;
+  timer,
+  apps = [],
+  page = 0;
+const theme = () => (data.config.iconTheme === "white" ? "white" : "dark");
+function gallery() {
+  const key = simplify($("findApp").value.trim());
+  const list = apps.filter((a) => simplify(a.name + " " + a.id).includes(key));
+  const count = Math.ceil(list.length / 25);
+  page = Math.max(0, Math.min(count - 1, page));
+  const rows = list.slice(25 * page, 25 * (page + 1));
+  $("category").textContent = key
+    ? list.length + " resultados"
+    : rows[0]?.category || "";
+  $("page").textContent = (count ? page + 1 : 0) + " / " + count;
+  $("previous").disabled = page === 0;
+  $("next").disabled = page >= count - 1;
+  $("tiles").replaceChildren(
+    ...rows.map((a) => {
+      const item = document.createElement("div"),
+        img = new Image(),
+        label = document.createElement("span");
+      img.src = "../icons/" + theme() + "/" + a.id + ".svg";
+      img.alt = "";
+      label.textContent = a.name;
+      item.title = a.name;
+      item.append(img, label);
+      return item;
+    }),
+  );
+  $("hint").textContent =
+    data.config.iconTheme === "native"
+      ? "Prévia do tema Dark. Selecione Dark ou White para aplicar ao Dock."
+      : "150 aplicativos · Os demais mantêm seus ícones originais.";
+}
+$("findApp").oninput = () => {
+  page = 0;
+  gallery();
+};
+$("previous").onclick = () => {
+  page--;
+  gallery();
+};
+$("next").onclick = () => {
+  page++;
+  gallery();
+};
+api.call("catalog").then((v) => {
+  apps = v;
+  if (data && section === 5) gallery();
+});
+function updatePanel() {
+  const u = data.update || { phase: "dev" };
+  const dot = document.querySelector("nav button:last-child");
+  dot?.classList.toggle("news", ["available", "ready"].includes(u.phase));
+  const [text, button, op] = {
+    idle: [
+      "Busque a versão estável mais recente no GitHub.",
+      "Verificar agora",
+      "check",
+    ],
+    dev: ["As atualizações estão disponíveis na versão compilada."],
+    checking: ["Verificando o GitHub…"],
+    available: [
+      "A versão " + u.version + " está disponível.",
+      "Baixar atualização",
+      "download",
+    ],
+    current: [
+      "Você está na versão mais recente.",
+      "Verificar novamente",
+      "check",
+    ],
+    downloading: ["Baixando a versão " + u.version + " · " + u.percent + "%"],
+    ready: [
+      "Versão " + u.version + " verificada. O instalador será aberto.",
+      "Instalar e reiniciar",
+      "install",
+    ],
+    installing: ["Abrindo o instalador…"],
+    error: [
+      "Não foi possível verificar ou baixar a atualização.",
+      "Tentar novamente",
+      "check",
+    ],
+  }[u.phase];
+  $("releaseTitle").textContent = "Glasswave " + data.version;
+  $("releaseStatus").textContent = text;
+  $("updateAction").hidden = !op;
+  $("updateAction").textContent = button || "";
+  $("updateAction").onclick = op ? () => api.call("update", op) : null;
+  $("download").hidden = u.phase !== "downloading";
+  $("download").value = u.percent || 0;
+}
 function preview() {
+  updatePanel();
   const c = data.config,
     el = $("mock");
   $("preview").hidden = section > 1 || !!$("query").value;
   q(".art").style.backgroundImage = data.wall ? 'url("' + data.wall + '")' : "";
+  if (section === 1 && !$("query").value)
+    $("hint").textContent =
+      c.palette === "wall"
+        ? "Fonte da paleta · " + (data.wallSource || "Carregando…")
+        : "A paleta do Dock segue a opção selecionada.";
+  if (el.dataset.theme !== c.iconTheme) {
+    el.dataset.theme = c.iconTheme;
+    el.innerHTML =
+      c.iconTheme === "native"
+        ? sample
+        : ["explorer", "googlechrome", "openai", "discord", "spotify"]
+            .map(
+              (id) =>
+                '<i><img alt="" src="../icons/' +
+                theme() +
+                "/" +
+                id +
+                '.svg"></i>',
+            )
+            .join("");
+  }
   el.style.setProperty("--size", c.height - 18 + "px");
   el.style.setProperty("--zoom", 1 + c.zoom / 100);
   el.style.gap = c.spacing + "px";
   el.style.height = c.height + "px";
   el.style.borderRadius = c.radius + "px";
   el.style.backgroundColor =
-    (c.palette === "manual" ? c.accent : "#253044") +
-    Math.round(c.density * 2.55).toString(16);
+    (c.palette === "manual" ? c.accent : "#161821") +
+    Math.round(c.density * (c.palette === "wall" ? 1.2 : 2.55)).toString(16);
   document.querySelectorAll("#styles button").forEach((b, i) =>
     b.classList.toggle(
       "active",
@@ -118,7 +232,7 @@ function field([key, name, desc, def, opts, max, unit]) {
               ? +el.value
               : el.value,
       },
-      false,
+      key === "iconTheme",
     );
   return row;
 }
@@ -179,11 +293,19 @@ function draw() {
             : ""),
         "Use a Central de Controle para ligar o filtro e iniciar uma sessão de foco.",
         "Ctrl + Alt + Shift + G abre estas preferências.",
+        "",
+        "",
       ][section];
+  $("gallery").hidden = !!search || section !== 5;
+  $("updates").hidden = !!search || section !== 6;
+  if (!$("gallery").hidden) gallery();
+  if (!$("updates").hidden)
+    $("hint").textContent =
+      "A consulta é feita no GitHub. Você escolhe quando baixar e instalar. A versão portátil também abre o instalador do Windows.";
   $("version").textContent = "Glasswave  " + data.version;
   preview();
 }
-$("mock").innerHTML = ["#e58155", "#655edb", "#28a09e", "#3087ee", "#c34a77"]
+const sample = ["#e58155", "#655edb", "#28a09e", "#3087ee", "#c34a77"]
   .map(
     (c, i) =>
       '<i style="background:linear-gradient(150deg,' +
@@ -213,5 +335,10 @@ api.listen((v) => {
   data = v;
   if (refresh && !document.activeElement?.id.startsWith("set-")) draw();
   else preview();
+});
+api.onUpdates?.(() => {
+  section = 6;
+  $("query").value = "";
+  if (data) draw();
 });
 execute("read");

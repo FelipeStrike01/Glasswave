@@ -50,6 +50,39 @@
       </section>
       <div id="content"></div>
       <div id="extra"></div>
+      <section id="gallery" hidden>
+        <div class="toolbar">
+          <h2 id="category"></h2>
+          <input
+            type="search"
+            placeholder="Buscar app"
+            aria-label="Buscar app"
+            id="findApp"
+          />
+          <div class="pages">
+            <button aria-label="Página anterior" id="previous">‹</button>
+            <span id="page" aria-live="polite"></span>
+            <button aria-label="Próxima página" id="next">›</button>
+          </div>
+        </div>
+        <div id="tiles"></div>
+      </section>
+      <section id="updates" hidden>
+        <div class="release">
+          <img src="../icons/white/glasswave.svg" width="64" alt="" />
+          <div>
+            <h2 id="releaseTitle"></h2>
+            <p role="status" id="releaseStatus"></p>
+          </div>
+          <button id="updateAction"></button>
+        </div>
+        <progress
+          id="download"
+          max="100"
+          aria-label="Download"
+          hidden
+        ></progress>
+      </section>
       <div id="hint"></div>
     </main>
     <dialog>

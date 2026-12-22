@@ -2,6 +2,22 @@ let prefs = { speed: 100, zoom: 72, density: 77, art: true };
 let wallColors = neutral,
   wallImage = null,
   popup = false;
+let previousPalette = neutral;
+const paletteFade = new Spring(1, 0.62);
+const displayPalette = () =>
+  wallColors.map(
+    (value, i) =>
+      previousPalette[i] + (value - previousPalette[i]) * paletteFade.value,
+  );
+function tint(colors, image) {
+  previousPalette = displayPalette();
+  wallColors = colors;
+  paletteFade.value = 0;
+  paletteFade.velocity = 0;
+  paletteFade.target = 1;
+  lens?.art(image, wallImage || image);
+  animate();
+}
 const popSpring = new Spring(0, 0.285);
 const $ = (id) => document.getElementById(id);
 const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(v, hi));
@@ -141,13 +157,24 @@ function tick(t) {
   }
   advance(carousel.spring);
   const { progress, colors } = carousel.draw();
+  const mix = advance(paletteFade);
+  const glass = prefs.palette === "album" ? colors : displayPalette();
+  if (prefs.palette !== "album") {
+    const css = (i) =>
+      glass
+        .slice(i, i + 3)
+        .map((n) => Math.round(n * 255))
+        .join(" ");
+    card.style.setProperty("--primary", css(0));
+    card.style.setProperty("--secondary", css(3));
+  }
   lens?.draw(
     b,
     0.48,
     advance(light),
     -0.45,
-    prefs.palette === "album" ? progress : 1,
-    prefs.palette === "album" ? colors : wallColors,
+    prefs.palette === "album" ? progress : mix,
+    glass,
   );
   const alpha = advance(labelAlpha);
   tip.style.opacity = alpha;
@@ -396,6 +423,7 @@ function dockTexture() {
 }
 window.dock.options((v) => {
   const changed = v.wall !== prefs.wall;
+  const styleChanged = v.palette !== prefs.palette || v.accent !== prefs.accent;
   prefs = v;
   $("player").hidden = !v.art;
   if (!v.art && popup) openPop(false);
@@ -406,25 +434,30 @@ window.dock.options((v) => {
   if (changed && v.wall) {
     const img = new Image();
     img.onload = () => {
+      if (prefs.wall !== v.wall) return;
+      if (prefs.palette === "wall") tint(extractPalette(img), img);
       wallImage = img;
-      if (prefs.palette === "wall") {
-        wallColors = extractPalette(img);
-        dockTexture();
-        animate();
-      }
     };
     img.src = v.wall;
   }
-  const rgb = v.accent
-    .slice(1)
-    .match(/../g)
-    .map((x) => parseInt(x, 16) / 255);
-  wallColors =
-    v.palette === "manual"
-      ? [...rgb, ...rgb.map((n) => n * 0.56)]
-      : v.palette === "wall" && wallImage
-        ? extractPalette(wallImage)
-        : neutral;
-  dockTexture();
+  if (!v.wall) wallImage = null;
+  if (styleChanged || (changed && !v.wall)) {
+    if (v.palette === "album") dockTexture();
+    else {
+      const rgb = v.accent
+        .slice(1)
+        .match(/../g)
+        .map((x) => parseInt(x, 16) / 255);
+      const fromWall = v.palette === "wall" && wallImage;
+      tint(
+        v.palette === "manual"
+          ? [...rgb, ...rgb.map((n) => n * 0.56)]
+          : fromWall
+            ? extractPalette(wallImage)
+            : neutral,
+        fromWall || null,
+      );
+    }
+  }
   animate();
 });

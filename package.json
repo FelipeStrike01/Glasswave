@@ -1,6 +1,6 @@
 {
   "name": "glasswave-desktop",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Dock, mídia e controles de tela para Windows",
   "main": "src/main.js",
   "author": "Glasswave",
@@ -10,21 +10,25 @@
     "start": "npm run native && electron .",
     "test": "node --test tests/*.test.cjs",
     "build": "npm run native && electron-builder --win nsis --x64 --publish never",
-    "portable": "npm run native && electron-builder --dir --win --x64 --publish never"
+    "portable": "npm run native && electron-builder --dir --win --x64 --publish never",
+    "icons": "node scripts/icons.cjs"
   },
   "devDependencies": {
     "electron": "45.7.0",
-    "electron-builder": "26.18.1"
+    "electron-builder": "26.18.1",
+    "simple-icons": "11.15.0"
   },
   "dependencies": {
+    "electron-updater": "6.8.11",
     "koffi": "3.5.0"
   },
   "build": {
     "appId": "app.glasswave.desktop",
     "productName": "Glasswave",
-    "artifactName": "Glasswave-${version}-${arch}.${ext}",
+    "artifactName": "Glasswave-Setup-${version}-${arch}.${ext}",
     "files": [
-      "src/**/*"
+      "src/**/*",
+      "LICENSE"
     ],
     "extraResources": [
       {
@@ -49,6 +53,17 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "runAfterFinish": false
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "FelipeStrike01",
+      "repo": "Glasswave",
+      "releaseType": "release"
     }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FelipeStrike01/Glasswave.git"
   }
 }

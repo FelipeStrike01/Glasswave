@@ -23,6 +23,7 @@ const {
   createVisibility,
   reservedHeight,
 } = require("./dock-visibility");
+const { themedIcon } = require("../icons");
 const shortcut = "Control+Alt+Shift+D";
 module.exports = function createDock(
   notify,
@@ -244,6 +245,12 @@ module.exports = function createDock(
     notify(false);
   }
   async function picture(row) {
+    const themed = themedIcon(
+      row.file,
+      row.windows[0]?.title || row.name,
+      prefs.iconTheme,
+    );
+    if (themed) return themed;
     const id = row.key;
     if (!icons.has(id))
       icons.set(
@@ -349,6 +356,9 @@ module.exports = function createDock(
       rows.map(({ icon, ...row }, i) => [row, next[i].key]),
       nextBounds,
       bar,
+      prefs.iconTheme,
+      prefs.radius,
+      prefs.gap,
     ]);
     if (lastFrame !== frame || data.apps.some((a) => a.icon)) {
       lastFrame = frame;

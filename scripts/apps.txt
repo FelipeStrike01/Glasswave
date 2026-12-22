@@ -1,0 +1,156 @@
+# Essenciais
+explorer|Explorador|explorer|File Explorer,Explorador de Arquivos
+googlechrome|Chrome|chrome
+microsoftedge|Edge|msedge
+firefoxbrowser|Firefox|firefox
+brave|Brave|brave
+opera|Opera|opera
+vivaldi|Vivaldi|vivaldi
+torbrowser|Tor Browser|torbrowser,start-tor-browser
+duckduckgo|DuckDuckGo|duckduckgo
+openai|ChatGPT|chatgpt
+discord|Discord|discord,discordptb,discordcanary
+whatsapp|WhatsApp|whatsapp,whatsapp.root,whatsappdesktop
+telegram|Telegram|telegram
+signal|Signal|signal
+slack|Slack|slack
+zoom|Zoom|zoom
+microsoftteams|Teams|teams,ms-teams,msteams
+skype|Skype|skype,skypeapp
+messenger|Messenger|messenger
+thunderbird|Thunderbird|thunderbird
+microsoftoutlook|Outlook|outlook,olk,hxoutlook
+spotify|Spotify|spotify
+steam|Steam|steam,steamwebhelper
+roblox|Roblox|robloxplayerbeta,robloxplayer,windows10universal,robloxplayerlauncher
+glasswave|Glasswave|glasswave
+# Windows e escritório
+notepad|Bloco de Notas|notepad|Notepad
+calculator|Calculadora|calculator,calculatorapp,calc|Calculator
+photos|Fotos|microsoft.photos,photos,photosapp|Photos,Microsoft Fotos
+settings|Configurações|systemsettings|Settings
+snipping|Captura|snippingtool,screensketch|Ferramenta de Captura,Snipping Tool
+paint|Paint|mspaint,paint
+clock|Relógio|time,alarms|Clock,Alarmes e Relógio
+monitor|Tarefas|taskmgr|Gerenciador de Tarefas,Task Manager
+windowsterminal|Terminal|windowsterminal,cmd,openconsole
+powershell|PowerShell|powershell,pwsh,powershell_ise
+microsoftstore|Microsoft Store|winstore.app,winstore
+microsoftonedrive|OneDrive|onedrive
+microsoftword|Word|winword,word
+microsoftexcel|Excel|excel
+microsoftpowerpoint|PowerPoint|powerpnt
+microsoftonenote|OneNote|onenote,onenoteim
+microsoftaccess|Access|msaccess
+microsoftvisio|Visio|visio
+libreoffice|LibreOffice|soffice,soffice.bin,swriter,scalc,simpress
+googledrive|Google Drive|googledrivefs
+dropbox|Dropbox|dropbox
+notion|Notion|notion
+obsidian|Obsidian|obsidian
+evernote|Evernote|evernote
+todoist|Todoist|todoist
+# Música e vídeo
+applemusic|Apple Music|applemusic
+itunes|iTunes|itunes
+tidal|TIDAL|tidal
+deezer|Deezer|deezer
+soundcloud|SoundCloud|soundcloud
+youtubemusic|YouTube Music|youtube music,youtube-music,youtubemusic
+youtube|YouTube|youtube
+netflix|Netflix|netflix
+primevideo|Prime Video|primevideo,prime video|Amazon Prime Video
+twitch|Twitch|twitch,twitchstudio
+vlcmediaplayer|VLC|vlc
+mpv|mpv|mpv,mpvnet
+kodi|Kodi|kodi
+plex|Plex|plex,plex htpc,plex media player
+jellyfin|Jellyfin|jellyfin,jellyfinmediaplayer
+foobar2000|foobar2000|foobar2000
+musicbrainz|Picard|picard
+audacity|Audacity|audacity
+abletonlive|Ableton Live|ableton live 12 suite,ableton live 11 suite,ableton live 12 standard,ableton live 12 intro
+flstudio|FL Studio|fl64,fl,flstudio
+obsstudio|OBS Studio|obs64,obs32,obs
+streamlabs|Streamlabs|streamlabs obs,streamlabs desktop
+davinciresolve|DaVinci Resolve|resolve
+kdenlive|Kdenlive|kdenlive
+shotcut|Shotcut|shotcut
+# Criação
+adobephotoshop|Photoshop|photoshop
+adobeillustrator|Illustrator|illustrator
+adobepremierepro|Premiere Pro|adobe premiere pro,premierepro
+adobeaftereffects|After Effects|afterfx
+adobelightroom|Lightroom|lightroom
+adobeindesign|InDesign|indesign
+adobeaudition|Audition|adobe audition,audition
+adobeacrobatreader|Acrobat|acrobat,acrord32
+adobecreativecloud|Creative Cloud|creative cloud
+adobexd|Adobe XD|xd
+figma|Figma|figma
+canva|Canva|canva
+blender|Blender|blender
+krita|Krita|krita
+gimp|GIMP|gimp,gimp-2.10,gimp-3.0,gimp-3.2
+inkscape|Inkscape|inkscape
+affinitydesigner|Designer|designer,affinity designer
+affinityphoto|Affinity Photo|photo,affinity photo
+affinitypublisher|Publisher|publisher,affinity publisher
+cinema4d|Cinema 4D|cinema 4d
+autodeskmaya|Maya|maya
+sketchup|SketchUp|sketchup
+freecad|FreeCAD|freecad
+unity|Unity|unity,unity hub
+unrealengine|Unreal Engine|unrealeditor,ue4editor
+# Desenvolvimento
+visualstudiocode|VS Code|code,code - insiders
+visualstudio|Visual Studio|devenv
+github|GitHub Desktop|githubdesktop
+git|Git|git-bash,git-gui,git
+gitkraken|GitKraken|gitkraken
+androidstudio|Android Studio|studio64,studio
+intellijidea|IntelliJ IDEA|idea64,idea
+pycharm|PyCharm|pycharm64,pycharm
+webstorm|WebStorm|webstorm64,webstorm
+rider|Rider|rider64,rider
+clion|CLion|clion64,clion
+phpstorm|PhpStorm|phpstorm64,phpstorm
+sublimetext|Sublime Text|sublime_text
+notepadplusplus|Notepad++|notepad++
+neovim|Neovim|nvim,nvim-qt,neovide
+eclipseide|Eclipse|eclipse
+postman|Postman|postman
+insomnia|Insomnia|insomnia
+docker|Docker|docker desktop,docker
+dbeaver|DBeaver|dbeaver
+mysql|MySQL|mysqlworkbench
+mongodb|MongoDB|mongodbcompass
+godotengine|Godot|godot,godot_v4
+virtualbox|VirtualBox|virtualbox,virtualboxvm
+vmware|VMware|vmware,vmplayer
+# Jogos e utilitários
+epicgames|Epic Games|epicgameslauncher,epicwebhelper
+riotgames|Riot Client|riotclientux,riotclientservices
+leagueoflegends|League of Legends|leagueclient,leagueclientux,league of legends
+valorant|VALORANT|valorant,valorant-win64-shipping
+counterstrike|Counter-Strike 2|cs2,csgo
+minecraft|Minecraft|minecraftlauncher,minecraft.windows,minecraft
+battledotnet|Battle.net|battle.net,battle.net launcher
+ea|EA app|eadesktop,ealauncher
+ubisoft|Ubisoft Connect|ubisoftconnect,upc
+gogdotcom|GOG Galaxy|galaxyclient
+xbox|Xbox|xboxpcapp,xboxapp
+robloxstudio|Roblox Studio|robloxstudiobeta,robloxstudio
+nvidia|NVIDIA|nvidia app,nvcplui,nvidia geforce experience
+amd|AMD Software|radeonsoftware
+razer|Razer Synapse|razer synapse,razerappengine
+logitechg|Logitech G HUB|lghub,lghub_agent
+wallpaper|Wallpaper Engine|wallpaper32,wallpaper64,wallpaperui
+bitwarden|Bitwarden|bitwarden
+1password|1Password|1password
+keepassxc|KeePassXC|keepassxc
+protonvpn|Proton VPN|protonvpn,protonvpn.client
+anydesk|AnyDesk|anydesk
+teamviewer|TeamViewer|teamviewer
+qbittorrent|qBittorrent|qbittorrent
+7zip|7-Zip|7zfm,7zg

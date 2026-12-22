@@ -1,0 +1,138 @@
+Glasswave · Simple Icons 11.15.0 · https://github.com/simple-icons/simple-icons/tree/11.15.0
+Brand names and marks belong to their owners. See DISCLAIMER.md and the individual sources below.
+
+Google Chrome · https://www.google.com/chrome · https://partnermarketinghub.withgoogle.com/brands/chrome
+Microsoft Edge · https://support.microsoft.com/en-us/help/17171/microsoft-edge-get-to-know · https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks
+Firefox Browser · https://mozilla.design/firefox/logos-usage/
+Brave · https://brave.com/brave-branding-assets
+Opera · https://brand.opera.com/1472-2/opera-logos/ · https://brand.opera.com
+Vivaldi · https://vivaldi.com/press · https://spdx.org/licenses/CC-BY-4.0 · https://vivaldi.com/press
+Tor Browser · https://styleguide.torproject.org/brand-assets
+DuckDuckGo · https://duckduckgo.com
+OpenAI · https://openai.com
+Discord · https://discord.com/branding · https://discord.com/branding
+WhatsApp · https://about.meta.com/brand/resources/whatsapp/whatsapp-brand · https://about.meta.com/brand/resources/whatsapp/whatsapp-brand
+Telegram · https://telegram.org/tour/screenshots
+Signal · https://github.com/signalapp/Signal-Desktop/blob/9db8765b6cf270195e45a7f251374d4e53d54c95/images/signal-logo.svg
+Slack · https://slack.com/brand-guidelines · https://slack.com/brand-guidelines
+Zoom · https://brand.zoom.us/media-library.html · https://brand.zoom.us
+Microsoft Teams · https://developer.microsoft.com/en-us/fluentui#/styles/web/colors/products · https://aka.ms/fluentui-assets-license · https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks
+Skype · https://blogs.skype.com/?attachment_id=56273
+Messenger · https://en.facebookbrand.com/facebookapp/assets/messenger/ · https://en.facebookbrand.com/facebookapp/assets/messenger/
+Thunderbird · https://design.thunderbird.net/resources/logo
+Microsoft Outlook · https://developer.microsoft.com/en-us/outlook/docs · https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks
+Spotify · https://developer.spotify.com/documentation/general/design-and-branding/#using-our-logo · https://developer.spotify.com/documentation/general/design-and-branding/#using-our-logo
+Steam · https://partner.steamgames.com/doc/marketing/branding · https://partner.steamgames.com/doc/marketing/branding
+Roblox · https://www.roblox.com · https://en.help.roblox.com/hc/en-us/articles/115001708126-Roblox-Name-and-Logo-Community-Usage-Guidelines
+Windows Terminal · https://github.com/microsoft/terminal/blob/a90289548f8548bf5c370a4b141b4b815c22616b/res/terminal/Terminal_HC.svg
+PowerShell · https://github.com/PowerShell/PowerShell/tree/11d7587f9b934cf27013d318886f97fb95c811cf
+Microsoft Store · https://github.com/microsoft/fluentui-system-icons/blob/4c58d8fb4d8549b9af9f7db8764d5d154df796c2/assets/Store%20Microsoft/SVG/ic_fluent_store_microsoft_24_regular.svg · https://aka.ms/fluentui-assets-license · https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks
+Microsoft OneDrive · https://developer.microsoft.com/en-us/fluentui#/styles/web/colors/products · https://aka.ms/fluentui-assets-license · https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks
+Microsoft Word · https://developer.microsoft.com/en-us/fluentui#/styles/web/colors/products · https://aka.ms/fluentui-assets-license · https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks
+Microsoft Excel · https://developer.microsoft.com/en-us/fluentui#/styles/web/colors/products · https://aka.ms/fluentui-assets-license · https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks
+Microsoft PowerPoint · https://developer.microsoft.com/en-us/fluentui#/styles/web/colors/products · https://aka.ms/fluentui-assets-license · https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks
+Microsoft OneNote · https://developer.microsoft.com/en-us/fluentui#/styles/web/colors/products · https://aka.ms/fluentui-assets-license · https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks
+Microsoft Access · https://developer.microsoft.com/en-us/fluentui#/styles/web/colors/products · https://aka.ms/fluentui-assets-license · https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks
+Microsoft Visio · https://developer.microsoft.com/en-us/fluentui#/styles/web/colors/products · https://aka.ms/fluentui-assets-license · https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks
+LibreOffice · https://wiki.documentfoundation.org/Marketing/Branding · https://wiki.documentfoundation.org/Marketing/Branding
+Google Drive · https://developers.google.com/drive/web/branding
+Dropbox · https://www.dropbox.com/branding
+Notion · https://www.notion.so
+Obsidian · https://obsidian.md
+Evernote · https://evernote.com/about-us · https://evernote.com/about-us
+Todoist · https://doist.com/press
+Apple Music · https://www.apple.com/itunes/marketing-on-music/identity-guidelines.html#apple-music-icon
+iTunes · https://commons.wikimedia.org/wiki/File:ITunes_logo.svg
+Tidal · https://tidal.com/press
+SoundCloud · https://soundcloud.com/press
+YouTube Music · https://partnermarketinghub.withgoogle.com/#/brands
+YouTube · https://www.youtube.com/howyoutubeworks/resources/brand-resources/#logos-icons-and-colors · https://www.youtube.com/howyoutubeworks/resources/brand-resources/#logos-icons-and-colors
+Netflix · https://brand.netflix.com/en/assets/brand-symbol · https://brand.netflix.com/en/assets/brand-symbol
+Prime Video · https://videodirect.amazon.com/home/help?topicId=GT7W7GJBTDJW6Z8W#G8T2JFQZXPMHJLRZ · https://videodirect.amazon.com/home/help?topicId=GT7W7GJBTDJW6Z8W#G8T2JFQZXPMHJLRZ
+Twitch · https://brand.twitch.tv · https://brand.twitch.tv
+VLC media player · https://code.videolan.org/videolan/vlc/-/blob/1ce7f686ee17a028d2d79627ae69f22d905f2e23/extras/package/macosx/asset_sources/vlc_app_icon.svg
+mpv · https://github.com/mpv-player/mpv/blob/da400ed3a9b54408d1b5112855a7281380a1ef52/etc/mpv.svg
+Kodi · https://kodi.tv
+Plex · https://brand.plex.tv · https://brand.plex.tv
+Jellyfin · https://jellyfin.org/docs/general/contributing/branding.html · https://jellyfin.org/docs/general/contributing/branding.html
+foobar2000 · https://hydrogenaud.io/index.php?topic=55604.0
+MusicBrainz · https://metabrainz.org/projects
+Audacity · https://github.com/audacity/audacity/blob/c818449c69193f5311b430fbf600d8d6cbe49047/images/audacity.svg
+OBS Studio · https://commons.wikimedia.org/wiki/File:OBS.svg
+Streamlabs · https://streamlabs.com/about
+DaVinci Resolve · https://www.blackmagicdesign.com/media/images/davinci-resolve-logo-square
+Kdenlive · https://kdenlive.org/en/trademark-logo/ · https://kdenlive.org/en/trademark-logo/
+Shotcut · https://shotcut.com/media/
+Adobe Photoshop · https://www.adobe.com/creativecloud.html · https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/branding_guidelines
+Adobe Illustrator · https://www.adobe.com/creativecloud.html · https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/branding_guidelines
+Adobe Premiere Pro · https://www.adobe.com/creativecloud.html · https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/branding_guidelines
+Adobe After Effects · https://www.adobe.com/creativecloud.html · https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/branding_guidelines
+Adobe Lightroom · https://www.adobe.com/creativecloud.html · https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/branding_guidelines
+Adobe InDesign · https://www.adobe.com/creativecloud.html · https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/branding_guidelines
+Adobe Audition · https://www.adobe.com/creativecloud.html · https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/branding_guidelines
+Adobe Acrobat Reader · https://acrobat.adobe.com · https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/branding_guidelines
+Adobe Creative Cloud · https://www.adobe.com/creativecloud.html · https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/branding_guidelines
+Adobe XD · https://helpx.adobe.com/support/xd.html · https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/branding_guidelines
+Figma · https://www.figma.com/using-the-figma-brand/ · https://www.figma.com/using-the-figma-brand/
+Canva · https://www.canva.com
+Blender · https://www.blender.org/about/logo · https://www.blender.org/about/logo
+Krita · https://krita.org/en/about/press/
+GIMP · https://www.gimp.org/about/linking.html#wilber-the-gimp-mascot · https://spdx.org/licenses/CC-BY-SA-3.0
+Inkscape · https://inkscape.org/gallery/=inkscape-branding/inkscape-brand-assets/ · https://spdx.org/licenses/CC-BY-SA-3.0
+Affinity Designer · https://affinity.serif.com/designer
+Affinity Photo · https://affinity.serif.com/photo
+Affinity Publisher · https://affinity.serif.com/publisher
+Cinema 4D · https://www.maxon.net/en/about-maxon/branding
+Autodesk Maya · https://area.autodesk.com/learn/courses/maya-intro
+SketchUp · https://www.sketchup.com
+FreeCAD · https://www.freecad.org
+Unity · https://brand.unity.com · https://brand.unity.com
+Unreal Engine · https://www.unrealengine.com/en-US/branding · https://www.unrealengine.com/en-US/branding
+Visual Studio Code · https://commons.wikimedia.org/wiki/File:Visual_Studio_Code_1.35_icon.svg
+Visual Studio · https://visualstudio.microsoft.com
+GitHub · https://github.com/logos · https://github.com/logos
+Git · https://git-scm.com/downloads/logos · https://spdx.org/licenses/CC-BY-3.0
+GitKraken · https://www.gitkraken.com
+Android Studio · https://developer.android.com/studio
+IntelliJ IDEA · https://www.jetbrains.com/idea/ · https://www.jetbrains.com/company/brand/
+PyCharm · https://www.jetbrains.com/company/brand/logos/ · https://www.jetbrains.com/company/brand/
+WebStorm · https://www.jetbrains.com/company/brand/logos · https://www.jetbrains.com/company/brand
+Rider · https://www.jetbrains.com/company/brand/logos/ · https://www.jetbrains.com/company/brand/
+CLion · https://www.jetbrains.com/company/brand/logos/ · https://www.jetbrains.com/company/brand/
+PhpStorm · https://www.jetbrains.com/company/brand/logos/ · https://www.jetbrains.com/company/brand/
+Sublime Text · https://www.sublimetext.com
+Notepad++ · https://github.com/notepad-plus-plus/notepad-plus-plus/blob/1f2c63cce173e3e1dc5922637c81a851693e2856/PowerEditor/misc/chameleon/chameleon-pencil.eps
+Neovim · https://neovim.io · https://spdx.org/licenses/CC-BY-SA-3.0
+Eclipse IDE · https://www.eclipse.org/artwork/
+Postman · https://www.getpostman.com/resources/media-assets/
+Insomnia · https://insomnia.rest
+Docker · https://www.docker.com/company/newsroom/media-resources
+DBeaver · https://dbeaver.com
+MySQL · https://www.mysql.com/about/legal/logos.html · https://www.mysql.com/about/legal/logos.html
+MongoDB · https://www.mongodb.com/pressroom
+Godot Engine · https://godotengine.org/press · https://spdx.org/licenses/CC-BY-4.0 · https://godotengine.org/press
+VirtualBox · https://commons.wikimedia.org/wiki/File:Virtualbox_logo.png
+VMware · https://myvmware.workspaceair.com
+Epic Games · https://dev.epicgames.com/docs/services/en-US/EpicAccountServices/DesignGuidelines/index.html#epicgamesbrandguidelines · https://dev.epicgames.com/docs/services/en-US/EpicAccountServices/DesignGuidelines/index.html#epicgamesbrandguidelines
+Riot Games · https://www.riotgames.com/en/press
+League of Legends · https://www.leagueoflegends.com
+Valorant · https://commons.wikimedia.org/wiki/File:Valorant_logo_-_black_color_version.svg
+Counter-Strike · https://www.counter-strike.net
+Battle.net · https://battle.net
+EA · https://www.ea.com
+Ubisoft · https://www.ubisoft.com/en-US/company/overview.aspx
+GOG.com · https://www.cdprojekt.com/en/media/logotypes/
+Xbox · https://www.xbox.com/en-US/consoles
+Roblox Studio · https://create.roblox.com
+NVIDIA · https://www.nvidia.com/en-us
+AMD · https://www.amd.com
+Razer · https://press.razer.com
+Logitech G · https://www.logitechg.com
+Bitwarden · https://github.com/bitwarden/brand/blob/6182cd64321d810c6f6255db08c2a17804d2b724/icons/icon.svg
+1Password · https://1password.com/press · https://1password.com/press
+KeePassXC · https://github.com/keepassxreboot/keepassxc/tree/3fdafc6d25e85050976e0cc645db579086db3f45
+Proton VPN · https://proton.me/media/kit
+AnyDesk · https://anydesk.com
+TeamViewer · https://www.teamviewer.com/en-us
+qbittorrent · https://github.com/qbittorrent/qBittorrent/blob/73028f9930d9ab9d89edb60ed4aedb66d75669d9/src/icons/qbittorrent-tray-light.svg
+7Zip · https://commons.wikimedia.org/wiki/File:7ziplogo.svg
