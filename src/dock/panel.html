@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:;style-src 'self' 'unsafe-inline'"
+    />
+    <title>Glasswave</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <main>
+      <canvas id="lens"></canvas>
+      <header>
+        <h1 id="title">Iniciar</h1>
+        <button id="close" aria-label="Fechar">
+          <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </header>
+      <section id="start">
+        <label
+          ><svg viewBox="0 0 24 24">
+            <circle cx="10.5" cy="10.5" r="7" />
+            <path d="m16 16 5 5" />
+          </svg>
+          <input
+            id="query"
+            type="search"
+            placeholder="Buscar aplicativos"
+            aria-label="Buscar aplicativos"
+            autocomplete="off"
+        /></label>
+        <div class="heading">
+          <h2 id="subtitle">No Dock</h2>
+          <button id="all">Todos os apps ›</button>
+        </div>
+        <div id="apps" class="grid scroll"></div>
+        <footer>
+          <button data-op="folder">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M2 7q0-2 2-2h5l3 3h8q2 0 2 2v8q0 2-2 2H4q-2 0-2-2zM2 11h20"
+              /></svg
+            >Arquivos
+          </button>
+          <button data-op="windows">
+            <img src="start.svg" alt="" />Windows
+          </button>
+          <button data-op="settings">
+            <svg viewBox="0 0 24 24">
+              <path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-8v6" /></svg
+            >Glasswave
+          </button>
+        </footer>
+      </section>
+      <section id="tray">
+        <div class="scroll">
+          <h2>Janelas minimizadas</h2>
+          <div id="windows"></div>
+          <h2>Em segundo plano</h2>
+          <div class="grid" id="background"></div>
+        </div>
+        <footer>
+          <button data-op="native">
+            Abrir bandeja do Windows
+            <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" /></svg>
+          </button>
+        </footer>
+      </section>
+    </main>
+    <script src="../shared/spring.js"></script>
+    <script src="../shared/lens.js"></script>
+    <script src="../shared/artwork.js"></script>
+    <script src="panel-render.js"></script>
+  </body>
+</html>

@@ -21,3 +21,11 @@ Execute `npm ci`, `npm test` e `npm run build` em uma cópia limpa. Faça a veri
 - [ ] Conferir se o instalador corresponde ao tamanho e ao SHA-512 do arquivo `latest.yml`.
 - [ ] Conferir o estado da versão atual, uma versão anterior e a recuperação após uma consulta offline. O instalador só pode abrir após a confirmação.
 - [ ] Testar em uma instalação descartável a troca de versão pelo instalador, reabertura e preservação das preferências.
+
+
+## Painéis do Dock
+
+- [ ] Alternar Compacto, Amplo e Clássico com a opção Fixo ativa e verificar a posição na borda inferior.
+- [ ] Abrir o Iniciar, pesquisar um aplicativo, iniciar com Enter e fechar o painel com Esc.
+- [ ] Minimizar uma janela e restaurá-la pela seta. Verificar o painel de segundo plano e o acesso à bandeja nativa.
+- [ ] Em Música, abrir o guia do Spicetify sem executar comandos de instalação.

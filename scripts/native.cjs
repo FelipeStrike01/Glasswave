@@ -1,7 +1,7 @@
 const path = require("node:path"),
   { execFileSync } = require("node:child_process");
 process.chdir(path.resolve(__dirname, ".."));
-for (const name of ["Desktop", "Levels"])
+for (const name of ["Desktop", "Levels", "Panels"])
   execFileSync(
     path.join(
       process.env.SystemRoot,
@@ -16,6 +16,8 @@ for (const name of ["Desktop", "Levels"])
       "/optimize+",
       "/r:System.Web.Extensions.dll",
       "/r:System.Drawing.dll",
+      "/r:Accessibility.dll",
+      "/r:Microsoft.CSharp.dll",
       "/out:native\\" + name + ".exe",
       "native\\" + name + ".cs",
     ],

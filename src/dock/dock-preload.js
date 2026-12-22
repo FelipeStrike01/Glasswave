@@ -12,5 +12,6 @@ contextBridge.exposeInMainWorld("dock", {
   surface: (b) => ipcRenderer.send("dock-surface", b),
   media: (id) => ipcRenderer.send("dock-media", id),
   action: (i, right = false) => ipcRenderer.send("dock-action", i, right),
+  onDismiss: (fn) => ipcRenderer.on("dismiss-player", () => fn()),
   beat: () => ipcRenderer.send("dock-beat"),
 });

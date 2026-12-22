@@ -40,6 +40,22 @@ module.exports = function createDock(
   control = () => {},
   prefs,
 ) {
+  const panels = require("./panels")({
+    nativeTray: tray,
+    settings: () => control("settings"),
+    restore(id) {
+      if (typeof id === "number") {
+        const window = items
+          .flatMap((row) => row.windows)
+          .find((w) => w.id === id);
+        if (window) select(window, false);
+      } else {
+        const row = items.find((item) => item.key === id);
+        if (row?.windows.length) select(row.windows[0], false);
+        else if (row?.link) shell.openPath(row.link);
+      }
+    },
+  });
   let popup = false;
   let blur,
     bounds,
@@ -61,7 +77,7 @@ module.exports = function createDock(
       bounds,
       layout,
       hit,
-      menu: menuOpen || popup,
+      menu: menuOpen || popup || panels.active,
     });
     if (shown !== target) {
       shown = target;
@@ -132,6 +148,7 @@ module.exports = function createDock(
         id,
       )
     ) {
+      if (id === "popup") panels.close();
       if (id === "popup" || id === "dismiss") popup = id === "popup";
       else control(id);
     }
@@ -233,6 +250,7 @@ module.exports = function createDock(
     if (guard.stdin.writable) guard.stdin.write(`keep ${reserve}\n`);
   }
   function stop() {
+    panels.close();
     popup = false;
     enabled = false;
     visible = false;
@@ -321,7 +339,8 @@ module.exports = function createDock(
     if (instance !== win || !enabled) return;
     items = next;
 
-    rows.push({ name: "Ícones ocultos do Windows", icon: "../dock/tray.svg" });
+    rows.unshift({ name: "Iniciar", icon: "start.svg" });
+    rows.push({ name: "Minimizados e bandeja", icon: "tray.svg" });
     const { bounds: b, scaleFactor: scale } = screen.getPrimaryDisplay();
     const bar = prefs.height,
       bottom = prefs.gap,
@@ -363,7 +382,7 @@ module.exports = function createDock(
       ),
     );
     const frame = JSON.stringify([
-      rows.map(({ icon, ...row }, i) => [row, next[i]?.key]),
+      rows.map(({ icon, ...row }, i) => [row, next[i - 1]?.key]),
       nextBounds,
       bar,
       prefs.iconTheme,
@@ -411,6 +430,7 @@ module.exports = function createDock(
       }
       win.webContents.send("icons", rows, layout);
     }
+    panels.update({ monitor, layout, bounds }, rows.slice(1, -1), items, prefs);
     if (!visible) {
       // Start with both layers fully offscreen. The renderer publishes the
       // actual glass position each frame, even on mid-flight reversal.
@@ -488,10 +508,17 @@ module.exports = function createDock(
   function clicked(e, i, right) {
     if (e.sender !== win?.webContents || !Number.isInteger(i)) return;
     if (right) {
-      menu(i);
+      panels.close();
+      menu(i - 1);
       return;
     }
-    if (i === items.length) return tray();
+    if (i === 0 || i === items.length + 1) {
+      if (popup) send("dismiss-player");
+      panels.toggle(i === 0 ? "start" : "tray");
+      return;
+    }
+    panels.close();
+    i--;
     const row = items[i];
     if (!row) return;
     if (row.windows.length > 1) menu(i);
@@ -596,6 +623,12 @@ module.exports = function createDock(
   return {
     configure(v) {
       const old = prefs;
+      if (
+        v.height !== old.height ||
+        v.gap !== old.gap ||
+        v.iconTheme !== old.iconTheme
+      )
+        panels.close();
       prefs = v;
       if (v.nativeBar !== old.nativeBar && !v.nativeBar !== enabled) toggle();
       if (!v.art) popup = false;
@@ -611,6 +644,7 @@ module.exports = function createDock(
     registered,
     close() {
       stop();
+      panels.dispose();
       if (registered) globalShortcut.unregister(shortcut);
       ipcMain.off("dock-surface", surface);
       ipcMain.off("dock-media", media);

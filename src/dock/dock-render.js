@@ -398,6 +398,7 @@ function openPop(value) {
   window.dock.media(value ? "popup" : "dismiss");
   animate();
 }
+window.dock.onDismiss?.(() => openPop(false));
 $("open").onclick = () => openPop(!popup);
 $("close").onclick = () => openPop(false);
 $("settings").onclick = $("device").onclick = () => {

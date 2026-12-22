@@ -76,7 +76,16 @@ _As capturas mostram a interface do Glasswave com música, ícones e fundo de de
 
 ## Atalhos
 
-Clique na seta à direita dos apps para abrir os ícones ocultos. Se o Windows não expuser o painel diretamente, a barra nativa aparece por nove segundos. Em **Preferências → Música**, use **Instalar Spicetify** para abrir o guia oficial.
+O **símbolo do Windows** à esquerda abre o Iniciar do Glasswave. Digite o nome de um aplicativo e pressione Enter para abrir o primeiro resultado ou clique em **Todos os apps**. A tecla Windows continua abrindo o menu nativo.
+
+A **seta à direita** abre o painel de aplicativos. Clique no título de uma janela minimizada para restaurá-la. Na seção **Em segundo plano**, os itens da bandeja usam a ação padrão informada pelo Windows. Quando o sistema não expõe esses itens ao Glasswave, use **Abrir bandeja do Windows**. Se o painel nativo não abrir diretamente, a barra original aparece por nove segundos. Feche os painéis com Esc ou clique fora deles.
+
+<p align="center">
+<img src="docs/images/iniciar.png" width="54%" alt="Iniciar com busca, aplicativos do Dock e atalhos">
+<img src="docs/images/bandeja.png" width="40%" alt="Painel de aplicativos com janelas minimizadas e bandeja">
+</p>
+
+Em **Preferências → Música**, use **Instalar Spicetify** para abrir o [guia oficial de instalação](https://spicetify.app/docs/getting-started/).
 
 | Ação | Como fazer |
 | --- | --- |
