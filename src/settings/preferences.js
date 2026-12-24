@@ -459,6 +459,12 @@ const groups = [
         false,
       ],
       [
+        "appleArtwork",
+        "Buscar capas na Apple Music",
+        "Se faltar a capa do Spotify, consultar o catálogo da Apple com o título e o artista da faixa.",
+        false,
+      ],
+      [
         "sharePlaylist",
         "Mostrar a playlist",
         "Incluir o nome da playlist, mesmo se ela for privada.",

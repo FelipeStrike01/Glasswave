@@ -300,6 +300,7 @@ module.exports = function settings({
           throw Error("Arquivo inválido");
         save({
           ...input,
+          appleArtwork: config.appleArtwork,
           richPresence: config.richPresence,
           sharePlaylist: config.sharePlaylist,
           login: config.login,

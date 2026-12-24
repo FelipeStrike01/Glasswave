@@ -319,7 +319,11 @@ function field([key, name, desc, def, opts, max, unit]) {
     row.hidden = true;
   if (["quietBanners", "privateNotice"].includes(key) && !data.config.mirror)
     row.hidden = true;
-  if (key === "sharePlaylist" && !data.config.richPresence) row.hidden = true;
+  if (
+    ["sharePlaylist", "appleArtwork"].includes(key) &&
+    !data.config.richPresence
+  )
+    row.hidden = true;
   const select = typeof opts === "object" || opts === "sources";
   const el = document.createElement(select ? "select" : "input");
   target.append(el);

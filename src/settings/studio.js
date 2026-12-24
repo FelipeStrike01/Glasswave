@@ -78,10 +78,10 @@ function studio(section, search, c) {
       colors = k.colors || {};
     const selected = colors[c.presenceColor] || "#82ebc1";
     host.innerHTML =
-      '<div class="kit"><div class="kitInfo"><strong>Glasswave para Spotify</strong><small></small></div><div class="kitActions"></div><p role="status"></p></div><div class="record"><div class="jacket"><img src="../brand/record.svg" alt=""><i></i></div><div class="song"><small>PRÉVIA DO DISCORD</small><strong>Maré baixa</strong><span>Estúdio Glasswave · <span id="context"></span></span><div class="ruler">1:24 <i></i> 3:46</div></div><div class="swatches"></div></div>';
+      '<div class="kit"><div class="kitInfo"><strong>Glasswave para Spotify</strong><small></small></div><div class="kitActions"></div><p role="status"></p></div><div class="record"><div class="jacket"><img src="../brand/record.svg" alt=""><i></i></div><div class="song"><small>PRÉVIA DO DISCORD</small><strong>Maré baixa</strong><span>Estúdio Glasswave<span id="context"></span></span><div class="ruler">1:24 <i></i> 3:46</div></div><div class="swatches"></div></div>';
     host.style.setProperty("--ink", selected);
     q("#context").textContent =
-      c.richPresence && c.sharePlaylist ? "Fim de tarde" : "Spotify";
+      c.richPresence && c.sharePlaylist ? " · Fim de tarde" : "";
     q(".kitInfo small").textContent = k.installed
       ? "Tema Carbon e extensão instalados"
       : k.cli
@@ -107,7 +107,11 @@ function studio(section, search, c) {
     const rpc = {
       connecting: "Conectando ao Discord…",
       offline: "Abra o Discord.",
-      sent: "Atividade recebida pelo Discord.",
+      sent:
+        k.via === "windows"
+          ? "Discord atualizado pela sessão do Spotify no Windows."
+          : "Discord atualizado pelo Spicetify.",
+      text: "Discord atualizado. Aguardando uma capa disponível no Spotify.",
       idle: "Aguardando música.",
       rejected: "O Discord recusou a atividade.",
     };

@@ -73,6 +73,39 @@ function localBridge(token, changed, port = 47831) {
     },
   };
 }
+// Old extensions report playing:false for tracks whose URI they don't recognize.
+function choosePresence(song, session, received, config, now = Date.now()) {
+  const age = now - song?.received;
+  const primary = age < 45000 ? activity(song, config, song.received) : null;
+  if (primary && age <= 25000) return { value: primary, via: "extension" };
+  // Use art from the extension only for the matching Windows track.
+  const normalize = (v) =>
+    typeof v === "string"
+      ? v.normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ")
+      : "";
+  const match =
+    song?.cover &&
+    age < 45000 &&
+    session?.title &&
+    session.artist &&
+    normalize(song.title) === normalize(session.title) &&
+    normalize(song.artist).split(/[,;] */)[0] ===
+      normalize(session.artist).split(/[,;] */)[0];
+  const secondary =
+    now - received < 3500
+      ? windowsActivity(session, config, received, match ? song.cover : null)
+      : null;
+  if (secondary) return { value: secondary, via: "windows" };
+  return { value: primary, via: primary ? "extension" : null };
+}
+function withArtwork(value, art) {
+  if (!value || !art || value.assets.large_image) return value;
+  return {
+    ...value,
+    assets: { ...value.assets, large_image: art.url, large_url: art.link },
+  };
+}
+
 function integration(dir, ping) {
   const backup = path.join(dir, "spicetify-profile.json");
   let state,
@@ -86,6 +119,7 @@ function integration(dir, ping) {
     installed: false,
     connection: "off",
     rpc: "idle",
+    via: null,
     message: "",
     colors,
   };
@@ -97,26 +131,36 @@ function integration(dir, ping) {
   });
   let session,
     received = 0;
+  const covers = require("./artwork").catalog(publish);
   function publish() {
     if (closed) return;
-    const now = Date.now();
-    const primary = activity(song, config, song?.received);
-    const useWindows =
-      state &&
-      config.richPresence &&
-      (!song || now - song.received > 25000 || (!primary && song.playing)) &&
-      now - received < 12000;
-    const secondary = useWindows
-      ? windowsActivity(session, config, received)
-      : null;
-    rpc.set(
-      secondary || (song && now - song.received < 45000 ? primary : null),
+    const { value, via } = choosePresence(
+      song,
+      state ? session : null,
+      received,
+      config,
     );
+    const source = via === "windows" ? session : song;
+    const art = covers.get(
+      config.appleArtwork && value && !value.assets.large_image
+        ? {
+            title: source.title,
+            artist: source.artist,
+            duration: source.duration * (via === "windows" ? 1000 : 1),
+          }
+        : null,
+    );
+    const changed = status.via !== via;
+    status.via = via;
+    rpc.set(withArtwork(value, art));
+    if (changed) ping();
   }
   function start() {
+    covers.reset();
     bridge?.close();
     bridge = null;
-    song = null;
+    song = session = null;
+    status.via = null;
     rpc.stop();
     status.installed = !!state;
     status.connection = state ? "waiting" : "off";
@@ -125,6 +169,13 @@ function integration(dir, ping) {
       const change = status.connection !== connection;
       if (connection === "connected" && change) status.message = "";
       status.connection = connection;
+      if (
+        v?.playing === false &&
+        song?.playing === false &&
+        !v.cover &&
+        !song.cover
+      )
+        return;
       song = v ? { ...v, received: Date.now() } : null;
       publish();
       if (change) ping();
@@ -173,6 +224,7 @@ function integration(dir, ping) {
       const old = config;
       config = c;
       if (
+        old.appleArtwork !== c.appleArtwork ||
         old.richPresence !== c.richPresence ||
         old.sharePlaylist !== c.sharePlaylist ||
         old.presenceColor !== c.presenceColor
@@ -209,9 +261,10 @@ function integration(dir, ping) {
     },
     close() {
       closed = true;
+      covers.reset();
       bridge?.close();
       rpc.stop();
     },
   };
 }
-module.exports = { integration, localBridge };
+module.exports = { integration, localBridge, choosePresence, withArtwork };

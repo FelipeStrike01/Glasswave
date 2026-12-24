@@ -22,15 +22,47 @@
     lastCover = "",
     paired = false;
   const str = (v) => (typeof v === "string" ? v.slice(0, 128) : "");
+  function artwork(raw) {
+    if (typeof raw !== "string") return "";
+    const match = raw.match(
+      /^(?:spotify:image:|https:\/\/(?:i\.scdn\.co|image-cdn-[a-z]+\.spotifycdn\.com)\/image\/)([0-9a-f]{40})(?:\?[^#]*)?$/i,
+    );
+    return match ? "https://i.scdn.co/image/" + match[1] : "";
+  }
   function sync() {
-    const { item, context: ctx } = player.data || {};
+    const state = player.data?.item ? player.data : player.origin?._state;
+    const { item, context: ctx } = state || {};
     const meta = item?.metadata || {};
-    const image = str(
-      meta.image_url || item?.images?.[0]?.url || meta.image_xlarge_url,
-    ).replace(/^spotify:image:/, "https://i.scdn.co/image/");
-    const cover = /^https:\/\/i\.scdn\.co\/image\/[a-f0-9]{40}$/i.test(image)
-      ? image
-      : "";
+    const widget = document.querySelector?.(
+      '[data-testid="now-playing-widget"],.main-nowPlayingWidget-nowPlaying',
+    );
+    const text = (selector) =>
+      widget?.querySelector(selector)?.textContent?.trim();
+    const uiTitle = text(
+      '[data-testid="context-item-info-title"],[data-testid="nowplaying-track-link"]',
+    );
+    const title = str(item?.name || meta.title || uiTitle);
+    const artist = str(
+      item?.artists?.map((a) => a.name).join(", ") ||
+        meta.artist_name ||
+        text(
+          '[data-testid="context-item-info-artist"],[data-testid="context-item-info-subtitles"]',
+        ),
+    );
+    const images = [
+      meta.image_xlarge_url,
+      meta.image_large_url,
+      meta.image_url,
+      ...(item?.images || []).map((i) => i.url),
+      meta.image_small_url,
+    ];
+    if (uiTitle === title || !uiTitle)
+      images.push(
+        widget?.querySelector(
+          '[data-testid="cover-art-image"],img[src*="/image/"]',
+        )?.src,
+      );
+    const cover = images.map(artwork).find(Boolean) || "";
     if (cover !== lastCover) {
       lastCover = cover;
       root.style.setProperty(
@@ -39,8 +71,13 @@
       );
     }
     if (!paired || socket.readyState !== 1) return;
-    const uri = item?.uri || "";
-    const track = /^spotify:track:[a-zA-Z0-9]{22}$/.test(uri);
+    const uri =
+      [item?.uri, meta.entity_uri, meta.track_uri, meta.original_uri].find(
+        (value) =>
+          typeof value === "string" &&
+          /^spotify:track:[a-zA-Z0-9]{22}$/.test(value),
+      ) || "";
+    const track = !!uri && !item?.isLocal && item?.type !== "ad";
     const id = ctx?.uri || meta.context_uri || "";
     const source =
       wantsPlaylist && track && /^spotify:playlist:[a-zA-Z0-9]{22}$/.test(id)
@@ -68,26 +105,32 @@
           .catch(() => {});
     }
     lastTime = Date.now();
-    lastPosition = track ? player.getProgress() || 0 : 0;
-    const playing = !!(track && player.isPlaying());
+    lastPosition = player.getProgress() || 0;
+    const playing = !!(
+      player.isPlaying() &&
+      !item?.isLocal &&
+      item?.type !== "ad"
+    );
+    const hint =
+      playing && cover && title && artist
+        ? { playing: false, cover, title, artist }
+        : { playing: false };
+    if (!track || !playing) {
+      socket.send(JSON.stringify(hint));
+      return;
+    }
     socket.send(
-      JSON.stringify(
-        playing
-          ? {
-              playing,
-              uri,
-              cover,
-              title: str(item.name || meta.title),
-              artist: str(
-                item.artists?.map((a) => a.name).join(", ") || meta.artist_name,
-              ),
-              album: str(item.album?.name || meta.album_title),
-              playlist,
-              position: lastPosition,
-              duration: player.getDuration(),
-            }
-          : { playing: false },
-      ),
+      JSON.stringify({
+        playing,
+        uri,
+        cover,
+        title,
+        artist,
+        album: str(item?.album?.name || meta.album_title),
+        playlist,
+        position: lastPosition,
+        duration: player.getDuration(),
+      }),
     );
   }
   function reconnect() {
@@ -124,10 +167,17 @@
   setInterval(() => {
     if (paired && Date.now() - lastTime >= 13500) sync();
   }, 5000);
-  player.addEventListener("songchange", sync);
+  let retryArt;
+  player.addEventListener("songchange", () => {
+    sync();
+    if (retryArt) clearTimeout(retryArt);
+    if (!lastCover && typeof setTimeout === "function")
+      retryArt = setTimeout(sync, 850);
+  });
   player.addEventListener("onplaypause", sync);
   player.addEventListener("onprogress", () => {
     if (!paired || !player.isPlaying()) return;
+    if (Date.now() - lastTime < 500) return;
     const elapsed = Date.now() - lastTime;
     if (
       elapsed > 15000 ||

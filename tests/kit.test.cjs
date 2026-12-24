@@ -6,7 +6,7 @@ const fs = require("node:fs"),
 const { EventEmitter, once } = require("node:events");
 const { activity, discord, frame } = require("../src/integrations/discord");
 const { applyKit, rewrite } = require("../src/integrations/install");
-const { localBridge } = require("../src/integrations");
+const { localBridge, withArtwork } = require("../src/integrations");
 const { defaults, validate } = require("../src/settings/preferences");
 const colors = require("../src/brand/colors.json");
 const vm = require("node:vm");
@@ -43,15 +43,23 @@ test("Perfil mantém música e playlist privadas por padrão. O relógio acompan
   assert.equal(activity({ ...song, position: NaN }, config), null);
   const v = activity(song, config, 1000000);
   assert.deepEqual(v.timestamps, { start: 916, end: 1142 });
-  assert.equal(v.state, "Estúdio · Spotify");
+  assert.equal(v.state, "Estúdio");
   assert.equal(v.assets.small_image, "gw_ice");
   assert.equal(v.assets.large_image, song.cover);
+  assert.equal(v.assets.large_text, undefined);
+  const art = { url: "https://example.org/art", link: "https://example.org/song" };
+  const fallback = withArtwork(activity({ ...song, cover: "" }, config), art);
+  assert.equal(fallback.assets.large_image, art.url);
+  assert.equal(fallback.assets.large_url, art.link);
+  assert.equal(fallback.assets.large_text, undefined);
+  assert.equal(fallback.buttons, undefined);
+  assert.equal(withArtwork(v, art), v);
   const opted = activity(
     { ...song, cover: "https://bad.invalid" },
     { ...config, sharePlaylist: true },
   );
   assert.equal(opted.state, "Estúdio · Particular");
-  assert.equal(opted.assets.large_image, "glasswave");
+  assert.equal(opted.assets.large_image, undefined);
   assert.equal(validate({ presenceColor: "unknown" }).presenceColor, "mint");
   for (const id of Object.keys(colors))
     assert(
@@ -208,6 +216,16 @@ test("Extensão troca a capa, respeita privacidade, busca playlist sob demanda e
   }
   assert.equal(styles["--gw-accent"], colors.ice);
   assert.equal(sent.at(-1).cover, song.cover);
+  player.data.item.metadata.entity_uri = song.uri;
+  player.data.item.uri = "spotify:video:other";
+  events.songchange();
+  assert.equal(sent.at(-1).uri, song.uri);
+  delete player.data.item.metadata.entity_uri;
+  player.data.item.metadata.image_url = "unsupported";
+  player.data.item.metadata.image_large_url = song.cover + "?size=640";
+  events.songchange();
+  assert.equal(sent.at(-1).cover, song.cover);
+  assert.equal(sent.at(-1).playing, false);
   playing = false;
   events.onplaypause();
   assert.deepEqual(sent.at(-1), { playing: false });
@@ -270,7 +288,102 @@ test("Fallback usa apenas Spotify desktop autorizado e não repassa contexto ext
   assert.equal(windowsActivity({ ...s, source: "chrome.exe#1" }, c), null);
   assert.equal(windowsActivity({ ...s, playing: false }, c), null);
   const result = windowsActivity(s, c, 1000000);
-  assert.equal(result.state, "Estúdio · Spotify");
-  assert.equal(result.assets.large_image, "glasswave");
+  assert.equal(result.state, "Estúdio");
+  assert.equal(result.assets.large_image, undefined);
   assert.deepEqual(result.timestamps, { start: 916, end: 1142 });
+});
+
+test("Spicetify conectado com falso negativo não bloqueia uma faixa real do Spotify no Windows", () => {
+  const { choosePresence } = require("../src/integrations");
+  const now = 1000000;
+  const s = {
+    ...song,
+    source: "Spotify.exe#1",
+    app: "Spotify",
+    connected: true,
+    position: 84,
+    duration: 226,
+  };
+  const c = { richPresence: true, sharePlaylist: true };
+  const paused = { playing: false, received: now };
+  const choose = (session, config = c, received = now) =>
+    choosePresence(paused, session, received, config, now);
+  assert.equal(choose(s).via, "windows");
+  assert.equal(choose({ ...s, playing: false }).value, null);
+  assert.equal(choose(s, defaults).value, null);
+  assert.equal(choose(s, c, now - 5000).value, null);
+  assert.equal(choose({ ...s, source: "chrome.exe#1" }).value, null);
+  assert.equal(
+    choosePresence({ ...song, received: now }, s, now, c, now).via,
+    "extension",
+  );
+});
+
+test("A capa grande acompanha a faixa do Windows e o selo pequeno acompanha o perfil", () => {
+  const { choosePresence } = require("../src/integrations");
+  const now = 1000000,
+    s = {
+      ...song,
+      source: "Spotify.exe#1",
+      app: "Spotify",
+      connected: true,
+      position: 84,
+      duration: 226,
+    };
+  const pick = (v) =>
+    choosePresence(
+      { ...song, playing: false, received: now, ...v },
+      s,
+      now,
+      config,
+      now,
+    ).value.assets;
+  assert.equal(pick({}).large_image, song.cover);
+  assert.equal(pick({}).small_image, "gw_ice");
+  for (const bad of [
+    { title: "Outra" },
+    { artist: "Outra banda" },
+    { cover: "file://art" },
+    { received: now - 46000 },
+  ])
+    assert.equal(pick(bad).large_image, undefined);
+});
+
+test("Catálogo exige título, artista, duração e imagem da Apple. Consulta desligada por padrão.", () => {
+  const { matchArt } = require("../src/integrations/artwork");
+  assert.equal(defaults.appleArtwork, false);
+  const row = {
+    trackName: song.title,
+    artistName: song.artist,
+    trackTimeMillis: song.duration,
+    artworkUrl100:
+      "https://is1-ssl.mzstatic.com/image/thumb/Music/file.jpg/100x100bb.jpg",
+    trackViewUrl: "https://music.apple.com/br/album/title/123",
+  };
+  assert.match(matchArt([row], song).url, /600x600bb/);
+  for (const patch of [
+    { artistName: "outra" },
+    { trackName: "Outra" },
+    { trackTimeMillis: 50000 },
+    { artworkUrl100: "https://bad.invalid/100x100bb.jpg" },
+  ])
+    assert.equal(matchArt([{ ...row, ...patch }], song), null);
+});
+test("Trocar de música descarta a consulta anterior sem guardar metadados em disco", async () => {
+  const { catalog } = require("../src/integrations/artwork");
+  let signal,
+    refresh = 0;
+  const art = catalog(
+    () => refresh++,
+    async (url, opts) => {
+      signal = opts.signal;
+      return { ok: true, json: async () => ({ results: [] }) };
+    },
+  );
+  art.get(song);
+  art.get({ ...song, title: "Outra" });
+  await new Promise((r) => setImmediate(r));
+  assert.equal(signal.aborted, true);
+  assert.equal(refresh, 0);
+  art.reset();
 });

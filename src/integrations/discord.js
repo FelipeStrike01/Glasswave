@@ -19,7 +19,7 @@ function activity(song, c, now = Date.now()) {
     return null;
   return formatActivity(song, c, now);
 }
-function windowsActivity(s, c, now = Date.now()) {
+function windowsActivity(s, c, now = Date.now(), art = null) {
   if (
     !c.richPresence ||
     !s?.connected ||
@@ -35,7 +35,7 @@ function windowsActivity(s, c, now = Date.now()) {
       duration: s.duration * 1000,
       playlist: "",
       album: "",
-      cover: "",
+      cover: art,
     },
     c,
     now,
@@ -43,8 +43,7 @@ function windowsActivity(s, c, now = Date.now()) {
 }
 function formatActivity(song, c, now) {
   const title = clean(song.title),
-    artist = clean(song.artist),
-    album = clean(song.album);
+    artist = clean(song.artist);
   if (
     !title ||
     !artist ||
@@ -62,22 +61,21 @@ function formatActivity(song, c, now) {
     typeof song.cover === "string" &&
     /^https:\/\/i\.scdn\.co\/image\/[\da-f]{40}$/i.test(song.cover)
       ? song.cover
-      : "glasswave";
+      : null;
   const color = Object.hasOwn(colors, c.presenceColor)
     ? c.presenceColor
     : "mint";
   return {
     type: 2,
     details: title.length === 1 ? title + " · Spotify" : title,
-    state: Array.from(artist + " · " + (playlist || "Spotify"))
+    state: Array.from(playlist ? artist + " · " + playlist : artist)
       .slice(0, 128)
       .join(""),
     timestamps: { start, end: start + Math.ceil(song.duration / 1000) },
     assets: {
-      large_image: cover,
-      large_text: album.length > 1 ? album : "Spotify",
+      ...(cover ? { large_image: cover } : {}),
       small_image: "gw_" + color,
-      small_text: "Spotify · Glasswave",
+      small_text: "Glasswave",
     },
   };
 }
@@ -149,8 +147,15 @@ function discord(status, connect = net.createConnection) {
     ack = setTimeout(() => {
       if (socket === sending) sending.destroy();
     }, 8000);
+    if (fallback !== target.assets.large_image) fallback = false;
     const payload = fallback
-      ? { ...target, assets: { ...target.assets, large_image: "glasswave" } }
+      ? {
+          ...target,
+          assets: {
+            small_image: target.assets.small_image,
+            small_text: target.assets.small_text,
+          },
+        }
       : target;
     socket.write(
       frame(1, {
@@ -210,15 +215,16 @@ function discord(status, connect = net.createConnection) {
         } else if (msg?.nonce === nonce && nonce) {
           clearTimeout(ack);
           if (msg.evt === "ERROR") {
-            if (!fallback && last?.assets.large_image !== "glasswave") {
-              fallback = true;
+            if (!fallback && last?.assets.large_image) {
+              fallback = last.assets.large_image;
               last = null;
               flush();
               continue;
             }
             status("rejected");
             last = null;
-          } else if (msg.cmd === "SET_ACTIVITY") status("sent");
+          } else if (msg.cmd === "SET_ACTIVITY")
+            status(fallback || !last?.assets.large_image ? "text" : "sent");
         }
       }
     });
