@@ -1,4 +1,4 @@
-const { BrowserWindow, screen, ipcMain, Menu, nativeImage } = require("electron");
+const { BrowserWindow, screen, ipcMain, Menu, nativeImage, shell } = require("electron");
 const fs = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
@@ -6,8 +6,8 @@ const koffi = require("koffi");
 const foreground = require("../windows/foreground");
 
 const kinds = {
-  Mond: [320, 146], Glass: [210, 114], Analog: [150, 150],
-  Calendar: [240, 260], Music: [300, 118], System: [240, 116], Weather: [240, 112],
+  Mond: [700, 130], Glass: [210, 114], Analog: [150, 150],
+  Calendar: [240, 260], Music: [500, 138], System: [240, 116], Weather: [380, 112], Recycle: [280, 96],
 };
 
 function desktopLayer() {
@@ -60,7 +60,7 @@ function desktopLayer() {
   return { attach, place, valid: (layer) => layer && valid(layer.h) && valid(worker) };
 }
 
-module.exports = function desktopWidgets({ dir, command, settings }) {
+module.exports = function desktopWidgets({ dir, command, settings, resizeMond }) {
   const filename = path.join(dir, "desktop-widgets.json");
   let positions = {};
   try { positions = JSON.parse(fs.readFileSync(filename, "utf8")); } catch {}
@@ -68,6 +68,18 @@ module.exports = function desktopWidgets({ dir, command, settings }) {
   const layer = desktopLayer();
   let config, track = {}, drag = null, metrics = {}, weather = null, request = 0;
   let wallpaper = "", palette = { ink: "white", accent: "#82d9c5" }, trackKey = "";
+  let fonts = require("./fonts").read();
+  const shell32 = koffi.load("shell32.dll");
+  const recycleInfo = koffi.struct("GlasswaveRecycleInfo", { cbSize: "uint32_t", size: "int64_t", count: "int64_t" });
+  const queryBin = shell32.func("int32_t SHQueryRecycleBinW(str16, _Inout_ GlasswaveRecycleInfo *)");
+  const emptyBin = shell32.func("int32_t SHEmptyRecycleBinW(uintptr_t,str16,uint32_t)");
+  let bin = { count: 0, size: 0 };
+  function updateBin() {
+    if (!config?.desktopRecycle) return;
+    const info = { cbSize: koffi.sizeof(recycleInfo), size: 0, count: 0 };
+    if (queryBin(null, info) === 0) bin = { count: Number(info.count), size: Number(info.size) };
+    if (windows.has("Recycle")) send(windows.get("Recycle"));
+  }
   function colors(wall) {
     if (!wall || wall === wallpaper) return;
     wallpaper = wall;
@@ -89,11 +101,12 @@ module.exports = function desktopWidgets({ dir, command, settings }) {
       if (!geo.ok) throw Error("Geocoding");
       const place = (await geo.json()).results?.[0];
       if (!place) throw Error("Cidade não encontrada");
-      const forecast = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m`, { signal: AbortSignal.timeout(10000) });
+      const forecast = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m`, { signal: AbortSignal.timeout(10000) });
       if (!forecast.ok) throw Error("Previsão indisponível");
-      const temp = (await forecast.json()).current?.temperature_2m;
+      const current = (await forecast.json()).current || {};
+      const temp = current.temperature_2m;
       if (seq !== request || !config.desktopWeather) return;
-      weather = { city: place.name, temp: Number.isFinite(temp) ? Math.round(temp) : null };
+      weather = { city: place.name, temp: Number.isFinite(temp) ? Math.round(temp) : null, code: current.weather_code, wind: current.wind_speed_10m, direction: current.wind_direction_10m };
     } catch {
       if (seq !== request) return;
       weather = { city: selected, temp: null };
@@ -119,14 +132,18 @@ module.exports = function desktopWidgets({ dir, command, settings }) {
     if (!row.win.webContents.isLoading()) row.win.webContents.send("widget:data", {
       kind: row.kind, color: config.desktopColor === "auto" ? palette.ink : config.desktopColor,
       accent: palette.accent, locked: config.desktopLocked,
-      locale: config.desktopLocale, font: config.desktopFont, scale: config.desktopScale / 100,
+      locale: config.desktopLocale, font: config.desktopFont, scale: scale(row.kind),
+      mond24: config.desktopMond24,
+      ...(["Mond", "Music", "Weather", "Recycle"].includes(row.kind) ? { fonts } : {}),
       ...(row.kind === "Music" ? { track } : {}),
       ...(row.kind === "System" ? { metrics } : {}),
       ...(row.kind === "Weather" ? { weather } : {}),
+      ...(row.kind === "Recycle" ? { bin } : {}),
     });
   }
+  function scale(kind) { return config.desktopScale / 100 * (kind === "Mond" ? config.desktopMondScale / 100 : 1); }
   function create(kind, index) {
-    const size = kinds[kind].map((n) => Math.round(n * config.desktopScale / 100));
+    const size = kinds[kind].map((n) => Math.round(n * scale(kind)));
     const area = screen.getPrimaryDisplay().workArea;
     const p = positions[kind];
     const point = constrain(p && Number.isFinite(p.x) && Number.isFinite(p.y) ? p : {
@@ -141,6 +158,7 @@ module.exports = function desktopWidgets({ dir, command, settings }) {
     windows.set(kind, row);
     win.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
     win.webContents.on("will-navigate", (e) => e.preventDefault());
+    win.webContents.on("did-finish-load", () => send(row));
     win.once("ready-to-show", () => {
       try { row.layer = layer.attach(win); } catch (e) { console.warn(e.message); }
       if (row.layer) { position(row, point); win.showInactive(); }
@@ -152,7 +170,7 @@ module.exports = function desktopWidgets({ dir, command, settings }) {
   function configure(next) {
     const refresh = next.desktopWeather && (!config?.desktopWeather || config.desktopCity !== next.desktopCity);
     if (!next.desktopWeather) { request++; weather = null; }
-    if (config && config.desktopScale !== next.desktopScale) {
+    if (config && (config.desktopScale !== next.desktopScale || config.desktopMondScale !== next.desktopMondScale)) {
       for (const row of windows.values()) { positions[row.kind] = row.point; row.win.destroy(); }
       windows.clear(); drag = null;
     }
@@ -171,12 +189,19 @@ module.exports = function desktopWidgets({ dir, command, settings }) {
     const row = [...windows.values()].find((r) => r.win.webContents === e.sender);
     if (!row) return;
     if (action === "menu") {
-      Menu.buildFromTemplate([
+      const items = [
         { label: "Preferências de widgets", click: settings },
         { label: "Bloquear posições", type: "checkbox", checked: config.desktopLocked,
           click: () => command("widget-lock") },
-      ]).popup();
+      ];
+      if (row.kind === "Recycle") items.unshift(
+        { label: "Abrir Lixeira", click: () => void shell.openExternal("shell:RecycleBinFolder") },
+        { label: "Esvaziar Lixeira", click: () => { emptyBin(0, null, 0); updateBin(); } },
+      );
+      Menu.buildFromTemplate(items).popup();
     } else if (action === "control" && row.kind === "Music" && ["prev", "toggle", "next"].includes(value)) command(value);
+    else if (action === "open-bin" && row.kind === "Recycle") void shell.openExternal("shell:RecycleBinFolder");
+    else if (action === "scale" && row.kind === "Mond" && !config.desktopLocked && [-1, 1].includes(value)) resizeMond(value);
     else if (action === "drag" && !config.desktopLocked) {
       const cursor = screen.getCursorScreenPoint();
       if (value === "start") drag = { row, cursor, point: row.point };
@@ -204,17 +229,18 @@ module.exports = function desktopWidgets({ dir, command, settings }) {
     if (windows.has("System")) send(windows.get("System"));
   }
   const metricsTimer = setInterval(updateMetrics, 30000);
+  const binTimer = setInterval(updateBin, 15000);
   const display = () => { for (const row of windows.values()) position(row, row.point); };
   screen.on("display-metrics-changed", display);
   return {
-    configure(next, wall) { colors(wall); configure(next); updateMetrics(); },
+    configure(next, wall) { fonts = require("./fonts").read(); colors(wall); configure(next); updateMetrics(); updateBin(); },
     update(value) {
-      const next = { title: value?.title || "", artist: value?.artist || "", playing: !!value?.playing, art: value?.art || "" };
+      const next = { title: value?.title || "", artist: value?.artist || "", playing: !!value?.playing, art: value?.art || "", position: value?.position || 0, duration: value?.duration || 0 };
       const key = JSON.stringify(next);
       if (key === trackKey) return;
       trackKey = key; track = next;
       for (const row of windows.values()) if (row.kind === "Music") send(row);
     },
-    close() { clearInterval(timer); clearInterval(weatherTimer); clearInterval(metricsTimer); request++; screen.removeListener("display-metrics-changed", display); ipcMain.removeListener("widget:event", event); for (const row of windows.values()) row.win.destroy(); windows.clear(); },
+    close() { clearInterval(timer); clearInterval(weatherTimer); clearInterval(metricsTimer); clearInterval(binTimer); request++; screen.removeListener("display-metrics-changed", display); ipcMain.removeListener("widget:event", event); for (const row of windows.values()) row.win.destroy(); windows.clear(); },
   };
 };

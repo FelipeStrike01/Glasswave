@@ -489,10 +489,13 @@ const groups = [
 ];
 groups.push(["Área de trabalho", [
   ["desktopMond", "Relógio Mond", "Dia da semana, hora e data na área de trabalho.", true],
+  ["desktopMond24", "Horário de 24 horas", "Formato da hora no relógio Mond.", false],
+  ["desktopMondScale", "Escala do Mond", "Também pode ser ajustada com a roda do mouse sobre o relógio.", 100, 50, 200, "%"],
   ["desktopGlass", "Relógio Glass", "Hora em uma superfície de vidro.", false],
   ["desktopAnalog", "Relógio analógico", "Relógio de ponteiros.", false],
   ["desktopCalendar", "Calendário", "Mês atual e dia em destaque.", false],
   ["desktopMusic", "Tocando agora", "Controles do player.", false],
+  ["desktopRecycle", "Lixeira Mond", "Quantidade e tamanho dos itens na Lixeira.", false],
   ["desktopSystem", "Sistema", "Memória e tempo ligado.", false],
   ["desktopWeather", "Clima", "Consulta o Open-Meteo para a cidade escolhida.", false],
   ["desktopCity", "Cidade", "Cidade usada para consultar o clima.", "São Paulo", "text"],

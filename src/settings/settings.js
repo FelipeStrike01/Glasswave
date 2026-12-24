@@ -252,6 +252,12 @@ module.exports = function settings({
       return;
     }
     if (op === "library") return library();
+    if (op === "desktop-font") {
+      try {
+        if (await require("../desktop/fonts").choose(win)) { change(config, config); return { ok: true }; }
+      } catch (error) { return { error: error.message }; }
+      return {};
+    }
     if (op === "catalog")
       return require("../icons").catalog.map(({ id, name, category }) => ({
         id,
@@ -326,6 +332,7 @@ module.exports = function settings({
     },
     show,
     lockDesktop() { save({ ...config, desktopLocked: !config.desktopLocked }); },
+    resizeMond(direction) { save({ ...config, desktopMondScale: config.desktopMondScale + direction * 5 }); },
     editDesktop() {
       show();
       const view = win.webContents;

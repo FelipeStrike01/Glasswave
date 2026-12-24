@@ -1,0 +1,35 @@
+@font-face {
+  font-family: "Mond Quicksand";
+  src: url("fonts/Quicksand.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+main.mond { display: block; position: relative; padding: 0; text-align: center; }
+.mond .day, .mond .mond-date, .mond .mond-time {
+  position: absolute; transform: translateX(-50%); white-space: nowrap;
+  text-transform: uppercase; line-height: 1.2;
+}
+.mond .day {
+  left: 345px; top: 10px; font-family: "Mond Anurati", "Anurati", sans-serif !important;
+  font-size: 35pt; font-weight: 400; letter-spacing: 14px;
+}
+.mond .mond-date, .mond .mond-time {
+  left: 340px; font-family: "Mond Quicksand", sans-serif; font-size: 12pt;
+  font-weight: 600; letter-spacing: normal;
+}
+.mond .mond-date { top: 70px; }
+.mond .mond-time { top: 100px; }
+.mond-music, .mond-weather, .mond-recycle { display: block; position: relative; padding: 0; font-family: "Mond Quicksand", sans-serif; text-transform: uppercase; }
+.mond-music .song-name, .mond-music .song-time, .mond-music .song-controls, .mond-music .cover, .mond-music .progress { position: absolute; transform: translateX(-50%); }
+.mond-music .song-name { top: 8px; left: 250px; width: 480px; text-align: center; font: 18px "Mond Aquatico", Aquatico, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mond-music .cover { left: 250px; top: 34px; width: 56px; height: 56px; object-fit: cover; }
+.mond-music .song-time { top: 65px; font-size: 13px; }
+.mond-music .elapsed { left: 125px; } .mond-music .remaining { left: 375px; }
+.mond-music .progress { left: 250px; top: 88px; width: 220px; height: 2px; background: #ffffff55; }
+.mond-music .progress i { display: block; height: 100%; background: currentColor; }
+.mond-music .song-controls { left: 250px; top: 98px; display: flex; gap: 10px; }
+.mond-music button { border: 0; background: transparent; padding: 1px 7px; color: var(--accent); }
+.mond-weather .weather-icon { position: absolute; left: 5px; top: 10px; width: 90px; height: 90px; }
+.mond-weather .weather-city, .mond-weather .weather-temp, .mond-weather .weather-wind { position: absolute; left: 108px; font-family: "Mond Aquatico", Aquatico, sans-serif; }
+.mond-weather .weather-city { top: 8px; font-size: 25px; } .mond-weather .weather-temp { top: 46px; font-size: 19px; } .mond-weather .weather-wind { top: 76px; font-size: 14px; }
+.mond-recycle .bin-name { font-size: 26px; } .mond-recycle .bin-info { font: 16px "Mond Aquatico", Aquatico, sans-serif; }

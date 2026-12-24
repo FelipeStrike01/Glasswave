@@ -236,6 +236,7 @@ function start() {
   desktop = require("./desktop/widgets")({
     dir: app.getPath("userData"),
     settings: () => settings.editDesktop(),
+    resizeMond: (direction) => settings.resizeMond(direction),
     command: (cmd) => {
       if (cmd === "widget-lock") settings.lockDesktop();
       else command(cmd);

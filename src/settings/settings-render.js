@@ -474,6 +474,17 @@ function draw() {
     install.onclick = () => q('nav [data-section="10"]').click();
     $("extra").append(b, install);
   }
+  if (!search && data.groups[section][0] === "Área de trabalho") {
+    const b = document.createElement("button");
+    b.textContent = "Adicionar fonte licenciada do Mond";
+    const status = document.createElement("span");
+    status.setAttribute("role", "status");
+    b.onclick = async () => {
+      const result = await api.call("desktop-font");
+      status.textContent = result?.error || (result?.ok ? " Fonte adicionada neste computador." : "");
+    };
+    $("extra").append(b, status);
+  }
   $("hint").textContent = search
     ? ""
     : [
