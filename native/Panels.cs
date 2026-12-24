@@ -100,11 +100,45 @@ class Panels {
         if(Int32.TryParse(Console.ReadLine(),out index)&&names.ContainsKey(index)&&
            names[index]==buttons.get_accName(index))buttons.accDoDefaultAction(index);
     }
+    // Only registered local executables, never command strings or arguments.
+    static void Discover(){
+        var apps=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+        var steam=new List<string>();
+        foreach(var view in new[]{Microsoft.Win32.RegistryView.Registry64,Microsoft.Win32.RegistryView.Registry32})
+        foreach(var hive in new[]{Microsoft.Win32.RegistryHive.CurrentUser,Microsoft.Win32.RegistryHive.LocalMachine}){
+            using(var root=Microsoft.Win32.RegistryKey.OpenBaseKey(hive,view)){
+                using(var key=root.OpenSubKey(@"SOFTWARE\Valve\Steam")){
+                    if(key!=null)foreach(var value in new[]{"SteamPath","InstallPath"}){
+                        var path=key.GetValue(value) as string;
+                        if(!String.IsNullOrEmpty(path))steam.Add(path);
+                    }
+                }
+                using(var keys=root.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths")){
+                    if(keys==null)continue;
+                    foreach(var name in keys.GetSubKeyNames()){
+                        try{
+                            using(var key=keys.OpenSubKey(name)){
+                                var path=(key.GetValue(null) as string ?? "").Trim('"');
+                                if(!name.EndsWith(".exe",StringComparison.OrdinalIgnoreCase) ||
+                                   path.Length<4 || path[1]!=':' || path[2]!='\\' ||
+                                   !String.Equals(Path.GetFileName(path),name,StringComparison.OrdinalIgnoreCase) ||
+                                   !File.Exists(path))continue;
+                                var label=System.Diagnostics.FileVersionInfo.GetVersionInfo(path).FileDescription;
+                                apps[path]=String.IsNullOrWhiteSpace(label)?Path.GetFileNameWithoutExtension(name):label;
+                            }
+                        }catch(Exception){}
+                    }
+                }
+            }
+        }
+        Console.WriteLine(json.Serialize(new {apps,steam}));
+    }
     [STAThread] static int Main(string[] args){
         Console.InputEncoding=Console.OutputEncoding=new UTF8Encoding(false);
         try{
             if(args[0]=="apps"||args[0]=="launch")Apps(args[0]=="launch");
             if(args[0]=="tray")Tray();
+            if(args[0]=="discover")Discover();
             return 0;
         }catch(Exception){return 1;}
     }

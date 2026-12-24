@@ -43,14 +43,16 @@ function appId(item) {
 }
 function geometry(screen, layout, bounds, start) {
   const width = Math.min(
-    start ? Math.min(520, Math.max(392, layout.base)) : 376,
+    start ? Math.max(448, layout.base) : 376,
     screen.width - 20,
   );
   const bottom =
     screen.y + screen.height - layout.bottom - layout.bar - (start ? 0 : 9);
   const height = Math.min(start ? 512 : 425, bottom - screen.y - 10);
   const left = bounds.x + layout.margin;
-  const x = start ? left : left + layout.base - layout.player - width;
+  const x = start
+    ? left + Math.round((layout.base - width) / 2)
+    : left + layout.base - layout.player - width;
   return {
     width,
     height,

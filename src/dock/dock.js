@@ -40,6 +40,7 @@ module.exports = function createDock(
   control = () => {},
   prefs,
   widgets = () => {},
+  settingsWindow = () => null,
 ) {
   const panels = require("./panels")({
     nativeTray: tray,
@@ -334,6 +335,31 @@ module.exports = function createDock(
     return icons.get(id);
   }
   async function render(data, instance) {
+    // The native scanner excludes our process to avoid listing overlay windows.
+    // Add only the actual settings HWND, including when minimized.
+    const settings = settingsWindow();
+    if (
+      settings &&
+      !settings.isDestroyed() &&
+      (settings.isVisible() || settings.isMinimized())
+    ) {
+      const b = settings.getBounds();
+      const a = screen.dipToScreenPoint({ x: b.x, y: b.y });
+      const z = screen.dipToScreenPoint({
+        x: b.x + b.width,
+        y: b.y + b.height,
+      });
+      data.apps.push({
+        id: Number(settings.getNativeWindowHandle().readBigUInt64LE()),
+        pid: process.pid,
+        file: process.execPath,
+        title: "Glasswave · Preferências",
+        active: settings.isFocused(),
+        min: settings.isMinimized(),
+        max: settings.isMaximized(),
+        frame: [a.x, a.y, z.x, z.y],
+      });
+    }
     const map = new Map(
       (prefs.pinned ? pinned : []).map((item) => [
         item.key,
@@ -353,7 +379,12 @@ module.exports = function createDock(
         map.set(k, {
           key: k,
           file: a.file,
-          name: frame ? a.title : title(a.file),
+          name:
+            a.pid === process.pid
+              ? "Preferências do Glasswave"
+              : frame
+                ? a.title
+                : title(a.file),
           windows: [],
         });
       map.get(k).windows.push(a);
@@ -375,8 +406,6 @@ module.exports = function createDock(
     items = next;
 
     rows.unshift({ name: "Iniciar", icon: "start.svg" });
-    rows.push({ name: "Mixer de áudio", icon: "mixer.svg" });
-    rows.push({ name: "Minimizados e bandeja", icon: "tray.svg" });
     const { bounds: b, scaleFactor: scale } = screen.getPrimaryDisplay();
     const bar = prefs.height,
       bottom = prefs.gap,
@@ -390,7 +419,7 @@ module.exports = function createDock(
     );
     const margin = Math.max(
       98,
-      Math.ceil((330 - step * rows.length - player) / 2),
+      Math.ceil((476 - step * rows.length - player) / 2),
     );
     const base = Math.round(step * rows.length + player + pad * 2 + 8);
     const width = base + 2 * margin;
@@ -466,7 +495,7 @@ module.exports = function createDock(
       }
       win.webContents.send("icons", rows, layout);
     }
-    panels.update({ monitor, layout, bounds }, rows.slice(1, -2), items, prefs);
+    panels.update({ monitor, layout, bounds }, rows.slice(1), items, prefs);
     if (!visible) {
       // Start with both layers fully offscreen. The renderer publishes the
       // actual glass position each frame, even on mid-flight reversal.
@@ -490,6 +519,13 @@ module.exports = function createDock(
     if (guard) renew();
   }
   function select(a, minimize) {
+    if (a.pid === process.pid) {
+      const settings = settingsWindow();
+      if (!settings || settings.isDestroyed()) return;
+      if (minimize) settings.minimize();
+      else control("settings");
+      return;
+    }
     const pid = [0];
     pidOf(a.id, pid);
     if (pid[0] !== a.pid) return;
@@ -548,11 +584,9 @@ module.exports = function createDock(
       menu(i - 1);
       return;
     }
-    if (i === 0 || i === items.length + 1 || i === items.length + 2) {
+    if (i === 0) {
       if (popup) send("dismiss-player");
-      panels.toggle(
-        i === 0 ? "start" : i === items.length + 1 ? "mixer" : "tray",
-      );
+      panels.toggle("start");
       return;
     }
     panels.close();
@@ -644,6 +678,7 @@ module.exports = function createDock(
       if (layout && !guard) {
         renew();
         bindStart();
+        panels.preloadApps();
         notify(true);
       }
     }
@@ -680,6 +715,7 @@ module.exports = function createDock(
     },
     toggle,
     refreshWidgets: panels.refreshWidgets,
+    launchApp: panels.launchApp,
     library: panels.library,
     openPanel: panels.toggle,
     widget: panels.widget,

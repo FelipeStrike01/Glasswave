@@ -69,13 +69,18 @@ module.exports = function panels({
     require("../icons").themedIcon(a.key, a.name, prefs.iconTheme) ||
     a.icon;
   const waiters = new Set();
-  function library() {
+  function library(namesOnly = false) {
     index();
     const snapshot = () =>
       apps
-        .map((a) => ({ id: a.id, name: a.name, icon: iconFor(a) }))
+        .map((a) => ({
+          id: a.id,
+          name: a.name,
+          icon: namesOnly ? undefined : iconFor(a),
+        }))
         .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-    if (!indexer) return Promise.resolve(snapshot());
+    if (!indexer || (namesOnly && apps.length))
+      return Promise.resolve(snapshot());
     return new Promise((resolve) => {
       const done = () => {
         clearTimeout(timer);
@@ -124,6 +129,9 @@ module.exports = function panels({
     close();
     const proc = worker("launch");
     proc.stdin.end(JSON.stringify(item.key) + "\n");
+    return new Promise((resolve) => {
+      proc.once("close", (code) => resolve(code === 0));
+    });
   }
   function widget(id) {
     const w = prefs.widgets?.find((w) => w.id === id),
@@ -143,8 +151,20 @@ module.exports = function panels({
     }
     launch(item);
   }
+  let exiting = false,
+    expiry;
+  function dismiss() {
+    if (!mode || !ready || prefs.motion) return close();
+    exiting = true;
+    send("dismiss");
+    clearTimeout(expiry);
+    expiry = setTimeout(close, 380);
+  }
   function close() {
-    if (mode === "start") attach(0);
+    clearTimeout(expiry);
+    exiting = false;
+    if (seam) attach(0);
+    seam = null;
     mixer.stop();
     screenKey = "";
     mode = null;
@@ -167,27 +187,28 @@ module.exports = function panels({
           x: monitor.x + Math.round((monitor.width - width) / 2),
           y: monitor.y + Math.round((monitor.height - height) * 0.34),
         }
-      : geometry(monitor, position.layout, position.bounds, mode === "start");
+      : geometry(monitor, position.layout, position.bounds, mode !== "search");
     const stamp = JSON.stringify(b);
     if (stamp === screenKey) return;
     screenKey = stamp;
     seam = null;
-    if (mode === "start" && !floating) {
-      seam = [position.layout.base, b.height, position.layout.bar];
+    if (!floating) {
+      seam = [b.width, b.height, position.layout.bar];
       attach({ width: b.width, height: b.height });
       send("seam", seam);
     }
 
     win.setBounds(b);
     blur?.position(b);
-    blur?.mask(b, {
-      x: 0,
-      y: 0,
-      width: b.width,
-      height: b.height,
-      radius: 27,
-      opaque: false,
-    });
+    if (!seam)
+      blur?.mask(b, {
+        x: 0,
+        y: 0,
+        width: b.width,
+        height: b.height,
+        radius: seam ? prefs.radius : 27,
+        opaque: false,
+      });
   }
   function list() {
     if (mode !== "start" && mode !== "search") return;
@@ -209,6 +230,7 @@ module.exports = function panels({
         apps = data.map((a) => ({ ...a, id: appId(a) }));
         syncWidgets();
         indexed = Date.now();
+        for (const done of waiters) done();
         list();
         proc.stdin.end(JSON.stringify(apps.map((_, i) => i)) + "\n");
       } else if (apps[data.index]) {
@@ -280,8 +302,21 @@ module.exports = function panels({
     win.focus();
   }
   function toggle(next) {
-    if (mode === next) {
-      close();
+    if (mode === next && !exiting) return dismiss();
+    if (mode === next && exiting) {
+      clearTimeout(expiry);
+      exiting = false;
+      present();
+      return;
+    }
+    clearTimeout(expiry);
+    exiting = false;
+    if (mode && mode !== "search" && next !== "search") {
+      mixer.stop();
+      trayProcess?.stdin.end();
+      trayProcess = null;
+      mode = next;
+      present();
       return;
     }
     if (mode) close();
@@ -308,7 +343,7 @@ module.exports = function panels({
       win.on("blur", () => {
         clearTimeout(closing);
         closing = setTimeout(() => {
-          if (win && !win.isFocused()) close();
+          if (win && !win.isFocused()) dismiss();
         }, 100);
       });
       win.on("focus", () => clearTimeout(closing));
@@ -355,7 +390,32 @@ module.exports = function panels({
   function action(e, op, id, value) {
     if (!mode || e.sender !== win?.webContents) return;
     if (op === "volume" && mode === "mixer") return mixer.set(id, value);
-    if (op === "close") return close();
+    if (op === "closed") {
+      if (exiting) close();
+      return;
+    }
+    if (op === "progress" && seam && Number.isFinite(id)) {
+      const b = win.getBounds(),
+        height = Math.round(b.height * Math.min(1, Math.max(id, 0)));
+      blur?.mask(b, {
+        x: 0,
+        y: b.height - height,
+        width: b.width,
+        height,
+        radius: prefs.radius,
+        opaque: false,
+      });
+      return;
+    }
+    if (op === "close") return dismiss();
+    if (
+      op === "tab" &&
+      ["start", "tray", "mixer"].includes(id) &&
+      mode !== "search"
+    ) {
+      toggle(id === mode ? "start" : id);
+      return;
+    }
     if (op === "native") {
       close();
       nativeTray();
@@ -407,7 +467,13 @@ module.exports = function panels({
       syncWidgets();
     },
     toggle,
+    launchApp(id) {
+      const item = apps.find((a) => a.id === id);
+      if (!item) return false;
+      return launch(item);
+    },
     library,
+    preloadApps: index,
     configure,
     widget,
     album(art) {

@@ -15,6 +15,14 @@
 
 </div>
 
+## Beta 3 para Windows
+
+[**Baixar Glasswave 1.3.0-beta.3**](https://github.com/FelipeStrike01/Glasswave/releases/download/v1.3.0-beta.3/Glasswave-Setup-1.3.0-beta.3-x64.exe) · [Notas da versão](https://github.com/FelipeStrike01/Glasswave/releases/tag/v1.3.0-beta.3) · [Guia do assistente](docs/assistente.md)
+
+Pressione **Ctrl + Alt + G** e peça “Abra o Spotify e pesquise Tempo Perdido da Legião Urbana”. Revise o termo e confirme. A pílula abre ou restaura o Spotify, localiza o campo de busca e substitui a pesquisa anterior. Escolha o resultado no Spotify para iniciar a reprodução.
+
+A beta é opcional. O botão no topo continua disponível para quem prefere a versão estável.
+
 ## Música e controles
 
 Passe o mouse no traço no topo da tela para abrir a capa. Role para baixo para ajustar volume, brilho e foco. Para abrir os controles diretamente, clique no traço.
@@ -123,6 +131,10 @@ Em **Preferências → Música**, use **Instalar Spicetify** para abrir o [guia 
 
 Quando um atalho está em uso por outro programa, use o menu de contexto.
 
+## Assistente e pílula da versão 1.3
+
+Esta prévia adiciona as páginas **Ilha e avisos**, **Widgets** e **Assistente**. O Iniciar passa a compartilhar a largura do Dock e incorpora os painéis Áudio e Bandeja. O [guia da prévia](docs/assistente.md) descreve a instalação, os atalhos e os limites de cada conector.
+
 ## Personalização
 
 - **Dock** — três perfis rápidos, ocultação inteligente, exibição somente pela borda ou sempre visível, altura, afastamento da borda, espaçamento, ampliação, nomes de apps, indicadores de execução, atalhos fixados, sensibilidade e tempo para recolher.
@@ -144,12 +156,13 @@ A integração usa as [sessões de mídia do Windows](https://learn.microsoft.co
 
 ## Desenvolvimento
 
-Use Node.js 24 ou 26 x64, npm e Git no Windows. A primeira compilação baixa dependências e ferramentas de empacotamento.
+Use Node.js 24 ou 26 x64, npm e Git no Windows. A primeira compilação da prévia também precisa de CMake e das ferramentas de C++ do Visual Studio para compilar o whisper.cpp. O script de voz baixa o modelo multilíngue e verifica o SHA-256 antes de empacotar.
 
 ```powershell
 npm ci
 npm run icons
 npm test
+npm run test:ui
 npm start
 npm run portable
 npm run build

@@ -50,17 +50,24 @@ function createCenter() {
     editToday: "editWidgets",
   }))
     $(id).onclick = () => call(cmd);
+  for (const b of document.querySelectorAll("[data-call]"))
+    b.onclick = () => call(b.dataset.call);
+  $("nowCard").onclick = () => $("toggle").click();
+  window.glass.onStats?.((v) => {
+    $("ram").textContent = v.ram + "%";
+    $("machine").querySelector("i").style.width = v.ram + "%";
+    $("uptime").textContent =
+      "Ligado há " +
+      Math.floor(v.minutes / 60) +
+      "h " +
+      (v.minutes % 60) +
+      "min";
+  });
   function widgets(items) {
+    $("linksHeading").hidden = !items.length;
     const root = $("widgets");
     root.replaceChildren();
-    if (!items.length) {
-      const add = document.createElement("button");
-      add.innerHTML =
-        "<b>＋</b><strong>Adicionar widgets</strong><small>Escolha seus aplicativos em Preferências</small>";
-      add.className = "addWidget";
-      add.onclick = () => call("editWidgets");
-      root.append(add);
-    }
+    root.hidden = !items.length;
     for (const item of items) {
       const b = document.createElement("button"),
         img = new Image(),
@@ -104,6 +111,9 @@ function createCenter() {
     (e) => {
       if (
         e.target.closest(".meter,#all") ||
+        (e.target.closest("#widgetScroll") &&
+          $("widgetScroll").scrollHeight > $("widgetScroll").clientHeight &&
+          (e.deltaY > 0 || $("widgetScroll").scrollTop > 0)) ||
         e.ctrlKey ||
         Math.abs(e.deltaX) > Math.abs(e.deltaY) ||
         scrub
@@ -152,6 +162,11 @@ function createCenter() {
     el.setAttribute("aria-label", text);
   }
   function sync(s, active) {
+    $("nowCard").querySelector("strong").textContent = s.title || "Música";
+    $("nowCard").querySelector("small").textContent =
+      s.artist || "Sem reprodução";
+    $("widgetPlay").textContent = active ? "Ⅱ" : "▶";
+    $("nowCard").disabled = !s.connected;
     $("miniTitle").textContent = s.title || s.app || "Glasswave";
     $("miniArtist").textContent = s.connected
       ? s.artist || s.app || "Glasswave"
@@ -196,13 +211,54 @@ function createCenter() {
       names.get(hovered) ||
       (details ? "Recolher controles" : "Todos os controles");
   }
+  function clock() {
+    const now = new Date(),
+      sec = now.getSeconds(),
+      min = now.getMinutes(),
+      hr = now.getHours();
+    $("tinyTime").textContent = now.toLocaleTimeString("pt-BR", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    $("dial").hidden = prefs.clockStyle !== "analog";
+    $("now").hidden = prefs.clockStyle === "off";
+    $("dial").lastElementChild.hidden = prefs.clockSeconds === false;
+    [hr * 30 + min * 0.5, min * 6 + sec * 0.1, sec * 6].forEach(
+      (angle, i) =>
+        ($("dial").children[i].style.transform = "rotate(" + angle + "deg)"),
+    );
+    $("calendar").hidden = prefs.calendarWidget === false;
+    $("machine").hidden = prefs.statusWidget === false;
+    $("nowCard").hidden = prefs.musicWidget === false;
+    $("cards").hidden = $("machine").hidden && $("nowCard").hidden;
+    if ($("calendar").dataset.day !== now.toDateString()) {
+      $("calendar").dataset.day = now.toDateString();
+      $("calendar").replaceChildren();
+      [..."DSTQQSS"].forEach((day, i) => {
+        const el = document.createElement("span"),
+          num = document.createElement("b"),
+          d = new Date(now);
+        d.setDate(d.getDate() - now.getDay() + i);
+        el.textContent = day;
+        num.textContent = d.getDate();
+        el.append(num);
+        el.classList.toggle("current", i === now.getDay());
+        $("calendar").append(el);
+      });
+    }
+  }
+  clock();
   function focusTime() {
+    clock();
     const seconds = Math.ceil(
       Math.max(0, (latest.focus || 0) - Date.now()) / 1000,
     );
     $("now").textContent = new Date().toLocaleTimeString("pt-BR", {
       hour: "2-digit",
       minute: "2-digit",
+      ...(prefs.clockStyle === "digital" && prefs.clockSeconds
+        ? { second: "2-digit" }
+        : {}),
     });
     $("date").textContent = new Date().toLocaleDateString("pt-BR", {
       weekday: "long",
@@ -222,6 +278,7 @@ function createCenter() {
   }
   setInterval(() => {
     if (visible) focusTime();
+    else if (prefs.islandMode === "pill") clock();
   }, 1000);
   for (const [id, name, explain] of options) {
     const btn = $(id),
@@ -396,6 +453,7 @@ function createCenter() {
   refresh();
   return {
     show,
+    clock,
     back,
     draw,
     sync,

@@ -14,29 +14,40 @@ let seam = null,
   selection = 0,
   focusAudio = "";
 const spring = new Spring(0, 0.29);
-function enter() {
+function enter(target = 1) {
   cancelAnimationFrame(frame);
   let last = performance.now();
-  spring.value =
-    prefs.motion || matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? 1
-      : 0;
-  spring.velocity = 0;
-  spring.target = 1;
+  spring.target = target;
+  if (prefs.motion || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    spring.value = target;
+    spring.velocity = 0;
+  }
   function draw(now) {
-    const value = spring.step(Math.min(0.05, (now - last) / 1000));
+    const v = spring.step(Math.min(0.05, (now - last) / 1000));
     last = now;
-    main.style.transform =
-      "translateY(" +
-      (1 - value) * 9 +
-      "px) scale(" +
-      (0.955 + 0.045 * value) +
-      ")";
-    main.style.opacity = 0.52 + 0.48 * value;
+    main.style.clipPath = seam
+      ? "inset(" +
+        (1 - v) * 100 +
+        "% 0 0 round " +
+        prefs.radius +
+        "px " +
+        prefs.radius +
+        "px 0 0)"
+      : "none";
+    main.style.transform = seam ? "none" : "translateY(" + (1 - v) * 9 + "px)";
+    main.style.opacity = seam ? Math.min(1, v * 5) : v;
+    main.style.setProperty("--rise", (1 - v) * 26 + "px");
+    if (seam) api.action("progress", v);
     if (spring.moving) frame = requestAnimationFrame(draw);
+    else if (!target) api.action("closed");
   }
   draw(last);
 }
+for (const [id, key] of [
+  ["mixTab", "mixer"],
+  ["trayTab", "tray"],
+])
+  $(id).onclick = () => api.action("tab", key);
 function paint() {
   if (!lens) return;
   lens.resize(innerWidth, innerHeight);
@@ -123,7 +134,11 @@ function tile(item, op) {
     text.append(name, detail);
   } else
     text.textContent =
-      item.name === "Explorador de Arquivos" ? "Explorador" : item.name;
+      item.name === "Explorador de Arquivos"
+        ? "Explorador"
+        : item.name === "Google Chrome"
+          ? "Chrome"
+          : item.name;
   b.append(image(item), text);
   return b;
 }
@@ -257,16 +272,35 @@ $("close").onclick = () => api.action("close");
 for (const button of document.querySelectorAll("[data-op]"))
   button.onclick = () => api.action(button.dataset.op);
 document.onkeydown = (e) => {
-  if (e.key === "Escape") api.action("close");
+  if (e.key === "Escape")
+    ["mixer", "tray"].includes(mode)
+      ? api.action("tab", "start")
+      : api.action("close");
 };
 function windows(items) {
   fill("windows", items, "restore", "Nenhuma janela minimizada.");
 }
 api.listen((kind, data) => {
   if (kind === "open") {
+    const switchPage = mode && mode !== data.mode && spring.value > 0;
     mode = data.mode;
+    $("mixTab").setAttribute("aria-expanded", String(mode === "mixer"));
+    $("trayTab").setAttribute("aria-expanded", String(mode === "tray"));
     seam = data.seam || null;
     main.dataset.mode = mode;
+    main.classList.toggle("joined", !!seam);
+    if (
+      switchPage &&
+      !data.prefs.motion &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      $(mode === "search" ? "start" : mode).animate(
+        [
+          { opacity: 0.1, translate: "0 6px" },
+          { opacity: 1, translate: "none" },
+        ],
+        { duration: 180, easing: "ease-out" },
+      );
     const start = mode === "start" || mode === "search";
     prefs = data.prefs;
     shortcuts = data.shortcuts;
@@ -298,8 +332,9 @@ api.listen((kind, data) => {
     }
     glass();
     enter();
-  } else if (kind === "audio" && mode === "mixer") audio(data);
-  else if (kind === "seam" && mode === "start") {
+  } else if (kind === "dismiss") enter(0);
+  else if (kind === "audio" && mode === "mixer") audio(data);
+  else if (kind === "seam" && mode !== "search") {
     seam = data;
     paint();
   } else if (kind === "album") {

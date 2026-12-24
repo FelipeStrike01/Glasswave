@@ -21,10 +21,15 @@ try {
 } catch {}
 module.exports = function settings({
   track,
+  noticeStatus = () => "off",
+  retryNotices,
   change,
   command,
   library,
   spotlight,
+  assist,
+  announce,
+  today,
 }) {
   let win,
     until = 0,
@@ -51,6 +56,13 @@ module.exports = function settings({
         (!win?.isVisible() || win.isMinimized()) &&
         Notification.isSupported()
       ) {
+        if (config.banners && announce) {
+          announce(
+            "Glasswave " + updates.state.version,
+            "Atualização disponível nas preferências.",
+          );
+          return;
+        }
         toast = new Notification({
           title: "Glasswave " + updates.state.version + " disponível",
           body: "Abra as preferências para baixar e instalar a atualização.",
@@ -80,6 +92,7 @@ module.exports = function settings({
     const s = track();
     return {
       groups,
+      noticeStatus: noticeStatus(),
       config,
       device,
       until,
@@ -134,6 +147,16 @@ module.exports = function settings({
       else warning = "Atalho em uso • " + combo;
     };
     register("G", show);
+    if (config.aiKeys) {
+      for (const [combo, kind] of [
+        ["Control+Alt+Space", "voice"],
+        ["Control+Alt+G", "text"],
+      ]) {
+        if (globalShortcut.register(combo, () => assist(kind)))
+          shortcuts.add(combo);
+        else warning = "Atalho em uso • " + combo;
+      }
+    }
     if (config.spotlight) {
       if (globalShortcut.register("Alt+Space", spotlight))
         shortcuts.add("Alt+Space");
@@ -166,6 +189,7 @@ module.exports = function settings({
         args: ["--background"],
       });
     if (
+      old.aiKeys !== next.aiKeys ||
       old.copy !== next.copy ||
       old.keys !== next.keys ||
       old.spotlight !== next.spotlight
@@ -199,6 +223,30 @@ module.exports = function settings({
       await require("electron").shell.openExternal(
         "https://spicetify.app/docs/getting-started/",
       );
+    if (op === "connection") {
+      try {
+        return await require("../assistant/providers").configure(value);
+      } catch (error) {
+        return { message: error.message };
+      }
+    }
+    if (op === "today") {
+      today();
+      return;
+    }
+    if (op === "tryAssistant") {
+      assist("text");
+      return;
+    }
+    if (op === "previewNotice") {
+      announce("Glasswave", "Tudo pronto. Seus avisos aparecem aqui.");
+      return;
+    }
+    if (op === "retryNotices") return retryNotices();
+    if (op === "notifications") {
+      void require("electron").shell.openExternal("ms-settings:notifications");
+      return;
+    }
     if (op === "library") return library();
     if (op === "catalog")
       return require("../icons").catalog.map(({ id, name, category }) => ({
@@ -246,7 +294,15 @@ module.exports = function settings({
           !Object.keys(defaults).some((k) => Object.hasOwn(input, k))
         )
           throw Error("Arquivo inválido");
-        save({ ...input, login: config.login });
+        save({
+          ...input,
+          login: config.login,
+          mirror: config.mirror,
+          quietBanners: config.quietBanners,
+          provider: config.provider,
+          transcriber: config.transcriber,
+          autoLaunch: config.autoLaunch,
+        });
       }
     }
     return snapshot();
@@ -262,6 +318,16 @@ module.exports = function settings({
       return { ...config, wall, deviceInfo: device };
     },
     show,
+    get window() {
+      return win;
+    },
+    editAssistant() {
+      show();
+      const view = win.webContents;
+      const open = () => view.send("show-assistant");
+      if (view.isLoading()) view.once("did-finish-load", open);
+      else open();
+    },
     editWidgets() {
       show();
       const view = win.webContents;

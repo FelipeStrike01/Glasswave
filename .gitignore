@@ -8,3 +8,5 @@ native/*.exe
 Thumbs.db
 .vscode/
 .idea/
+
+native/whisper/

@@ -29,10 +29,13 @@
       </div>
       <nav></nav>
       <footer>
-        <button id="import">Importar perfil</button
-        ><button id="export">Exportar perfil</button
-        ><button id="reset">Restaurar padrões</button
-        ><small id="version"></small>
+        <details>
+          <summary>Gerenciar perfil</summary>
+          <button id="import">Importar perfil</button
+          ><button id="export">Exportar perfil</button
+          ><button id="reset">Restaurar padrões</button>
+        </details>
+        <small id="version"></small>
       </footer>
     </aside>
     <main>
@@ -40,6 +43,8 @@
         <h1></h1>
         <span id="saved" role="status"></span>
       </div>
+      <p id="subtitle"></p>
+      <section id="studio" hidden></section>
       <section id="preview">
         <div class="art"></div>
         <div id="mock"></div>
@@ -92,6 +97,7 @@
         <button>Cancelar</button><button value="reset">Restaurar</button>
       </form>
     </dialog>
+    <script src="studio.js"></script>
     <script src="settings-render.js"></script>
   </body>
 </html>

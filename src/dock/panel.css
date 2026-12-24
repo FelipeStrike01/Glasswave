@@ -307,11 +307,11 @@ footer button img {
   }
 }
 
-main[data-mode="start"] {
+main.joined {
   border-radius: var(--curve) var(--curve) 0 0;
   box-shadow: none;
 }
-main[data-mode="start"]:after {
+main.joined:after {
   background: linear-gradient(#090b144a, #080a125e 76%, transparent);
   box-shadow: none;
 }
@@ -453,4 +453,67 @@ main[data-mode="start"]:after {
 }
 #mixer footer {
   justify-content: center;
+}
+
+main.joined header,
+main.joined section {
+  transform: translateY(var(--rise, 0px));
+}
+header nav {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  margin-right: 9px;
+}
+header nav button {
+  gap: 6px;
+  border-radius: 18px;
+  background: #ffffff0e;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+header nav button[aria-expanded="true"] {
+  background: #ffffff28;
+  box-shadow: inset 0 1px 1px #fff4;
+}
+header .chev {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.16s;
+}
+[aria-expanded="true"] .chev {
+  transform: rotate(180deg);
+}
+header h1 {
+  font-size: 19px;
+  white-space: nowrap;
+}
+#apps.grid {
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+}
+[data-mode="search"] #apps.grid {
+  display: block;
+}
+@media (max-width: 425px) {
+  header nav span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  header .chev {
+    transition: none;
+  }
+}
+
+main.joined #apps button span {
+  font-size: 12px;
+}
+main.joined header nav button {
+  font-weight: 550;
+}
+@media (min-width: 900px) {
+  main.joined #apps.grid {
+    gap: 8px;
+    grid-template-columns: repeat(auto-fill, minmax(102px, 1fr));
+  }
 }

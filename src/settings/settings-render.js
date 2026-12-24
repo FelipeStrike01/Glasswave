@@ -10,6 +10,8 @@ const glyphs = [
   "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   "M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4",
   "M4 4h7v10H4zM15 4h5v5h-5zM15 13h5v7h-5zM4 18h7",
+  "M4 7h16a5 5 0 0 1 0 10H4a5 5 0 0 1 0-10ZM8 12h.1M16 12h.1",
+  "M12 3Q11 11 3 12q8 1 9 9 1-8 9-9-8-1-9-9ZM19 2v6m-3-3h6",
 ];
 const icon = (i) =>
   '<svg viewBox="0 0 24 24"><path d="' + glyphs[i] + '"/></svg>';
@@ -176,7 +178,7 @@ function widgetEditor() {
   const host = document.createElement("div");
   host.className = "widgets";
   host.innerHTML =
-    '<div class="widgetTitle"><strong>Minha Ilha</strong><output></output></div><p>Escolha o nome e a ação de cada aplicativo. O mixer destaca o canal quando há áudio ativo.</p><div class="configured"></div><input class="find" type="search" placeholder="Adicionar por nome ou ID do aplicativo" aria-label="Localizar aplicativo"><div class="matches">Lendo aplicativos…</div>';
+    '<div class="widgetTitle"><strong>Atalhos de apps</strong><output></output></div><p>Escolha o nome e a ação de cada aplicativo. O mixer destaca o canal quando há áudio ativo.</p><div class="configured"></div><input class="find" type="search" placeholder="Adicionar por nome ou ID do aplicativo" aria-label="Localizar aplicativo"><div class="matches">Lendo aplicativos…</div>';
   const list = data.config.widgets.map((w) => ({ ...w })),
     input = host.querySelector(".find"),
     matches = host.querySelector(".matches");
@@ -302,6 +304,15 @@ function field([key, name, desc, def, opts, max, unit]) {
   row.querySelector("small").textContent = desc;
   const target = row.lastChild;
   const v = data.config[key];
+  if (
+    key === "protocol" &&
+    !["openai", "xai", "openrouter"].includes(data.config.provider)
+  )
+    row.hidden = true;
+  if (key === "pillAutoHide" && data.config.islandMode !== "pill")
+    row.hidden = true;
+  if (["quietBanners", "privateNotice"].includes(key) && !data.config.mirror)
+    row.hidden = true;
   const select = typeof opts === "object" || opts === "sources";
   const el = document.createElement(select ? "select" : "input");
   target.append(el);
@@ -336,7 +347,14 @@ function field([key, name, desc, def, opts, max, unit]) {
     const out = document.createElement("output");
     out.textContent = v + " " + unit;
     target.append(out);
+    const paint = () =>
+      el.style.setProperty(
+        "--level",
+        (100 * (+el.value - opts)) / (max - opts) + "%",
+      );
+    paint();
     el.oninput = () => {
+      paint();
       out.textContent = el.value + " " + unit;
       data.config[key] = +el.value;
       preview();
@@ -354,7 +372,14 @@ function field([key, name, desc, def, opts, max, unit]) {
               ? +el.value
               : el.value,
       },
-      key === "iconTheme",
+      [
+        "iconTheme",
+        "provider",
+        "transcriber",
+        "islandMode",
+        "clockStyle",
+        "mirror",
+      ].includes(key),
     );
   return row;
 }
@@ -366,12 +391,14 @@ const simplify = (s) =>
 function draw() {
   const search = simplify($("query").value.trim());
   q("h1").textContent = search ? "Resultados" : data.groups[section][0];
+  studio(section, search, data.config);
   q("nav").replaceChildren();
   $("content").replaceChildren();
   $("extra").replaceChildren();
   data.groups.forEach(([name, rows], i) => {
     const b = document.createElement("button");
-    b.innerHTML = icon(i) + name;
+    b.innerHTML = "<i>" + icon(i) + "</i>" + name;
+    b.dataset.section = i;
     b.classList.toggle("active", !search && section === i);
     b.onclick = () => {
       section = i;
@@ -388,7 +415,28 @@ function draw() {
     if (list.length) {
       const box = document.createElement("div");
       box.className = "box";
-      box.append(...list.map(field));
+      if (search) {
+        const h = document.createElement("h3");
+        h.textContent = name;
+        box.append(h);
+      }
+      const split = {
+        0: { height: "Dimensões", zoom: "Interação" },
+        1: { speed: "Movimento" },
+        4: { login: "Inicialização" },
+        7: { widgets: "" },
+        8: { banners: "Notificações" },
+        9: { transcriber: "Voz", aiKeys: "Interação" },
+      };
+      for (const row of list) {
+        const title = split[i]?.[row[0]];
+        if (title && !search) {
+          const h = document.createElement("h3");
+          h.textContent = title;
+          box.append(h);
+        }
+        box.append(field(row));
+      }
       $("content").append(box);
     }
   });
@@ -423,6 +471,8 @@ function draw() {
         "",
         "",
         "Na Ilha, abra Hoje para usar seus widgets.",
+        "Alguns apps usam avisos próprios. Mantenha a Central de Notificações ativa para receber os avisos do Windows.",
+        "Esc cancela. Para clicar ou digitar, selecione a janela desejada antes de usar o atalho.",
       ][section];
   $("gallery").hidden = !!search || section !== 5;
   $("updates").hidden = !!search || section !== 6;
@@ -454,7 +504,28 @@ $("reset").onclick = () => q("dialog").showModal();
 q("dialog").onclose = () => {
   if (q("dialog").returnValue === "reset") execute("reset");
 };
+function displayNoticeStatus(status) {
+  const label = $("noticeStatus");
+  if (!label) return;
+  label.textContent =
+    {
+      ready:
+        "Espelhamento ativo. O Windows está entregando avisos ao Glasswave.",
+      checking: "Verificando acesso às notificações do Windows…",
+      denied: "O Windows não concedeu acesso às notificações.",
+      failed: "O serviço de notificações não respondeu.",
+      off: "O espelhamento de notificações do Windows está desligado.",
+    }[status] || "";
+  if (["failed", "denied"].includes(status)) {
+    const retry = document.createElement("button");
+    retry.textContent = "Verificar novamente";
+    retry.onclick = () => api.call("retryNotices");
+    label.append(" ", retry);
+  }
+}
 api.listen((v) => {
+  if (data?.noticeStatus !== v.noticeStatus)
+    displayNoticeStatus(v.noticeStatus);
   const refresh =
     !data ||
     JSON.stringify(v.config) !== JSON.stringify(data.config) ||
@@ -463,6 +534,12 @@ api.listen((v) => {
   data = v;
   if (refresh && !document.activeElement?.id.startsWith("set-")) draw();
   else preview();
+});
+api.onAssistant?.(() => {
+  section = 9;
+  $("query").value = "";
+  if (data) draw();
+  q("main").scrollTop = 0;
 });
 api.onWidgets?.(() => {
   section = 7;

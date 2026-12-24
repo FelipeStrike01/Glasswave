@@ -6,6 +6,8 @@ const readline = require("node:readline");
 const foreground = require("./windows/foreground");
 const overCard = require("./player/hover");
 const createBackdrop = require("./windows/backdrop");
+let assistant, notices, external, statsTimer;
+const announce = (title, body) => assistant?.notice(title, body);
 let settings,
   system,
   dock,
@@ -25,7 +27,14 @@ let card = { x: 80, y: 10, width: 260, height: 56, radius: 17, opaque: false };
 let locked = false,
   ignore = true,
   outsideSince = 0,
-  lastExternal = null;
+  lastExternal = null,
+  inApp = false,
+  revealUntil = 0;
+function minimize(value) {
+  if (minimized === value) return;
+  minimized = value;
+  emit("minimized", value);
+}
 function emit(name, value) {
   if (pill && !pill.isDestroyed() && !pill.webContents.isLoading())
     pill.webContents.send(name, value);
@@ -88,10 +97,10 @@ function toLine() {
   pinned = false;
   emit("pinned", false);
   locked = true;
+  revealUntil = 0;
   dragging = false;
   outsideSince = 0;
-  minimized = true;
-  emit("minimized", true);
+  minimize(true);
   setOpen(false);
 }
 function place() {
@@ -115,21 +124,31 @@ function observe() {
       lastFocusCheck = now;
       const front = foreground();
       if (front && front.processId !== process.pid) {
+        inApp = !front.desktop;
         if (!pinned && lastExternal !== null && front.id !== lastExternal)
           toLine();
+        external = front;
         lastExternal = front.id;
       }
     }
     const pos = screen.getCursorScreenPoint(),
       bounds = pill.getBounds();
     const point = { x: pos.x - bounds.x, y: pos.y - bounds.y };
+    const floating = settings.config.islandMode === "pill";
     const { inside, intercept } = overCard(
       point,
       card,
       minimized,
       expanded,
       details && bounds.width >= 745,
+      floating,
     );
+    if (floating && !expanded) {
+      // Hot edge is hover-only. Keep the route down to the shortcuts open.
+      if (inside && !locked)
+        revealUntil = now + Math.max(180, settings.config.linger);
+      minimize(settings.config.pillAutoHide && inApp && now >= revealUntil);
+    } else if (!floating) minimize(true);
     if (!inside) locked = false;
     const pass = !dragging && (!intercept || locked);
     if (pass !== ignore) {
@@ -137,7 +156,9 @@ function observe() {
       pill.setIgnoreMouseEvents(pass, { forward: true });
     }
     if (
-      (inside && !locked && (expanded || settings.config.hoverMusic)) ||
+      (inside &&
+        !locked &&
+        (expanded || (!floating && settings.config.hoverMusic))) ||
       dragging ||
       pinned
     ) {
@@ -147,15 +168,17 @@ function observe() {
       outsideSince ||= now;
       if (now - outsideSince >= settings.config.linger) setOpen(false);
     }
-  }, 16);
+  }, 8);
 }
 function applySettings(config, old) {
   if (!settings) return;
+  if (config.provider !== old.provider) assistant?.clear();
   if (config.source !== old.source && bridge?.stdin.writable)
     bridge.stdin.write("source:" + config.source + "\n");
   dock?.configure(settings.payload);
   emit("options", settings.payload);
   system?.configure(config);
+  notices?.configure(config);
 }
 function command(cmd) {
   if (cmd === "open" || cmd === "settings") {
@@ -176,8 +199,19 @@ function command(cmd) {
 function start() {
   settings = require("./settings/settings")({
     track: () => latest,
+    noticeStatus: () => notices?.status || "off",
+    retryNotices: () => notices?.retry(settings.config),
     library: () => dock?.library() || [],
     spotlight: () => dock?.openPanel("search"),
+    today: () => {
+      locked = false;
+      setOpen(true);
+      emit("controls", 2);
+      pinned = true;
+      emit("pinned", true);
+    },
+    announce,
+    assist: (kind) => assistant?.open(kind),
     change: applySettings,
     command,
   });
@@ -186,8 +220,27 @@ function start() {
     process.argv.includes("--settings")
   )
     settings.show();
+  assistant = require("./assistant/assistant")({
+    config: () => settings.config,
+    library: () => dock?.library(true) || [],
+    launch: (id) => dock?.launchApp(id),
+    getTarget: () => {
+      const f = foreground();
+      return f && f.processId !== process.pid ? f : external;
+    },
+    collapse: toLine,
+    settings: settings.editAssistant,
+  });
+  notices = require("./windows/notices")(announce, settings.ping, () =>
+    assistant.clear(),
+  );
+  notices.configure(settings.config);
   const first = foreground();
-  if (first && first.processId !== process.pid) lastExternal = first.id;
+  external = first;
+  if (first && first.processId !== process.pid) {
+    lastExternal = first.id;
+    inApp = !first.desktop;
+  }
   blur = createBackdrop();
   pill = new BrowserWindow({
     width: 420,
@@ -201,6 +254,7 @@ function start() {
     alwaysOnTop: true,
     resizable: false,
     skipTaskbar: true,
+    focusable: false,
     webPreferences: {
       preload: path.join(__dirname, "player/preload.js"),
       sandbox: true,
@@ -257,6 +311,7 @@ function start() {
     (state) => emit("levels", state),
     settings.config,
     (v) => settings.output(v),
+    announce,
   );
   if (process.env.GLASSWAVE_DOCK !== "0")
     dock = require("./dock/dock")(
@@ -279,12 +334,41 @@ function start() {
       },
       settings.payload,
       (rows) => emit("widgets", rows),
+      () => settings.window,
     );
   pill.webContents.on("did-finish-load", () => dock?.refreshWidgets());
   connect();
 }
 ipcMain.on("system", (e, cmd, value) => {
   if (e.sender !== pill?.webContents || typeof cmd !== "string") return;
+  if (cmd === "assistant" || cmd === "voice") {
+    assistant.open(cmd === "voice" ? "voice" : "text");
+    return;
+  }
+  if (cmd === "start") {
+    toLine();
+    dock?.openPanel("start");
+    return;
+  }
+  if (cmd === "music" || cmd === "today") {
+    locked = false;
+    setOpen(true);
+    emit("controls", cmd === "today" ? 2 : 0);
+    return;
+  }
+  if (cmd === "watch") {
+    clearInterval(statsTimer);
+    if (value) {
+      const os = require("node:os");
+      const update = () =>
+        emit("stats", {
+          ram: Math.round(100 * (1 - os.freemem() / os.totalmem())),
+          minutes: Math.floor(os.uptime() / 60),
+        });
+      update();
+      statsTimer = setInterval(update, 4000);
+    }
+  }
   if (cmd === "editWidgets") {
     toLine();
     settings.editWidgets();
@@ -358,6 +442,9 @@ else {
     quitting = true;
     clearTimeout(retry);
     clearInterval(hoverTimer);
+    clearInterval(statsTimer);
+    notices?.close();
+    assistant?.dispose();
     settings?.close();
     dock?.close();
     system?.close();

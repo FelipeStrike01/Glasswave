@@ -4,7 +4,7 @@ const path = require("node:path");
 const readline = require("node:readline");
 const fs = require("node:fs");
 const { Notification } = require("electron");
-module.exports = function system(notify, config, onDevice) {
+module.exports = function system(notify, config, onDevice, announce) {
   const state = {
     brightness: null,
     volume: null,
@@ -267,7 +267,9 @@ module.exports = function system(notify, config, onDevice) {
       () => {
         state.focus = 0;
         send();
-        if (config.notify && Notification.isSupported())
+        if (config.notify && config.banners && announce)
+          announce("Foco", "Sessão de foco concluída.");
+        else if (config.notify && Notification.isSupported())
           new Notification({
             title: "Glasswave",
             body: "Sessão de foco concluída.",

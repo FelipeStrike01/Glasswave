@@ -132,11 +132,12 @@ function tick(t) {
   }
   const playerStart = cursor + 8;
   $("player").style.transform = "translate3d(" + playerStart + "px,0,0)";
-  const length = playerStart + player + pad - left;
-  $("shadow").style.transform = "translate3d(" + left + "px,0,0)";
+  const length = attached?.width || playerStart + player + pad - left;
+  const edge = attached ? margin + Math.round((base - length) / 2) : left;
+  $("shadow").style.transform = "translate3d(" + edge + "px,0,0)";
   $("shadow").style.width = length + "px";
   const b = {
-    x: left,
+    x: edge,
     density: prefs.density / 100,
     seam: attached ? [attached.width, attached.height, 0] : null,
     offset,
@@ -147,7 +148,7 @@ function tick(t) {
     opaque: opaque.matches,
   };
   const key = [
-    Math.round(left),
+    Math.round(edge),
     Math.round(length),
     Math.round(offset),
     b.opaque,

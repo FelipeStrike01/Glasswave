@@ -331,7 +331,8 @@
         </section>
         <section id="today" inert>
           <header>
-            <div>
+            <div id="dial"><i></i><i></i><i></i></div>
+            <div class="clockText">
               <time id="now"></time>
               <div id="date"></div>
             </div>
@@ -366,11 +367,77 @@
               ><span>Foco</span>
             </button>
           </div>
-          <h2>Meus widgets</h2>
-          <div id="widgets"></div>
+          <div id="widgetScroll">
+            <div id="calendar"></div>
+            <div id="cards">
+              <div id="machine">
+                <small>Memória</small><strong id="ram">—</strong>
+                <div><i></i></div>
+                <small id="uptime">Lendo o sistema…</small>
+              </div>
+              <button id="nowCard" title="Reproduzir ou pausar">
+                <img id="widgetArt" alt="" hidden /><span id="widgetPlay"></span
+                ><strong></strong><small></small>
+              </button>
+            </div>
+            <div id="aiActions">
+              <button data-call="assistant">Escrever para a IA</button
+              ><button data-call="voice">Falar</button>
+            </div>
+            <h2 id="linksHeading">Aplicativos</h2>
+            <div id="widgets"></div>
+          </div>
         </section>
       </div>
       <button id="bar" aria-label="Abrir Central de Controle"></button>
+      <nav id="floatBar" hidden aria-label="Atalhos da Ilha">
+        <button data-call="start" title="Iniciar" aria-label="Iniciar">
+          <svg viewBox="0 0 24 24">
+            <path
+              fill="currentColor"
+              stroke="none"
+              d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"
+            />
+          </svg>
+        </button>
+        <button data-call="music" title="Música" aria-label="Música">
+          <img id="tinyArt" alt="" hidden /><svg viewBox="0 0 24 24">
+            <path d="M9 17V6l11-2v11" />
+            <circle cx="6" cy="17" r="3" />
+            <circle cx="17" cy="15" r="3" />
+          </svg>
+        </button>
+        <button data-call="controls" title="Controles" aria-label="Controles">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="6" rx="3" />
+            <rect x="3" y="14" width="18" height="6" rx="3" />
+            <circle cx="6" cy="7" r="1" />
+            <circle cx="18" cy="17" r="1" />
+          </svg>
+        </button>
+        <button data-call="today" title="Hoje" aria-label="Hoje">
+          <time id="tinyTime"></time>
+        </button>
+        <button
+          data-call="assistant"
+          title="Escrever para o assistente"
+          aria-label="Assistente"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M11 3q0 8 8 9-8 1-8 9-1-8-9-9 8-1 9-9ZM19 2v6m-3-3h6" />
+          </svg>
+        </button>
+        <button
+          data-call="voice"
+          title="Falar com o Glasswave"
+          aria-label="Falar"
+        >
+          <svg viewBox="0 0 24 24">
+            <rect x="9" y="3" width="6" height="12" rx="3" />
+            <path d="M5 11a7 7 0 0 0 14 0m-7 7v3" />
+          </svg>
+        </button>
+      </nav>
       <div id="dots" role="group" aria-label="Páginas da Ilha">
         <button id="toPlayer" aria-pressed="true">Música</button>
         <button id="toCenter" aria-pressed="false">Controles</button>

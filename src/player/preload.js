@@ -2,6 +2,7 @@ const { contextBridge, ipcRenderer } = require("electron");
 contextBridge.exposeInMainWorld("glass", {
   system: (cmd, value) => ipcRenderer.send("system", cmd, value),
   options: (fn) => ipcRenderer.on("options", (_, v) => fn(v)),
+  onStats: (fn) => ipcRenderer.on("stats", (_, v) => fn(v)),
   onWidgets: (fn) => ipcRenderer.on("widgets", (_, v) => fn(v)),
   onLevels: (fn) => ipcRenderer.on("levels", (_, value) => fn(value)),
   onControls: (fn) => ipcRenderer.on("controls", (_, value) => fn(value)),

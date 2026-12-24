@@ -17,8 +17,8 @@ const motion = {
   lightX: new Spring(-0.45, 0.26),
   lightY: new Spring(-0.55, 0.26),
 };
-let open = false,
-  minimized = true,
+let minimized = true,
+  open = false,
   frame = 0,
   last = 0,
   lens,
@@ -64,11 +64,21 @@ function draw() {
     l = clamp(motion.line.value, 0, 1 - f),
     c = 1 - f - l;
   const mix = (a, b, d) => c * a + f * b + l * d;
-  const width = mix(260, 376, 68),
-    height = mix(56, 548, 4),
+  const floating = prefs.islandMode === "pill";
+  const width = mix(floating ? 246 : 260, 376, 68),
+    height = mix(floating ? 42 : 56, 548, 4),
     y = mix(10, 10, 4),
     x = 210 - width / 2;
-  const radius = mix(17, 35, 2);
+  const radius = mix(floating ? 21 : 17, 35, 2);
+  $("floatBar").hidden = !floating || f > 0.8 || l > 0.96;
+  $("floatBar").inert = !floating || open || l > 0.25;
+  $("floatBar").style.opacity = smooth(0.38, 0.93, c);
+  $("floatBar").style.transformOrigin = "center";
+  $("floatBar").style.transform =
+    "translateY(" + -24 * l + "px) scale(" + (1 - l * 0.65) + ")";
+  $("bar").hidden = floating;
+  $("pages").style.opacity = floating ? smooth(0.25, 0.7, f) : 1;
+  $("pages").style.visibility = floating && f < 0.15 ? "hidden" : "visible";
   const b = { x, y, width, height, radius, opaque: opaque.matches };
   const key = [x, y, width, height, radius, b.opaque].join();
   if (key !== lastRect) {
@@ -149,7 +159,7 @@ function animate() {
 }
 function target() {
   motion.full.target = +open;
-  motion.line.target = +(minimized && !open);
+  motion.line.target = +(!open && (prefs.islandMode !== "pill" || minimized));
   animate();
 }
 window.glass.onExpanded((value) => {
@@ -216,6 +226,14 @@ function state(s) {
     clearTimeout(timer);
   }
   current = s;
+  if ("art" in s || changed) {
+    for (const id of ["tinyArt", "widgetArt"]) {
+      const img = $(id);
+      img.hidden = !s.art;
+      if (s.art) img.src = s.art;
+      else img.removeAttribute("src");
+    }
+  }
   if (performance.now() > seekUntil && !scrub && pending === null) {
     startPosition = s.position || 0;
     stamp = performance.now();
@@ -290,6 +308,8 @@ state(current);
 
 window.glass.options((v) => {
   prefs = v;
+  center.clock();
+  target();
   outputBadge($("open"), v.deviceInfo);
   $("open").hidden = !v.device;
   progress();

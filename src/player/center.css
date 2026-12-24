@@ -662,3 +662,253 @@
     outline: 1px solid white;
   }
 }
+
+#card > #floatBar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  left: 94px;
+  top: 14px;
+  width: 232px;
+  height: 34px;
+}
+#floatBar button {
+  height: 34px;
+  width: 34px;
+  border-radius: 20px;
+  font:
+    600 14px "Segoe UI Variable Text",
+    "Segoe UI",
+    sans-serif;
+}
+#floatBar button:hover {
+  background: #fff2;
+}
+#floatBar button:active {
+  transform: scale(0.9);
+}
+#floatBar [data-call="today"] {
+  width: 52px;
+  font-variant-numeric: tabular-nums;
+}
+#floatBar [data-call="voice"] {
+  background: #e9efff;
+  color: #222a48;
+}
+#floatBar svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#tinyArt {
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+#tinyArt:not([hidden]) + svg {
+  display: none;
+}
+#pages > #today {
+  top: 31px;
+  height: 458px;
+  display: flex;
+  flex-direction: column;
+}
+#today header {
+  margin: 0 2px 14px;
+  gap: 14px;
+  min-height: 69px;
+}
+#today time {
+  font-size: 34px;
+  letter-spacing: -1.25px;
+}
+#date {
+  font-size: 13px;
+}
+.clockText {
+  flex: 1;
+}
+#dial {
+  width: 68px;
+  height: 68px;
+  position: relative;
+  background:
+    radial-gradient(circle, #f5f6fa 56%, transparent 57% 65%, #fff 66%),
+    repeating-conic-gradient(#343846 0deg 2deg, #fafaff 2deg 30deg);
+  border-radius: 50%;
+  box-shadow: 0 4px 14px #0003;
+}
+#dial i {
+  width: 3px;
+  height: 18px;
+  background: #141721;
+  position: absolute;
+  bottom: 50%;
+  left: calc(50% - 1.5px);
+  transform-origin: bottom;
+  border-radius: 3px;
+}
+#dial i:nth-child(2) {
+  height: 25px;
+}
+#dial i:last-child {
+  height: 25px;
+  width: 1.5px;
+  left: calc(50% - 0.75px);
+  background: #fb6348;
+}
+#dial:after {
+  content: "";
+  position: absolute;
+  inset: 31px;
+  border-radius: 50%;
+  background: #fa6848;
+}
+#quick button {
+  height: 59px;
+  padding: 6px 0;
+  border-radius: 17px;
+}
+#widgetScroll {
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: none;
+  margin-top: 12px;
+  overscroll-behavior: contain;
+}
+#calendar,
+#machine,
+#today #nowCard,
+#aiActions button {
+  background: #f5f8ff15;
+  box-shadow: inset 0 1px 1px #fff4;
+  border-radius: 18px;
+}
+#calendar {
+  display: flex;
+  justify-content: space-around;
+  padding: 11px 8px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+#calendar span {
+  font-size: 11px;
+  color: #fffc;
+}
+#calendar b {
+  display: block;
+  color: white;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 29px;
+  border-radius: 50%;
+  width: 29px;
+  font-weight: 550;
+}
+#calendar .current b {
+  background: white;
+  color: #151724;
+}
+#cards,
+#aiActions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+#cards > * {
+  min-width: 0;
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 114px;
+  padding: 13px 14px;
+  text-align: left;
+}
+#cards small,
+#cards strong {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 100%;
+}
+#cards small {
+  color: #fffd;
+  font-size: 12px;
+}
+#cards strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+#cards #ram {
+  font-size: 25px;
+  letter-spacing: -1px;
+}
+#machine div {
+  height: 4px;
+  width: 100%;
+  background: #fff3;
+  border-radius: 8px;
+  margin: 4px 0 8px;
+}
+#machine i {
+  display: block;
+  height: 4px;
+  background: #d6e8ff;
+  border-radius: 8px;
+}
+#widgetArt {
+  width: 41px;
+  height: 41px;
+  border-radius: 11px;
+  object-fit: cover;
+  margin-bottom: 7px;
+}
+#widgetPlay {
+  font-size: 14px;
+  position: absolute;
+  top: 22px;
+  right: 17px;
+}
+#aiActions button {
+  font-size: 13px;
+  flex: 1;
+  height: 39px;
+  font-weight: 550;
+}
+#today h2 {
+  margin: 12px 4px 8px;
+}
+#widgets .addWidget {
+  height: 90px;
+}
+#widgets b {
+  font-size: 16px;
+  margin: 0;
+}
+
+#today #aiActions button {
+  height: 48px;
+  font-weight: 550;
+  font-size: 14px;
+}
+#cards > * {
+  height: 125px;
+  padding: 15px;
+}
+#calendar {
+  padding-block: 14px;
+}
+#widgetScroll:has(#widgets[hidden]) #aiActions {
+  margin-bottom: 0;
+}
