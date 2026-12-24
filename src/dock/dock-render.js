@@ -281,6 +281,11 @@ function render(items, metrics) {
       img.src = icon || "app.svg";
       art.append(img);
       el.append(art);
+      el.onpointerenter = () => {
+        const r = el.getBoundingClientRect();
+        window.dock.peek(i, r.left + r.width / 2);
+      };
+      el.onpointerleave = () => window.dock.peek(-1);
       el.onclick = () => window.dock.action(i);
       el.oncontextmenu = (e) => {
         e.preventDefault();
@@ -383,6 +388,7 @@ window.dock.listen(
   render,
   (x, y) => {
     inside = x != null;
+    if (!inside) window.dock.peek(-1);
     point(x, y);
   },
   track,

@@ -320,8 +320,8 @@ api.listen((kind, data) => {
     all = false;
     $("query").value = "";
     if (start) {
+      $("query").focus({ preventScroll: true });
       search();
-      $("query").focus();
     } else if (mode === "mixer") {
       focusAudio = data.focusAudio || "";
       $("audioList").textContent = "Carregando canais…";
@@ -332,7 +332,9 @@ api.listen((kind, data) => {
     }
     glass();
     enter();
-  } else if (kind === "dismiss") enter(0);
+  } else if (kind === "focus-query" && (mode === "start" || mode === "search"))
+    $("query").focus({ preventScroll: true });
+  else if (kind === "dismiss") enter(0);
   else if (kind === "audio" && mode === "mixer") audio(data);
   else if (kind === "seam" && mode !== "search") {
     seam = data;

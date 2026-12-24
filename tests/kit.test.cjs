@@ -162,6 +162,7 @@ test("Extensão troca a capa, respeita privacidade, busca playlist sob demanda e
     addEventListener: (key, fn) => (events[key] = fn),
   };
   const ctx = {
+    setInterval() {},
     WebSocket,
     document: {
       documentElement: { style: { setProperty: (k, v) => (styles[k] = v) } },
@@ -252,4 +253,24 @@ test("O progresso normal dispensa eventos repetidos, mas ações e mudanças pas
   assert(send({ ...current, position: 40 }, 1020, true));
   assert(send({ ...current, position: 40, playing: false }, 1040));
   assert(send({ ...current, position: 40, playing: false, art: "new" }, 1060));
+});
+
+test("Fallback usa apenas Spotify desktop autorizado e não repassa contexto externo", () => {
+  const { windowsActivity } = require("../src/integrations/discord");
+  const s = {
+    ...song,
+    source: "Spotify.exe#1",
+    app: "Spotify",
+    connected: true,
+    position: 84,
+    duration: 226,
+  };
+  const c = { richPresence: true, sharePlaylist: true };
+  assert.equal(windowsActivity(s, defaults), null);
+  assert.equal(windowsActivity({ ...s, source: "chrome.exe#1" }, c), null);
+  assert.equal(windowsActivity({ ...s, playing: false }, c), null);
+  const result = windowsActivity(s, c, 1000000);
+  assert.equal(result.state, "Estúdio · Spotify");
+  assert.equal(result.assets.large_image, "glasswave");
+  assert.deepEqual(result.timestamps, { start: 916, end: 1142 });
 });

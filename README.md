@@ -6,7 +6,7 @@
   Um Dock para Windows, com a música na borda da tela.
 </p>
 <p align="center">
-  <a href="https://github.com/FelipeStrike01/Glasswave/releases/download/v1.4.0-beta.1/Glasswave-Setup-1.4.0-beta.1-x64.exe"><b>Baixar para Windows x64 · 1.4.0 Beta 1</b></a>
+  <a href="https://github.com/FelipeStrike01/Glasswave/releases/download/v1.4.0/Glasswave-Setup-1.4.0-x64.exe"><b>Baixar para Windows x64 · 1.4.0</b></a>
   &nbsp; · &nbsp; <a href="https://github.com/FelipeStrike01/Glasswave/releases">Todas as versões</a>
   &nbsp; · &nbsp; <a href="docs/windows.md">Guia</a>
   &nbsp; · &nbsp; <a href="#comunidade">Comunidade</a>
@@ -23,6 +23,8 @@ Passe o mouse no traço no topo da tela para ver a faixa atual. Role a roda do m
   <img src="docs/images/central.png" width="43%" alt="Controles de volume, brilho e foco">
 </p>
 
+Passe o mouse sobre o ícone de um aplicativo aberto para ver a janela. Use as setas para percorrer janelas do mesmo app. Clique na prévia para trazê-la à frente ou no **×** para fechar. O menu de contexto também oferece **Fechar janela**.
+
 ## Primeiros passos
 
 Execute o instalador e abra o Glasswave pelo Iniciar. Use **Ctrl + Alt + Shift + G** para abrir as preferências. Em **Dock**, escolha se quer manter a barra do Windows, reservar espaço para o Dock ou deixá-lo aparecer só na borda.
@@ -32,8 +34,8 @@ Execute o instalador e abra o Glasswave pelo Iniciar. Use **Ctrl + Alt + Shift +
 | Alt + Espaço | Buscar um aplicativo |
 | Ctrl + Alt + Shift + D | Alternar entre o Dock e a barra do Windows |
 | Clique direito no player superior | Acessar o menu e sair do Glasswave |
-| Ctrl + Alt + G | Escrever para o assistente da beta |
-| Ctrl + Alt + Espaço | Falar com o assistente da beta |
+| Ctrl + Alt + G | Escrever para o assistente |
+| Ctrl + Alt + Espaço | Falar com o assistente |
 
 O projeto tem como alvo Windows 10 e 11 x64. O Windows 11 ainda precisa de validação. Os instaladores disponíveis no GitHub não têm assinatura digital. Confira os arquivos na [página de versões](https://github.com/FelipeStrike01/Glasswave/releases).
 
@@ -41,7 +43,7 @@ O projeto tem como alvo Windows 10 e 11 x64. O Windows 11 ainda precisa de valid
 
 ## Spotify e Discord
 
-Disponível a partir da [versão 1.4.0 Beta 1](https://github.com/FelipeStrike01/Glasswave/releases/tag/v1.4.0-beta.1). A instalação do kit é opcional.
+Disponível a partir da [versão 1.4.0](https://github.com/FelipeStrike01/Glasswave/releases/tag/v1.4.0). A instalação do kit é opcional. Se você instalou a extensão da beta, use **Reaplicar** e reabra o Spotify.
 
 <p align="center"><img src="docs/images/spotify.png" width="830" alt="Preferências do Glasswave com o instalador do tema e os seis selos do Discord"></p>
 
@@ -51,7 +53,7 @@ Disponível a partir da [versão 1.4.0 Beta 1](https://github.com/FelipeStrike01
 
 O Glasswave reutiliza o Spicetify instalado. Quando necessário, o PowerShell baixa a [CLI 2.46.7](https://github.com/spicetify/cli/releases/tag/v2.46.7) e confere o SHA-256. **Reaplicar** reinstala o kit após mudanças do Spotify. **Restaurar tema** remove a extensão e recupera as preferências anteriores. O Spicetify continua instalado.
 
-A extensão acompanha os [eventos do player](https://spicetify.app/docs/development/api-wrapper/methods/player) e se conecta localmente em `127.0.0.1:47831`. Quando você ativa o compartilhamento, o Glasswave passa título, artista, capa e tempo da faixa ao [Discord por RPC](https://docs.discord.com/developers/topics/rpc#setactivity). O nome da playlist depende dos dados disponíveis. Pausar ou fechar a conexão limpa a atividade. Se houver duas atividades, desligue a exibição nativa do Spotify em **Conexões** no Discord.
+A extensão acompanha os [eventos do player](https://spicetify.app/docs/development/api-wrapper/methods/player) e se conecta localmente em `127.0.0.1:47831`. Quando você ativa o compartilhamento, o Glasswave passa título, artista, capa e tempo da faixa ao [Discord por RPC](https://docs.discord.com/developers/topics/rpc#setactivity). O nome da playlist depende dos dados disponíveis. Se a extensão perder a conexão, a presença pode usar os dados da sessão ativa do Spotify para Windows, sem a capa e a playlist. Desative Rich Presence para encerrar o compartilhamento. Se houver duas atividades, desligue a exibição nativa do Spotify em **Conexões** no Discord.
 
 A captura usa dados de demonstração. A apresentação final no perfil depende do cliente do Discord.
 

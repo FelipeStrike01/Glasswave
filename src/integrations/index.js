@@ -1,7 +1,7 @@
 const path = require("node:path");
 
 const { load, install, locate } = require("./install");
-const { discord, activity } = require("./discord");
+const { discord, activity, windowsActivity } = require("./discord");
 const colors = require("../brand/colors.json");
 function localBridge(token, changed, port = 47831) {
   const { WebSocketServer } = require("ws");
@@ -95,8 +95,23 @@ function integration(dir, ping) {
       ping();
     }
   });
+  let session,
+    received = 0;
   function publish() {
-    rpc.set(activity(song, config, song?.received));
+    if (closed) return;
+    const now = Date.now();
+    const primary = activity(song, config, song?.received);
+    const useWindows =
+      state &&
+      config.richPresence &&
+      (!song || now - song.received > 25000 || (!primary && song.playing)) &&
+      now - received < 12000;
+    const secondary = useWindows
+      ? windowsActivity(session, config, received)
+      : null;
+    rpc.set(
+      secondary || (song && now - song.received < 45000 ? primary : null),
+    );
   }
   function start() {
     bridge?.close();
@@ -123,6 +138,36 @@ function integration(dir, ping) {
     status.message = "Não foi possível ler o perfil salvo do Spicetify.";
   }
   return {
+    media(s) {
+      if (!config.richPresence || !state) return;
+      const {
+        app,
+        source,
+        playing,
+        connected,
+        title,
+        artist,
+        duration,
+        position,
+      } = s;
+      session = {
+        app,
+        source,
+        playing,
+        connected,
+        title,
+        artist,
+        duration,
+        position,
+      };
+      received = Date.now();
+      if (
+        !song ||
+        Date.now() - song.received > 25000 ||
+        !activity(song, config, song.received)
+      )
+        publish();
+    },
     snapshot: () => ({ ...status, busy }),
     configure(c) {
       const old = config;
@@ -132,7 +177,7 @@ function integration(dir, ping) {
         old.sharePlaylist !== c.sharePlaylist ||
         old.presenceColor !== c.presenceColor
       ) {
-        if (!c.richPresence) song = null;
+        if (!c.richPresence) song = session = null;
         bridge?.configure(c);
         publish();
       }

@@ -73,6 +73,7 @@ function connect() {
         JSON.stringify(latest.sources) !== JSON.stringify(next.sources) ||
         latest.app !== next.app;
       latest = update ? { ...next, art: latest.art || "" } : next;
+      settings.media(next);
       const now = performance.now();
       if (!shouldSend(next, now, now < fastUntil)) return;
       emit("state", next);
@@ -84,6 +85,7 @@ function connect() {
   bridge.on("error", (err) => console.warn(err.message));
   bridge.on("close", () => {
     latest = { connected: false };
+    settings?.media(latest);
     emit("state", latest);
     dock?.update(latest);
     settings?.ping();

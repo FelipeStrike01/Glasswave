@@ -11,6 +11,7 @@ contextBridge.exposeInMainWorld("dock", {
   options: (fn) => ipcRenderer.on("options", (_, v) => fn(v)),
   surface: (b) => ipcRenderer.send("dock-surface", b),
   media: (id) => ipcRenderer.send("dock-media", id),
+  peek: (i, x) => ipcRenderer.send("dock-preview", i, x),
   action: (i, right = false) => ipcRenderer.send("dock-action", i, right),
   attached: (fn) => ipcRenderer.on("attached", (_, v) => fn(v)),
   onDismiss: (fn) => ipcRenderer.on("dismiss-player", () => fn()),

@@ -14,10 +14,7 @@ const path = require("node:path"),
 const ffi = require("koffi"),
   user = ffi.load("user32.dll");
 const show = user.func("int ShowWindowAsync(uintptr_t,int)"),
-  activate = user.func("int SetForegroundWindow(uintptr_t)"),
-  pidOf = user.func(
-    "uint32_t GetWindowThreadProcessId(uintptr_t,_Out_ uint32_t *)",
-  );
+  ctl = require("./window-control");
 const {
   obstructed,
   createVisibility,
@@ -60,6 +57,39 @@ module.exports = function createDock(
       }
     },
   });
+  function requestClose(a) {
+    if (!ctl.valid(a)) return;
+    if (a.pid === process.pid) {
+      const s = settingsWindow();
+      if (
+        s &&
+        !s.isDestroyed() &&
+        Number(s.getNativeWindowHandle().readBigUInt64LE()) === a.id
+      )
+        s.close();
+    } else ctl.close(a);
+  }
+  const preview = require("./preview")(select, requestClose);
+  function peek(e, i, x) {
+    if (e.sender !== win?.webContents) return;
+    if (i === -1) return preview.exit();
+    if (
+      !bounds ||
+      !layout ||
+      !Number.isInteger(i) ||
+      !Number.isFinite(x) ||
+      popup ||
+      menuOpen ||
+      panels.active
+    )
+      return preview.hide();
+    const row = items[i - 1];
+    if (!row?.windows.length) return preview.hide();
+    preview.open(row.windows, {
+      x: bounds.x + x,
+      y: bounds.y + layout.height - layout.bottom - layout.bar - 34,
+    });
+  }
   let popup = false;
   let blur,
     bounds,
@@ -81,7 +111,7 @@ module.exports = function createDock(
       bounds,
       layout,
       hit,
-      menu: menuOpen || popup || panels.active,
+      menu: menuOpen || preview.visible || popup || panels.active,
     });
     if (shown !== target) {
       shown = target;
@@ -152,7 +182,10 @@ module.exports = function createDock(
         id,
       )
     ) {
-      if (id === "popup") panels.close();
+      if (id === "popup") {
+        preview.hide();
+        panels.close();
+      }
       if (id === "popup" || id === "dismiss") popup = id === "popup";
       else control(id);
     }
@@ -173,6 +206,7 @@ module.exports = function createDock(
     lastBeat = 0,
     items = [],
     lastFrame = "",
+    pendingLaunch = null,
     lastScan = "",
     lastFullRender = 0,
     order = [],
@@ -283,10 +317,12 @@ module.exports = function createDock(
       )
         return;
       if (popup) send("dismiss-player");
+      preview.hide();
       panels.toggle(cmd);
     });
   }
   function stop() {
+    preview.dispose();
     panels.close();
     popup = false;
     enabled = false;
@@ -426,6 +462,15 @@ module.exports = function createDock(
     );
     if (instance !== win || !enabled) return;
     items = next;
+    if (pendingLaunch) {
+      const opened = items.find((row) => row.key === pendingLaunch.key)
+        ?.windows[0];
+      if (Date.now() > pendingLaunch.until) pendingLaunch = null;
+      else if (opened) {
+        pendingLaunch = null;
+        select(opened, false);
+      }
+    }
 
     rows.unshift({ name: "Iniciar", icon: "start.svg" });
     const { bounds: b, scaleFactor: scale } = display;
@@ -548,15 +593,12 @@ module.exports = function createDock(
       else control("settings");
       return;
     }
-    const pid = [0];
-    pidOf(a.id, pid);
-    if (pid[0] !== a.pid) return;
+    if (!ctl.valid(a)) return;
     if (minimize) {
       show(a.id, 6);
       return;
     }
-    if (a.min) show(a.id, 9);
-    activate(a.id);
+    ctl.focus(a);
   }
   function tray() {
     const shell = find(0, 0, "Shell_TrayWnd", null);
@@ -579,6 +621,22 @@ module.exports = function createDock(
       label: a.title.slice(0, 74).replaceAll("&", "&&"),
       click: () => select(a, false),
     }));
+    if (item?.windows.length) {
+      const windows = item.windows;
+      if (windows.length === 1)
+        entries.push({
+          label: "Fechar janela",
+          click: () => requestClose(windows[0]),
+        });
+      else
+        entries.push({
+          label: "Fechar janela",
+          submenu: windows.map((w) => ({
+            label: w.title.slice(0, 74).replaceAll("&", "&&"),
+            click: () => requestClose(w),
+          })),
+        });
+    }
     if (item?.link)
       entries.push({
         label: "Abrir de novo",
@@ -601,6 +659,8 @@ module.exports = function createDock(
   }
   function clicked(e, i, right) {
     if (e.sender !== win?.webContents || !Number.isInteger(i)) return;
+    preview.hide();
+    pendingLaunch = null;
     if (right) {
       panels.close();
       menu(i - 1);
@@ -616,8 +676,17 @@ module.exports = function createDock(
     const row = items[i];
     if (!row) return;
     if (row.windows.length > 1) menu(i);
-    else if (row.windows.length) select(row.windows[0], row.windows[0].active);
-    else if (row.link) shell.openPath(row.link);
+    else if (row.windows.length)
+      select(row.windows[0], ctl.active(row.windows[0]));
+    else if (row.link) {
+      const pending = (pendingLaunch = {
+        key: row.key,
+        until: Date.now() + 3500,
+      });
+      shell.openPath(row.link).then((error) => {
+        if (error && pendingLaunch === pending) pendingLaunch = null;
+      });
+    }
   }
   function start() {
     if (enabled) return;
@@ -711,6 +780,7 @@ module.exports = function createDock(
   }
   ipcMain.on("dock-surface", surface);
   ipcMain.on("dock-media", media);
+  ipcMain.on("dock-preview", peek);
   ipcMain.on("dock-action", clicked);
   ipcMain.on("dock-beat", beat);
   const registered = globalShortcut.register(shortcut, toggle);
@@ -739,7 +809,10 @@ module.exports = function createDock(
     refreshWidgets: panels.refreshWidgets,
     launchApp: panels.launchApp,
     library: panels.library,
-    openPanel: panels.toggle,
+    openPanel(mode) {
+      preview.hide();
+      panels.toggle(mode);
+    },
     widget: panels.widget,
     update(s) {
       if ("art" in s || !s.connected) panels.album(s.art);
@@ -752,6 +825,8 @@ module.exports = function createDock(
     registered,
     close() {
       stop();
+      ipcMain.off("dock-preview", peek);
+      preview.destroy();
       panels.dispose();
       if (registered) globalShortcut.unregister(shortcut);
       ipcMain.off("dock-surface", surface);

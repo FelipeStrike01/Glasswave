@@ -117,7 +117,7 @@ function studio(section, search, c) {
     q(".kit p").textContent = [
       k.message,
       k.busy || (k.message && k.connection !== "unavailable") ? null : hint,
-      c.richPresence && k.connection === "connected" ? rpc[k.rpc] : null,
+      c.richPresence && k.installed ? rpc[k.rpc] : null,
     ]
       .filter(Boolean)
       .join(" ");

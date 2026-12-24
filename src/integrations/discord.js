@@ -17,6 +17,31 @@ function activity(song, c, now = Date.now()) {
     !/^spotify:track:[A-Za-z0-9]{22}$/.test(song.uri)
   )
     return null;
+  return formatActivity(song, c, now);
+}
+function windowsActivity(s, c, now = Date.now()) {
+  if (
+    !c.richPresence ||
+    !s?.connected ||
+    !s.playing ||
+    s.app !== "Spotify" ||
+    !/^Spotify(?:\.exe|AB\.SpotifyMusic_[^#]+)?#\d+$/i.test(s.source)
+  )
+    return null;
+  return formatActivity(
+    {
+      ...s,
+      position: s.position * 1000,
+      duration: s.duration * 1000,
+      playlist: "",
+      album: "",
+      cover: "",
+    },
+    c,
+    now,
+  );
+}
+function formatActivity(song, c, now) {
   const title = clean(song.title),
     artist = clean(song.artist),
     album = clean(song.album);
@@ -72,8 +97,12 @@ function discord(status, connect = net.createConnection) {
     retry,
     timer,
     expiry,
+    ack,
+    fallback = false,
     next = 0;
   function stop() {
+    clearTimeout(ack);
+    fallback = false;
     clearTimeout(expiry);
     clearTimeout(retry);
     retry = null;
@@ -115,10 +144,18 @@ function discord(status, connect = net.createConnection) {
     nonce = randomUUID();
     last = target;
     next = Date.now() + 4200;
+    const sending = socket;
+    clearTimeout(ack);
+    ack = setTimeout(() => {
+      if (socket === sending) sending.destroy();
+    }, 8000);
+    const payload = fallback
+      ? { ...target, assets: { ...target.assets, large_image: "glasswave" } }
+      : target;
     socket.write(
       frame(1, {
         cmd: "SET_ACTIVITY",
-        args: { pid: process.pid, activity: target },
+        args: { pid: process.pid, activity: payload },
         nonce,
       }),
     );
@@ -133,6 +170,8 @@ function discord(status, connect = net.createConnection) {
     pipe.on("error", () => pipe.destroy());
     pipe.on("close", () => {
       if (socket !== pipe) return;
+      clearTimeout(ack);
+      fallback = false;
       socket = null;
       const active = ready;
       ready = false;
@@ -169,7 +208,14 @@ function discord(status, connect = net.createConnection) {
           ready = true;
           flush();
         } else if (msg?.nonce === nonce && nonce) {
+          clearTimeout(ack);
           if (msg.evt === "ERROR") {
+            if (!fallback && last?.assets.large_image !== "glasswave") {
+              fallback = true;
+              last = null;
+              flush();
+              continue;
+            }
             status("rejected");
             last = null;
           } else if (msg.cmd === "SET_ACTIVITY") status("sent");
@@ -192,4 +238,4 @@ function discord(status, connect = net.createConnection) {
     },
   };
 }
-module.exports = { activity, discord, frame };
+module.exports = { activity, discord, frame, windowsActivity };

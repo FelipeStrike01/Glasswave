@@ -120,6 +120,10 @@
       sync();
     };
   }
+  // Some Spotify builds stop emitting progress while minimized.
+  setInterval(() => {
+    if (paired && Date.now() - lastTime >= 13500) sync();
+  }, 5000);
   player.addEventListener("songchange", sync);
   player.addEventListener("onplaypause", sync);
   player.addEventListener("onprogress", () => {

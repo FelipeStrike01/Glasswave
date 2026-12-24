@@ -342,6 +342,7 @@ module.exports = function settings({
       else open();
     },
     ping,
+    media: kit.media,
     output(v) {
       device = v;
       change(config, config);

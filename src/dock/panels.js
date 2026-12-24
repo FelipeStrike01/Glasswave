@@ -300,6 +300,12 @@ module.exports = function panels({
     blur?.plane.showInactive();
     win.show();
     win.focus();
+    require("./window-control").focus({
+      id: Number(win.getNativeWindowHandle().readBigUInt64LE()),
+      pid: process.pid,
+    });
+    win.webContents.focus();
+    if (mode === "start" || mode === "search") send("focus-query");
   }
   function toggle(next) {
     if (mode === next && !exiting) return dismiss();
@@ -321,6 +327,9 @@ module.exports = function panels({
     }
     if (mode) close();
     mode = next;
+    prepare();
+  }
+  function prepare() {
     if (!win) {
       blur = backdrop();
       win = new BrowserWindow({
@@ -473,7 +482,10 @@ module.exports = function panels({
       return launch(item);
     },
     library,
-    preloadApps: index,
+    preloadApps() {
+      index();
+      if (prefs.replaceStart && !win) prepare();
+    },
     configure,
     widget,
     album(art) {

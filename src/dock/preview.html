@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self';style-src 'unsafe-inline'"
+  /><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      user-select: none;
+      color: #f5f7f7;
+      background: linear-gradient(155deg, #303639, #15181a 70%);
+      font: 12px "Segoe UI";
+      height: 100vh;
+      border: 1px solid #ffffff35;
+      overflow: hidden;
+    }
+    header {
+      height: 37px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 0 6px 0 12px;
+    }
+    span {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    button {
+      color: inherit;
+      font: 18px "Segoe UI";
+      border: 0;
+      background: none;
+      border-radius: 7px;
+      width: 25px;
+      height: 26px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #fff2;
+    }
+    #close:hover {
+      background: #be394a;
+    }
+    #activate {
+      display: block;
+      margin: auto;
+      background: #090b0c;
+      width: 226px;
+      height: 125px;
+      font-size: 12px;
+      color: #c4cccc;
+    }
+    #activate:hover {
+      outline: 1px solid #bceae2;
+    }
+  </style>
+  <header>
+    <span></span><button id="prev" title="Anterior">‹</button
+    ><button id="next" title="Próxima">›</button
+    ><button id="close" title="Fechar janela">×</button>
+  </header>
+  <button id="activate" aria-label="Trazer janela para frente"></button>
+</html>

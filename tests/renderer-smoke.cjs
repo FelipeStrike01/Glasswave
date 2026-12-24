@@ -165,6 +165,61 @@ app
     );
     assert(await s.js('document.getElementById("set-pillAutoHide").checked'));
     console.log("Preferências: recolhimento e estado das notificações");
+    const panel = await page("dock", "panel", "panel-preload");
+    for (const mode of ["start", "search"]) {
+      panel.send("panel-data", "open", {
+        mode,
+        prefs: config,
+        shortcuts: [],
+        minimized: [],
+      });
+      panel.send("panel-data", "focus-query");
+      await wait(120);
+      assert.equal(await panel.js("document.activeElement.id"), "query");
+    }
+    if (process.platform === "win32") {
+      const ctl = require("../src/dock/window-control");
+      const source = new BrowserWindow({
+        width: 320,
+        height: 210,
+        show: false,
+      });
+      const w = {
+        id: Number(source.getNativeWindowHandle().readBigUInt64LE()),
+        pid: process.pid,
+        title: "Teste de janela",
+      };
+      assert(ctl.valid(w));
+      assert(!ctl.valid({ ...w, pid: 0 }));
+      const preview = require("../src/dock/preview")(() => {}, ctl.close);
+      preview.open([w], { x: 350, y: 420 });
+      await wait(1100);
+      const view = BrowserWindow.getAllWindows().find((v) =>
+        v.webContents.getURL().endsWith("/preview.html"),
+      );
+      assert(view?.isVisible());
+      assert.equal(
+        await view.webContents.executeJavaScript(
+          "document.querySelector('span').textContent",
+        ),
+        w.title,
+      );
+      console.log(
+        "DWM:",
+        await view.webContents.executeJavaScript(
+          "document.querySelector('#activate').textContent || 'miniatura ativa'",
+        ),
+      );
+      await view.webContents.executeJavaScript(
+        "document.querySelector('#close').click()",
+      );
+      await wait(200);
+      assert(source.isDestroyed());
+      preview.destroy();
+    }
+    console.log(
+      "Iniciar e Spotlight recebem texto. A prévia fecha a janela de teste.",
+    );
     assert.deepEqual(errors, []);
     for (const win of BrowserWindow.getAllWindows()) win.destroy();
     await wait(120);
