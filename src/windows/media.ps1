@@ -153,6 +153,6 @@ while ($true) {
     $lastKey=''
   }
   # Wake immediately when a command arrives; the timeout only drives status updates.
-  $interval = if ([DateTime]::UtcNow -lt $fastUntil) { 85 } else { 340 }
+  $interval = if ([DateTime]::UtcNow -lt $fastUntil) { 85 } elseif ($session -and $playing) { 480 } else { 950 }
   $null = $inputTask.Wait($interval)
 }

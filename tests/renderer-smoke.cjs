@@ -11,7 +11,11 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const config = { ...prefs.defaults, islandMode: "pill", motion: true };
 const errors = [];
 async function page(folder, name, preload = "preload") {
-  const root = path.join(__dirname, "../src", folder);
+  const root = path.join(
+    process.env.GLASSWAVE_ASAR || path.resolve(__dirname, ".."),
+    "src",
+    folder,
+  );
   const win = new BrowserWindow({
     width: 960,
     height: 720,
@@ -30,6 +34,18 @@ async function page(folder, name, preload = "preload") {
   });
   await win.loadFile(path.join(root, name + ".html"));
   return {
+    snapshot: async (name) => {
+      if (!process.env.GLASSWAVE_DOCS) return;
+      await win.webContents.executeJavaScript(
+        "Promise.all([...document.images].filter(i=>i.offsetWidth).map(i=>i.decode()))",
+      );
+      await win.webContents.capturePage();
+      await wait(320);
+      fs.writeFileSync(
+        path.join(__dirname, "../docs/images", name + ".png"),
+        (await win.webContents.capturePage()).toPNG(),
+      );
+    },
     send: (...a) => win.webContents.send(...a),
     js: (s) => win.webContents.executeJavaScript(s),
   };
@@ -84,21 +100,64 @@ app
     await wait(60);
     assert.equal(await a.js("input.value"), "teste");
     console.log("Assistente: edição, opções e rascunho");
-    ipcMain.handle("settings", (_, op) =>
-      op === "catalog"
+    const kit = { cli: true, colors: require("../src/brand/colors.json") };
+    ipcMain.handle("settings", (_, op, value) => {
+      if (op === "set")
+        Object.assign(config, prefs.validate({ ...config, ...value }));
+      if (op === "spicetify") kit.installed = value === "install";
+      return op === "catalog"
         ? []
         : {
             groups: prefs.groups,
             config,
-            version: "teste",
+            version: require("../package.json").version,
+            kit,
             sources: [],
             device: { name: "Teste" },
             update: { phase: "dev" },
             noticeStatus: "ready",
-          },
-    );
+          };
+    });
     const s = await page("settings", "settings", "settings-preload");
     await wait(150);
+    await s.snapshot("preferencias");
+    await s.js("section=10;draw()");
+    assert.equal(
+      await s.js('document.querySelectorAll(".swatches button").length'),
+      6,
+    );
+    assert.equal(
+      await s.js('document.querySelector("#set-richPresence").checked'),
+      false,
+    );
+    await s.snapshot("spotify");
+    const click = async (selector) => {
+      await s.js(
+        "document.querySelector(" + JSON.stringify(selector) + ").click()",
+      );
+      await wait(100);
+    };
+    await click('.swatches [aria-label="Âmbar"]');
+    assert.equal(config.presenceColor, "amber");
+    await click("#set-richPresence");
+    assert.equal(
+      await s.js(
+        'document.getElementById("set-sharePlaylist").parentElement.parentElement.hidden',
+      ),
+      false,
+    );
+    await click("#set-sharePlaylist");
+    assert.match(
+      await s.js('document.getElementById("context").textContent'),
+      /Fim de tarde/,
+    );
+    await click(".kitActions button");
+    assert.equal(kit.installed, true);
+    await click(".kitActions button:last-child");
+    assert.equal(kit.installed, false);
+    console.log(
+      "Spotify e Discord: cor, privacidade, instalação e restauração simuladas.",
+    );
     await s.js("section=8;draw()");
     assert.match(
       await s.js('document.getElementById("noticeStatus").textContent'),
@@ -107,6 +166,8 @@ app
     assert(await s.js('document.getElementById("set-pillAutoHide").checked'));
     console.log("Preferências: recolhimento e estado das notificações");
     assert.deepEqual(errors, []);
+    for (const win of BrowserWindow.getAllWindows()) win.destroy();
+    await wait(120);
     app.exit(0);
   })
   .catch((e) => {

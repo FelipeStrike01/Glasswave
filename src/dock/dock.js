@@ -173,6 +173,8 @@ module.exports = function createDock(
     lastBeat = 0,
     items = [],
     lastFrame = "",
+    lastScan = "",
+    lastFullRender = 0,
     order = [],
     hover = false;
   const pinned = [],
@@ -360,6 +362,26 @@ module.exports = function createDock(
         frame: [a.x, a.y, z.x, z.y],
       });
     }
+    // Refresh physical placement periodically even if the scanner reports the same windows.
+    const display = screen.getPrimaryDisplay();
+    const hash = data.apps.some((a) => a.icon)
+      ? null
+      : JSON.stringify([data.apps, display.bounds, display.scaleFactor]);
+    if (
+      hash &&
+      lastFrame &&
+      lastScan === hash &&
+      Date.now() - lastFullRender < 1800
+    ) {
+      if (lastBeat && Date.now() - lastBeat >= 2900) {
+        stop();
+        return;
+      }
+      if (guard) renew();
+      return;
+    }
+    lastScan = hash;
+    lastFullRender = Date.now();
     const map = new Map(
       (prefs.pinned ? pinned : []).map((item) => [
         item.key,
@@ -406,7 +428,7 @@ module.exports = function createDock(
     items = next;
 
     rows.unshift({ name: "Iniciar", icon: "start.svg" });
-    const { bounds: b, scaleFactor: scale } = screen.getPrimaryDisplay();
+    const { bounds: b, scaleFactor: scale } = display;
     const bar = prefs.height,
       bottom = prefs.gap,
       height = 284;
@@ -663,7 +685,7 @@ module.exports = function createDock(
           if (!waiting && now >= next) {
             waiting = true;
             child.stdin.write("list\n");
-            next = now + 160;
+            next = now + (hover || panels.active || popup ? 160 : 360);
           }
           updateReveal();
         }, 16);

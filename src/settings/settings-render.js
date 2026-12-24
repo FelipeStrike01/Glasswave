@@ -12,6 +12,7 @@ const glyphs = [
   "M4 4h7v10H4zM15 4h5v5h-5zM15 13h5v7h-5zM4 18h7",
   "M4 7h16a5 5 0 0 1 0 10H4a5 5 0 0 1 0-10ZM8 12h.1M16 12h.1",
   "M12 3Q11 11 3 12q8 1 9 9 1-8 9-9-8-1-9-9ZM19 2v6m-3-3h6",
+  "M3 16v-4a9 9 0 0 1 18 0v4M3 13h5v8H6a3 3 0 0 1-3-3zM21 13h-5v8h2a3 3 0 0 0 3-3z",
 ];
 const icon = (i) =>
   '<svg viewBox="0 0 24 24"><path d="' + glyphs[i] + '"/></svg>';
@@ -68,10 +69,15 @@ $("next").onclick = () => {
   page++;
   gallery();
 };
-api.call("catalog").then((v) => {
-  apps = v;
-  if (data && section === 5) gallery();
-});
+let galleryReady = false;
+function loadGallery() {
+  if (galleryReady) return;
+  galleryReady = true;
+  api.call("catalog").then((v) => {
+    apps = v;
+    if (data && section === 5) gallery();
+  });
+}
 function updatePanel() {
   const u = data.update || { phase: "dev" };
   const dot = document.querySelector("nav button:nth-child(7)");
@@ -164,7 +170,7 @@ async function execute(op, v, redraw = true) {
     else preview();
     $("saved").textContent =
       data.warning ||
-      (op === "read" ? "" : op === "export" ? "" : "Salvo neste PC");
+      (["read", "export", "spicetify"].includes(op) ? "" : "Salvo neste PC");
     clearTimeout(timer);
     timer = setTimeout(
       () => ($("saved").textContent = data.warning || ""),
@@ -313,6 +319,7 @@ function field([key, name, desc, def, opts, max, unit]) {
     row.hidden = true;
   if (["quietBanners", "privateNotice"].includes(key) && !data.config.mirror)
     row.hidden = true;
+  if (key === "sharePlaylist" && !data.config.richPresence) row.hidden = true;
   const select = typeof opts === "object" || opts === "sources";
   const el = document.createElement(select ? "select" : "input");
   target.append(el);
@@ -379,6 +386,9 @@ function field([key, name, desc, def, opts, max, unit]) {
         "islandMode",
         "clockStyle",
         "mirror",
+        "richPresence",
+        "presenceColor",
+        "sharePlaylist",
       ].includes(key),
     );
   return row;
@@ -449,10 +459,10 @@ function draw() {
       : "Iniciar pausa programada";
     b.onclick = () => execute("sleep");
     const install = document.createElement("button");
-    install.textContent = "Instalar Spicetify ↗";
-    install.title = "Abrir o guia oficial de instalação";
+    install.textContent = "Spotify e Discord";
+    install.title = "Configurar o Spicetify e a presença do Discord";
     install.style.marginLeft = "10px";
-    install.onclick = () => api.call("spicetify");
+    install.onclick = () => q('nav [data-section="10"]').click();
     $("extra").append(b, install);
   }
   $("hint").textContent = search
@@ -473,17 +483,21 @@ function draw() {
         "Na Ilha, abra Hoje para usar seus widgets.",
         "Alguns apps usam avisos próprios. Mantenha a Central de Notificações ativa para receber os avisos do Windows.",
         "Esc cancela. Para clicar ou digitar, selecione a janela desejada antes de usar o atalho.",
+        "Use o Discord para desktop com o compartilhamento de atividades ativo. Se aparecer em dobro, desative a exibição nativa do Spotify no Discord.",
       ][section];
   $("gallery").hidden = !!search || section !== 5;
   $("updates").hidden = !!search || section !== 6;
-  if (!$("gallery").hidden) gallery();
+  if (!$("gallery").hidden) {
+    loadGallery();
+    gallery();
+  }
   if (!$("updates").hidden)
     $("hint").textContent =
       "A consulta é feita no GitHub. Você escolhe quando baixar e instalar. A versão portátil também abre o instalador do Windows.";
   $("version").textContent = "Glasswave  " + data.version;
   preview();
 }
-const sample = ["#e58155", "#655edb", "#28a09e", "#3087ee", "#c34a77"]
+const sample = ["#c18c5f", "#46686e", "#428474", "#596774", "#a8705c"]
   .map(
     (c, i) =>
       '<i style="background:linear-gradient(150deg,' +
@@ -529,10 +543,15 @@ api.listen((v) => {
   const refresh =
     !data ||
     JSON.stringify(v.config) !== JSON.stringify(data.config) ||
+    (section === 10 && JSON.stringify(data.kit) !== JSON.stringify(v.kit)) ||
     (section === 2 &&
       JSON.stringify(data.sources) !== JSON.stringify(v.sources));
   data = v;
-  if (refresh && !document.activeElement?.id.startsWith("set-")) draw();
+  if (
+    refresh &&
+    (section === 10 || !document.activeElement?.id.startsWith("set-"))
+  )
+    draw();
   else preview();
 });
 api.onAssistant?.(() => {

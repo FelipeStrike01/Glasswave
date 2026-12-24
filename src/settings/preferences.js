@@ -449,6 +449,37 @@ const groups = [
       ],
     ],
   ],
+  [
+    "Spotify e Discord",
+    [
+      [
+        "richPresence",
+        "Rich Presence",
+        "Exibir música, artista, capa e duração no seu perfil do Discord.",
+        false,
+      ],
+      [
+        "sharePlaylist",
+        "Mostrar a playlist",
+        "Incluir o nome da playlist, mesmo se ela for privada.",
+        false,
+      ],
+      [
+        "presenceColor",
+        "Cor do perfil",
+        "A mesma cor no selo do Discord e nos controles do Spotify.",
+        "mint",
+        {
+          mint: "Menta",
+          ice: "Gelo",
+          pearl: "Pérola",
+          rose: "Rosa",
+          amber: "Âmbar",
+          lilac: "Lilás",
+        },
+      ],
+    ],
+  ],
 ];
 const fields = groups.flatMap((g) => g[1]);
 const defaults = Object.fromEntries(

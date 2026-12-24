@@ -15,6 +15,7 @@ function studio(section, search, c) {
         "Monte sua página Hoje com informações ao vivo e atalhos.",
         "Escolha o que fica no topo da tela e como os avisos aparecem.",
         "Fale ou escreva um pedido. Revise o destino antes de executar uma ação.",
+        "Instale o tema no Spotify e escolha o que aparece no seu perfil do Discord.",
       ][section];
   if (host.hidden) return;
   function button(text, fn) {
@@ -71,6 +72,65 @@ function studio(section, search, c) {
       );
     host.append(panel);
     update("read");
+  }
+  if (section === 10) {
+    const k = data.kit || {},
+      colors = k.colors || {};
+    const selected = colors[c.presenceColor] || "#82ebc1";
+    host.innerHTML =
+      '<div class="kit"><div class="kitInfo"><strong>Glasswave para Spotify</strong><small></small></div><div class="kitActions"></div><p role="status"></p></div><div class="record"><div class="jacket"><img src="../brand/record.svg" alt=""><i></i></div><div class="song"><small>PRÉVIA DO DISCORD</small><strong>Maré baixa</strong><span>Estúdio Glasswave · <span id="context"></span></span><div class="ruler">1:24 <i></i> 3:46</div></div><div class="swatches"></div></div>';
+    host.style.setProperty("--ink", selected);
+    q("#context").textContent =
+      c.richPresence && c.sharePlaylist ? "Fim de tarde" : "Spotify";
+    q(".kitInfo small").textContent = k.installed
+      ? "Tema Carbon e extensão instalados"
+      : k.cli
+        ? "Spicetify detectado · Tema Carbon e extensão"
+        : "Inclui Spicetify, tema Carbon e extensão";
+    const run = (action) => execute("spicetify", action);
+    const install = button(
+      k.busy ? "Aguarde…" : k.installed ? "Reaplicar" : "Instalar kit",
+      () => run("install"),
+    );
+    install.disabled = !!k.busy;
+    q(".kitActions").append(install);
+    if (k.installed) {
+      const undo = button("Restaurar tema", () => run("restore"));
+      undo.disabled = !!k.busy;
+      q(".kitActions").append(undo);
+    }
+    const connection = {
+      waiting: "Aguardando a extensão. Reabra o Spotify.",
+      unavailable: "A porta local 47831 está ocupada.",
+      connected: "Spotify conectado.",
+    };
+    const rpc = {
+      connecting: "Conectando ao Discord…",
+      offline: "Abra o Discord.",
+      sent: "Atividade recebida pelo Discord.",
+      idle: "Aguardando música.",
+      rejected: "O Discord recusou a atividade.",
+    };
+    const hint = k.installed
+      ? connection[k.connection]
+      : "O perfil atual fica salvo para restauração. Reabra o Spotify depois de instalar.";
+    q(".kit p").textContent = [
+      k.message,
+      k.busy || (k.message && k.connection !== "unavailable") ? null : hint,
+      c.richPresence && k.connection === "connected" ? rpc[k.rpc] : null,
+    ]
+      .filter(Boolean)
+      .join(" ");
+    const labels = data.groups[10][1].find((r) => r[0] === "presenceColor")[4];
+    for (const [id, color] of Object.entries(colors)) {
+      const b = button("", () => execute("set", { presenceColor: id }));
+      b.style.setProperty("--color", color);
+      b.title = labels[id];
+      b.setAttribute("aria-label", labels[id]);
+      b.setAttribute("aria-pressed", String(c.presenceColor === id));
+      q(".swatches").append(b);
+    }
+    return;
   }
   if (section === 9) {
     host.innerHTML =

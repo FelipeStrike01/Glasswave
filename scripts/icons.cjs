@@ -43,7 +43,7 @@ const glyphs = {
   minecraft:
     "M2 7l10-5 10 5v11l-10 5-10-5ZM2 7l10 5 10-5M12 12v11M2 11l4 2v2l3 1v-2l3 1 4-2v2l3-1v-2l3-2",
   explorer: "M2 19V5q0-1 1-1h6l2 3h10q1 0 1 1v11q0 1-1 1H3q-1 0-1-1ZM2 10h20",
-  glasswave: "M2 10v4m5-9v14m5-17v20m5-15v10m5-8v6",
+  glasswave: "M4 11.4a8.1 8.1 0 0 1 13-5.8M4.6 15.1c5.4 0 4.4-6.1 9.9-6.1H20M7.4 18.6c5.2-.4 4.7-5.8 8.9-5.8H20a8.1 8.1 0 0 1-8 7.3",
   notepad:
     "M4 5q0-2 2-2h12q2 0 2 2v15q0 2-2 2H6q-2 0-2-2ZM8 1v4m4-4v4m4-4v4M8 10h8m-8 4h8m-8 4h5",
   calculator:
@@ -69,7 +69,7 @@ function tile(id, dark) {
   const brand = icons.get(id);
   const ink = dark ? "#f9fafd" : "#1d1e24";
   const shape = glyphs[id]
-    ? `<path d="${glyphs[id]}" stroke="${ink}" stroke-width="${id === "glasswave" ? 2.8 : 1.95}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+    ? `<path d="${glyphs[id]}" stroke="${ink}" stroke-width="${id === "glasswave" ? 2.15 : 1.95}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
     : `<path fill="${ink}" d="${brand.path}"/>`;
   const size = ["amd", "primevideo", "vmware", "zoom", "soundcloud"].includes(
     id,

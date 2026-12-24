@@ -46,6 +46,11 @@ module.exports = function settings({
     app,
     nativeImage,
   });
+  const kit = require("../integrations").integration(
+    app.getPath("userData"),
+    ping,
+  );
+  kit.configure(config);
   let toast;
   const updates = require("../updates")(
     app.isPackaged ? require("electron-updater").autoUpdater : null,
@@ -91,6 +96,7 @@ module.exports = function settings({
   function snapshot() {
     const s = track();
     return {
+      kit: kit.snapshot(),
       groups,
       noticeStatus: noticeStatus(),
       config,
@@ -183,6 +189,7 @@ module.exports = function settings({
     fs.writeFileSync(filename + ".tmp", JSON.stringify(next, null, 2));
     fs.renameSync(filename + ".tmp", filename);
     config = next;
+    kit.configure(config);
     if (app.isPackaged && old.login !== next.login)
       app.setLoginItemSettings({
         openAtLogin: next.login,
@@ -219,10 +226,7 @@ module.exports = function settings({
   }
   ipcMain.handle("settings", async (e, op, value) => {
     if (e.sender !== win?.webContents) return;
-    if (op === "spicetify")
-      await require("electron").shell.openExternal(
-        "https://spicetify.app/docs/getting-started/",
-      );
+    if (op === "spicetify") await kit.run(value);
     if (op === "connection") {
       try {
         return await require("../assistant/providers").configure(value);
@@ -296,6 +300,8 @@ module.exports = function settings({
           throw Error("Arquivo inválido");
         save({
           ...input,
+          richPresence: config.richPresence,
+          sharePlaylist: config.sharePlaylist,
           login: config.login,
           mirror: config.mirror,
           quietBanners: config.quietBanners,
@@ -346,6 +352,7 @@ module.exports = function settings({
     },
     close() {
       closed = true;
+      kit.close();
       toast?.close();
       clearTimeout(initial);
       clearInterval(periodic);

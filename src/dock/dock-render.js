@@ -367,7 +367,7 @@ $("open").onauxclick = (e) => {
 for (const id of ["prev", "toggle", "next"])
   $(id).onclick = () => window.dock.media(id);
 setInterval(() => {
-  if (media.playing || pending) position();
+  if (popup && (media.playing || pending)) position();
 }, 300);
 document.onpointermove = (e) => {
   if (inside) point(e.clientX, e.clientY);
@@ -402,6 +402,7 @@ setInterval(() => {
 
 function openPop(value) {
   popup = value;
+  if (value) position();
   $("pop").inert = !value;
   popSpring.target = Number(value);
   window.dock.media(value ? "popup" : "dismiss");

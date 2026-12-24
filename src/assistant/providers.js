@@ -244,7 +244,7 @@ function warm() {
   if (!engine.available())
     return Promise.reject(Error("Whisper Small ausente nesta compilação."));
   clearTimeout(idle);
-  idle = setTimeout(stop, 180000);
+  idle = setTimeout(stop, 60000);
   return engine.start();
 }
 async function transcribe(samples, config, signal) {

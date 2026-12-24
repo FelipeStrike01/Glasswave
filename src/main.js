@@ -39,7 +39,9 @@ function emit(name, value) {
   if (pill && !pill.isDestroyed() && !pill.webContents.isLoading())
     pill.webContents.send(name, value);
 }
+let fastUntil = 0;
 function connect() {
+  const shouldSend = require("./player/state-filter")();
   if (quitting) return;
   const script = fs.readFileSync(
     path.join(__dirname, "windows/media.ps1"),
@@ -71,6 +73,8 @@ function connect() {
         JSON.stringify(latest.sources) !== JSON.stringify(next.sources) ||
         latest.app !== next.app;
       latest = update ? { ...next, art: latest.art || "" } : next;
+      const now = performance.now();
+      if (!shouldSend(next, now, now < fastUntil)) return;
       emit("state", next);
       dock?.update(next);
       if (notify) settings.ping();
@@ -117,7 +121,7 @@ function place() {
 }
 function observe() {
   let lastFocusCheck = 0;
-  hoverTimer = setInterval(() => {
+  function tick() {
     if (!pill || pill.isDestroyed()) return;
     const now = performance.now();
     if (now - lastFocusCheck > 115) {
@@ -168,7 +172,14 @@ function observe() {
       outsideSince ||= now;
       if (now - outsideSince >= settings.config.linger) setOpen(false);
     }
-  }, 8);
+    hoverTimer = setTimeout(
+      tick,
+      expanded || dragging || inside || (point.y < 130 && point.y >= -2)
+        ? 8
+        : 40,
+    );
+  }
+  tick();
 }
 function applySettings(config, old) {
   if (!settings) return;
@@ -193,8 +204,10 @@ function command(cmd) {
   if (
     /^(toggle|pause|next|prev|seek:(?:[0-9]{1,3}|1000))$/.test(cmd) &&
     bridge?.stdin.writable
-  )
+  ) {
+    fastUntil = performance.now() + 1800;
     bridge.stdin.write(cmd + "\n");
+  }
 }
 function start() {
   settings = require("./settings/settings")({
@@ -441,7 +454,7 @@ else {
   app.on("before-quit", () => {
     quitting = true;
     clearTimeout(retry);
-    clearInterval(hoverTimer);
+    clearTimeout(hoverTimer);
     clearInterval(statsTimer);
     notices?.close();
     assistant?.dispose();

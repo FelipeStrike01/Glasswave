@@ -1,0 +1,132 @@
+/* Glasswave / Carbon */
+@property --gw-accent {
+  syntax: "<color>";
+  initial-value: #82ebc1;
+  inherits: true;
+}
+:root {
+  --gw-cover: none;
+  --gw-accent: #82ebc1;
+  --gw-panel:
+    linear-gradient(156deg, #fafcff12, transparent 35%), rgba(13, 17, 19, 0.69);
+  --gw-edge: inset 0 1px #fff2, inset 0 0 0 1px #ffffff0e, 0 7px 24px #03060624;
+  transition: --gw-accent 0.32s;
+}
+#main .Root {
+  background:
+    radial-gradient(
+      ellipse at 14% 8%,
+      color-mix(in srgb, var(--gw-accent) 14%, transparent),
+      transparent 63%
+    ),
+    #0b1012 !important;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  --spice-button: var(--gw-accent);
+  --spice-button-active: color-mix(in srgb, var(--gw-accent) 80%, white);
+  --text-bright-accent: var(--gw-accent);
+}
+#main .Root::before {
+  content: "";
+  position: absolute;
+  inset: -60px;
+  transform: scale(1.01);
+  z-index: -1;
+  pointer-events: none;
+  background: var(--gw-cover) center / cover no-repeat;
+  filter: blur(50px) saturate(132%);
+  opacity: 0.58;
+}
+#main .Root__top-container,
+#main .main-view-container,
+#main .main-view-container__scroll-node,
+#main .main-yourLibraryX-library,
+#main .main-nowPlayingBar-nowPlayingBar,
+#main .main-nowPlayingBar-container,
+#main .main-home-home,
+#main .main-globalNav-globalNav {
+  background: transparent !important;
+}
+#main
+  :is(
+    .Root__nav-bar,
+    .Root__main-view,
+    .Root__right-sidebar,
+    .Root__now-playing-bar
+  ) {
+  background: var(--gw-panel) !important;
+  border: 0 !important;
+  border-radius: 19px !important;
+  box-shadow: var(--gw-edge);
+}
+#main .Root__now-playing-bar {
+  background:
+    linear-gradient(
+      117deg,
+      color-mix(in srgb, var(--gw-accent) 8%, transparent),
+      transparent 50%
+    ),
+    var(--gw-panel) !important;
+}
+#main .main-nowPlayingBar-nowPlayingBar {
+  padding-inline: 16px;
+}
+#main
+  :is(
+    .main-coverSlotCollapsed-container,
+    .main-cardImage-image,
+    .main-trackList-rowImage,
+    .main-entityHeader-image
+  ) {
+  border-radius: 12px;
+  box-shadow: 0 5px 14px #0003;
+}
+#main .main-trackList-trackListRow {
+  border-radius: 10px;
+}
+#main .main-trackList-trackListRow:hover {
+  background: #ffffff10;
+}
+#main :is(.main-trackList-trackListRow, .main-card-card) {
+  transition: background-color 0.14s;
+}
+#main .progress-bar {
+  --fg-color: var(--gw-accent) !important;
+}
+#main [data-testid="control-button-playpause"] {
+  background: var(--gw-accent);
+  color: #111617;
+}
+#main [data-testid="control-button-playpause"]:active {
+  transform: scale(0.95);
+}
+#main .main-topBar-overlay {
+  background: #111516bf !important;
+  backdrop-filter: blur(22px);
+}
+#main :focus-visible {
+  outline-color: var(--gw-accent);
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root {
+    --gw-panel: #14191a;
+    --gw-edge: inset 0 0 0 1px #768180;
+  }
+  #main .Root::before {
+    display: none;
+  }
+  #main .main-topBar-overlay {
+    backdrop-filter: none;
+    background: #111516 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  #main :is(.main-trackList-trackListRow, .main-card-card) {
+    transition: none;
+  }
+  #main [data-testid="control-button-playpause"]:active {
+    transform: none;
+  }
+}
