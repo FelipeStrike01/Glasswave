@@ -487,6 +487,21 @@ const groups = [
     ],
   ],
 ];
+groups.push(["Área de trabalho", [
+  ["desktopMond", "Relógio Mond", "Dia da semana, hora e data na área de trabalho.", true],
+  ["desktopGlass", "Relógio Glass", "Hora em uma superfície de vidro.", false],
+  ["desktopAnalog", "Relógio analógico", "Relógio de ponteiros.", false],
+  ["desktopCalendar", "Calendário", "Mês atual e dia em destaque.", false],
+  ["desktopMusic", "Tocando agora", "Controles do player.", false],
+  ["desktopSystem", "Sistema", "Memória e tempo ligado.", false],
+  ["desktopWeather", "Clima", "Consulta o Open-Meteo para a cidade escolhida.", false],
+  ["desktopCity", "Cidade", "Cidade usada para consultar o clima.", "São Paulo", "text"],
+  ["desktopColor", "Cor dos widgets", "Cor do texto e dos detalhes.", "auto", {auto: "Automática", white: "Branco", dark: "Escuro", accent: "Cor do Glasswave"}],
+  ["desktopLocale", "Idioma dos widgets", "Idioma dos dias e das datas.", "pt-BR", {"pt-BR": "Português", "en-US": "English"}],
+  ["desktopScale", "Tamanho dos widgets", "Escala dos relógios e demais widgets.", 100, 75, 150, "%"],
+  ["desktopFont", "Fonte", "Fonte usada nos widgets.", "light", {light: "Segoe UI Light", normal: "Segoe UI", mono: "Consolas"}],
+  ["desktopLocked", "Bloquear posições", "Impede arrastar os widgets.", false],
+]]);
 const fields = groups.flatMap((g) => g[1]);
 const defaults = Object.fromEntries(
   fields.map(([key, , , value]) => [key, value]),
@@ -495,6 +510,10 @@ function validate(input) {
   const out = { ...defaults };
   for (const [k, , , d, opts, max] of fields) {
     const v = input?.[k];
+    if (opts === "text") {
+      if (typeof v === "string" && v.trim() && v.length <= 100 && !/[\r\n\0]/.test(v)) out[k] = v.trim();
+      continue;
+    }
     if (k === "widgets") {
       const ids = new Set();
       if (Array.isArray(v))

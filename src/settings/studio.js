@@ -1,7 +1,7 @@
 function studio(section, search, c) {
   const host = $("studio");
   host.replaceChildren();
-  host.hidden = !!search || section < 7;
+  host.hidden = !!search || section < 7 || section === 11;
   $("subtitle").textContent = search
     ? "Ajustes que correspondem à sua busca."
     : [
@@ -16,6 +16,7 @@ function studio(section, search, c) {
         "Escolha o que fica no topo da tela e como os avisos aparecem.",
         "Fale ou escreva um pedido. Revise o destino antes de executar uma ação.",
         "Instale o tema no Spotify e escolha o que aparece no seu perfil do Discord.",
+        "Ative os widgets da área de trabalho e arraste cada um para a posição desejada.",
       ][section];
   if (host.hidden) return;
   function button(text, fn) {

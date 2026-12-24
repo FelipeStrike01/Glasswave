@@ -13,6 +13,7 @@ const glyphs = [
   "M4 7h16a5 5 0 0 1 0 10H4a5 5 0 0 1 0-10ZM8 12h.1M16 12h.1",
   "M12 3Q11 11 3 12q8 1 9 9 1-8 9-9-8-1-9-9ZM19 2v6m-3-3h6",
   "M3 16v-4a9 9 0 0 1 18 0v4M3 13h5v8H6a3 3 0 0 1-3-3zM21 13h-5v8h2a3 3 0 0 0 3-3z",
+  "M3 4h18v13H3zM8 21h8m-4-4v4",
 ];
 const icon = (i) =>
   '<svg viewBox="0 0 24 24"><path d="' + glyphs[i] + '"/></svg>';
@@ -344,6 +345,10 @@ function field([key, name, desc, def, opts, max, unit]) {
     for (const [value, text] of Object.entries(values))
       el.add(new Option(text, value));
     el.value = v;
+  } else if (opts === "text") {
+    el.type = "text";
+    el.maxLength = 100;
+    el.value = v;
   } else if (typeof def === "boolean") {
     el.type = "checkbox";
     el.checked = v;
@@ -568,6 +573,12 @@ api.onWidgets?.(() => {
   section = 7;
   $("query").value = "";
   if (data) draw();
+});
+api.onDesktop?.(() => {
+  section = data.groups.findIndex(([name]) => name === "Área de trabalho");
+  $("query").value = "";
+  if (data) draw();
+  q("main").scrollTop = 0;
 });
 api.onUpdates?.(() => {
   section = 6;

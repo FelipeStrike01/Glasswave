@@ -325,6 +325,14 @@ module.exports = function settings({
       return { ...config, wall, deviceInfo: device };
     },
     show,
+    lockDesktop() { save({ ...config, desktopLocked: !config.desktopLocked }); },
+    editDesktop() {
+      show();
+      const view = win.webContents;
+      const open = () => view.send("show-desktop");
+      if (view.isLoading()) view.once("did-finish-load", open);
+      else open();
+    },
     get window() {
       return win;
     },

@@ -6,7 +6,7 @@ const readline = require("node:readline");
 const foreground = require("./windows/foreground");
 const overCard = require("./player/hover");
 const createBackdrop = require("./windows/backdrop");
-let assistant, notices, external, statsTimer;
+let assistant, notices, external, statsTimer, desktop;
 const announce = (title, body) => assistant?.notice(title, body);
 let settings,
   system,
@@ -73,6 +73,7 @@ function connect() {
         JSON.stringify(latest.sources) !== JSON.stringify(next.sources) ||
         latest.app !== next.app;
       latest = update ? { ...next, art: latest.art || "" } : next;
+      desktop?.update(latest);
       settings.media(next);
       const now = performance.now();
       if (!shouldSend(next, now, now < fastUntil)) return;
@@ -85,6 +86,7 @@ function connect() {
   bridge.on("error", (err) => console.warn(err.message));
   bridge.on("close", () => {
     latest = { connected: false };
+    desktop?.update(latest);
     settings?.media(latest);
     emit("state", latest);
     dock?.update(latest);
@@ -192,6 +194,7 @@ function applySettings(config, old) {
   emit("options", settings.payload);
   system?.configure(config);
   notices?.configure(config);
+  desktop?.configure(config, settings.payload.wall);
 }
 function command(cmd) {
   if (cmd === "open" || cmd === "settings") {
@@ -230,6 +233,16 @@ function start() {
     change: applySettings,
     command,
   });
+  desktop = require("./desktop/widgets")({
+    dir: app.getPath("userData"),
+    settings: () => settings.editDesktop(),
+    command: (cmd) => {
+      if (cmd === "widget-lock") settings.lockDesktop();
+      else command(cmd);
+    },
+  });
+  desktop.configure(settings.config, settings.payload.wall);
+  desktop.update(latest);
   if (
     (settings.config.panel && !process.argv.includes("--background")) ||
     process.argv.includes("--settings")
@@ -464,6 +477,7 @@ else {
     clearTimeout(hoverTimer);
     clearInterval(statsTimer);
     notices?.close();
+    desktop?.close();
     assistant?.dispose();
     settings?.close();
     dock?.close();
