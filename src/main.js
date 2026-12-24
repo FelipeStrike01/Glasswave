@@ -451,10 +451,15 @@ ipcMain.on("command", (e, cmd) => {
 });
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
-  app.whenReady().then(start);
+  let stopDesktopGuard;
+  app.whenReady().then(() => {
+    stopDesktopGuard = require("./windows/desktop-guard")();
+    start();
+  });
   app.on("second-instance", () => settings?.show());
   app.on("before-quit", () => {
     quitting = true;
+    stopDesktopGuard?.();
     clearTimeout(retry);
     clearTimeout(hoverTimer);
     clearInterval(statsTimer);
