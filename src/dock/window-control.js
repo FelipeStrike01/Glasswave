@@ -16,17 +16,34 @@ const style = user.func("int32_t GetWindowLongW(uintptr_t,int)");
 const post = user.func("int PostMessageW(uintptr_t,uint,uintptr_t,intptr_t)");
 let serial = 0;
 const lifted = new Map();
-function lift(w) {
-  const previous = lifted.get(w.id);
-  if (previous) clearTimeout(previous);
-  // Preserve windows that were already pinned above other windows.
-  if (!previous && (style(w.id, -20) & 0x8)) return;
-  if (!previous && !raise(w.id, -1, 0, 0, 0, 0, 0x4013)) return;
-  lifted.set(w.id, setTimeout(() => {
-    lifted.delete(w.id);
-    if (valid(w)) raise(w.id, -2, 0, 0, 0, 0, 0x4013);
-  }, 180));
+let watcher;
+function release(id) {
+  const entry = lifted.get(id);
+  if (!entry) return;
+  lifted.delete(id);
+  if (valid(entry.window)) raise(id, -2, 0, 0, 0, 0, 0x4013);
+  if (!lifted.size && watcher) { clearInterval(watcher); watcher = null; }
 }
+function lift(w) {
+  // Keep the selected window above pinned windows until focus changes.
+  // Windows that were already topmost must retain their original state.
+  const previous = lifted.get(w.id);
+  const alreadyPinned = !previous && !!(style(w.id, -20) & 0x8);
+  if (!raise(w.id, -1, 0, 0, 0, 0, 0x4013) || alreadyPinned) return;
+  lifted.set(w.id, { window: w, since: Date.now(), focused: previous?.focused || false });
+  if (!watcher) {
+    watcher = setInterval(() => {
+      const top = Number(foreground()), now = Date.now();
+      for (const [id, entry] of lifted) {
+        if (!valid(entry.window) || minimized(id)) { release(id); continue; }
+        if (top === id) { entry.focused = true; continue; }
+        if (now - entry.since > (entry.focused ? 250 : 1200)) release(id);
+      }
+    }, 100);
+    watcher.unref();
+  }
+}
+process.once("exit", () => { for (const id of [...lifted.keys()]) release(id); });
 function valid(w) {
   const pid = [0];
   return !!w && !!owner(w.id, pid) && pid[0] === w.pid;
@@ -47,7 +64,7 @@ function focus(w) {
       return;
     }
     if (retry && top && top !== before && top !== w.id) return;
-    // Briefly raise the window, then restore its original topmost state.
+    // Restore the original stacking state when this window loses focus.
     lift(w);
     if (!activate(w.id) || Number(foreground()) !== w.id) {
       const thread = owner(top, null),

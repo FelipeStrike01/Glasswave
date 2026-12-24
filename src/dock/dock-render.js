@@ -286,7 +286,10 @@ function render(items, metrics) {
         window.dock.peek(i, r.left + r.width / 2);
       };
       el.onpointerleave = () => window.dock.peek(-1);
-      el.onclick = () => window.dock.action(i);
+      el.onpointerdown = (e) => {
+        if (e.button === 0) window.dock.action(i);
+      };
+      el.onclick = (e) => { if (e.detail === 0) window.dock.action(i); };
       el.oncontextmenu = (e) => {
         e.preventDefault();
         e.stopPropagation();

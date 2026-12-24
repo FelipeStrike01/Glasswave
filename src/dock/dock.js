@@ -139,8 +139,17 @@ module.exports = function createDock(
       hover = inside;
       win.setIgnoreMouseEvents(!inside, { forward: true });
       if (!inside) send("rest");
-      else send("enter", { x, y });
+      else {
+        raiseDock();
+        send("enter", { x, y });
+      }
     }
+  }
+  function raiseDock() {
+    if (!win || win.isDestroyed() || !win.isVisible()) return;
+    if (blur?.plane && !blur.plane.isDestroyed() && blur.plane.isVisible()) blur.plane.moveTop();
+    win.setAlwaysOnTop(true, "screen-saver");
+    win.moveTop();
   }
   function send(key, data) {
     if (win && !win.isDestroyed() && !win.webContents.isLoading())
@@ -678,6 +687,10 @@ module.exports = function createDock(
     if (row.windows.length) {
       const target = row.windows.find((w) => ctl.active(w)) || row.windows[0];
       select(target, ctl.active(target));
+      if (hover) {
+        raiseDock();
+        setTimeout(() => { if (hover) raiseDock(); }, 150);
+      }
     }
     else if (row.link) {
       const pending = (pendingLaunch = {
