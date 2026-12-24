@@ -675,13 +675,14 @@ module.exports = function createDock(
     i--;
     const row = items[i];
     if (!row) return;
-    if (row.windows.length > 1) menu(i);
-    else if (row.windows.length)
-      select(row.windows[0], ctl.active(row.windows[0]));
+    if (row.windows.length) {
+      const target = row.windows.find((w) => ctl.active(w)) || row.windows[0];
+      select(target, ctl.active(target));
+    }
     else if (row.link) {
       const pending = (pendingLaunch = {
         key: row.key,
-        until: Date.now() + 3500,
+        until: Date.now() + 15000,
       });
       shell.openPath(row.link).then((error) => {
         if (error && pendingLaunch === pending) pendingLaunch = null;

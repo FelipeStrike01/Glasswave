@@ -92,7 +92,10 @@ module.exports = function previews(select, requestClose) {
       index: group.indexOf(target),
       total: group.length,
     });
+    // Keep the hover preview above other topmost windows without taking focus.
+    win.setAlwaysOnTop(true, "pop-up-menu");
     win.showInactive();
+    win.moveTop();
   }
   function open(windows, pos) {
     clearTimeout(timer);
