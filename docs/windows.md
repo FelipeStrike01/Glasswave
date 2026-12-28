@@ -21,14 +21,14 @@ Quando houver uma versão nova, clique em **Baixar atualização**. Depois da co
 
 ## Temas do Dock
 
-Escolha **Dark**, **White** ou **Originais** em **Preferências → Ícones**. A galeria tem busca e nove páginas com 25 apps cada. O tema vale para o Dock e o Iniciar. Aplicativos sem correspondência usam o ícone do Windows quando disponível.
+Escolha **Dark**, **White** ou **Originais** em **Preferências → Ícones**. A galeria tem busca e páginas de até 25 aplicativos. O tema vale para o Dock e o Iniciar. Aplicativos sem correspondência usam o ícone do Windows quando disponível.
 
 <p align="center">
 <img src="icons/dark-1.png" width="49%" alt="Ícones Dark">
 <img src="icons/white-1.png" width="49%" alt="Ícones White">
 </p>
 
-[Ver as 18 páginas](icons/README.md) · [Baixar os 450 SVG](https://github.com/FelipeStrike01/Glasswave/releases/download/v1.2.0/Glasswave-Icons-1.2.0.zip)
+[Ver as capturas antigas e os SVG atuais](icons/README.md) · [Ícones Dark](../src/icons/dark) · [Ícones White](../src/icons/white)
 
 Em **Aparência → Cor do vidro**, escolha **Papel de parede**. Com a integração do Wallpaper Engine ligada, a cor vem da prévia do projeto selecionado no monitor principal. A verificação ocorre a cada 15 segundos. A paleta acompanha a troca de cena, sem amostrar cada quadro da animação. Se a cena estiver indisponível ou sem prévia, o Glasswave tenta usar o fundo do Windows.
 

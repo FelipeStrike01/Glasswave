@@ -15,10 +15,12 @@ function applyFonts(fonts = {}) {
 function render() {
   if (!data.kind) return;
   const now = new Date(), kind = data.kind;
-  const key = kind === "Analog" || kind === "Mond" || kind === "Glass" ? now.getTime() >> 10 : JSON.stringify([kind, now.toDateString(), data.track, data.metrics, data.weather]);
+  const key = kind === "Analog" ? Math.floor(now.getTime() / 1000)
+    : kind === "Mond" || kind === "Glass" ? Math.floor(now.getTime() / 60000)
+    : JSON.stringify([kind, now.toDateString(), data.track, data.metrics, data.weather, data.bin, data.apps]);
   if (key === last) return;
   last = key;
-  root.replaceChildren(); root.className = kind === "Mond" ? "mond" : kind === "Glass" ? "glass" : kind === "Music" ? "mond-music" : kind === "Weather" ? "mond-weather" : kind === "Recycle" ? "mond-recycle" : "";
+  root.replaceChildren(); root.className = kind === "Apps" ? "apps" : kind === "Mond" ? "mond" : kind === "Glass" ? "glass" : kind === "Music" ? "mond-music" : kind === "Weather" ? "mond-weather" : kind === "Recycle" ? "mond-recycle" : "";
   if (kind === "Mond") {
     root.append(
       el("div", "day", fmt(now, { weekday: "long" })),
@@ -71,6 +73,17 @@ function render() {
     root.append(el("div", "weather-city", w.city || "Clima"), el("div", "weather-temp", w.temp != null ? w.temp + " °C" : "Sem dados"), el("div", "weather-wind", w.wind != null ? "Vento " + Math.round(w.wind) + " km/h" : ""));
   } else if (kind === "Recycle") {
     root.append(el("div", "bin-name", "Lixeira"), el("div", "bin-info", `${data.bin?.count || 0} arquivos`), el("div", "bin-info", `${((data.bin?.size || 0) / 1048576).toFixed(1)} MB`));
+  } else if (kind === "Apps") {
+    const apps = Array.isArray(data.apps) ? data.apps.slice(0, 6) : [];
+    for (const app of apps) {
+      if (!app || typeof app.id !== "string") continue;
+      const button = el("button", "desktop-app", ""); button.type = "button"; button.title = app.name;
+      const image = el("img", "desktop-app-icon"); image.alt = ""; image.src = typeof app.icon === "string" ? app.icon : "";
+      image.onerror = () => { image.onerror = null; image.src = data.fallbackIcon || ""; };
+      button.append(image, el("span", "desktop-app-name", app.name));
+      button.addEventListener("click", () => window.desktop.send("launch-app", app.id)); root.append(button);
+    }
+    if (!apps.length) root.append(el("div", "desktop-app-empty", "Configure atalhos em Preferências → Widgets"));
   }
 }
 window.desktop.listen((next) => {

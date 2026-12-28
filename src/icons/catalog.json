@@ -2216,5 +2216,123 @@
       "retroarch"
     ],
     "aliases": []
+  },
+  {
+    "id": "arc",
+    "name": "Arc",
+    "category": "Licenciados adicionais",
+    "exe": [
+      "arc"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "operagx",
+    "name": "Opera GX",
+    "category": "Licenciados adicionais",
+    "exe": [
+      "operagx"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "bitcomet",
+    "name": "BitComet",
+    "category": "Licenciados adicionais",
+    "exe": [
+      "bitcomet"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "synology",
+    "name": "Synology",
+    "category": "Licenciados adicionais",
+    "exe": [
+      "synology"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "raspberrypi",
+    "name": "Raspberry Pi",
+    "category": "Licenciados adicionais",
+    "exe": [
+      "raspberrypi"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "archlinux",
+    "name": "Arch Linux",
+    "category": "Licenciados adicionais",
+    "exe": [
+      "archlinux"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "archicad",
+    "name": "Archicad",
+    "category": "Licenciados adicionais",
+    "exe": [
+      "archicad"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "autocad",
+    "name": "AutoCAD",
+    "category": "Licenciados adicionais",
+    "exe": [
+      "autocad"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "postgresql",
+    "name": "PostgreSQL",
+    "category": "Licenciados adicionais",
+    "exe": [
+      "postgres",
+      "psql"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "sqlite",
+    "name": "SQLite",
+    "category": "Licenciados adicionais",
+    "exe": [
+      "sqlite"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "mariadb",
+    "name": "MariaDB",
+    "category": "Licenciados adicionais",
+    "exe": [
+      "mariadb"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "redis",
+    "name": "Redis",
+    "category": "Licenciados adicionais",
+    "exe": [
+      "redis"
+    ],
+    "aliases": []
+  },
+  {
+    "id": "githubcopilot",
+    "name": "GitHub Copilot",
+    "category": "Licenciados adicionais",
+    "exe": [
+      "githubcopilot"
+    ],
+    "aliases": []
   }
 ]

@@ -6,7 +6,7 @@
   Um Dock para Windows, com a música na borda da tela.
 </p>
 <p align="center">
-  <a href="https://github.com/FelipeStrike01/Glasswave/releases/download/v1.4.0/Glasswave-Setup-1.4.0-x64.exe"><b>Baixar para Windows x64 · 1.4.0</b></a>
+  <a href="https://github.com/FelipeStrike01/Glasswave/releases/download/v1.6.0/Glasswave-Setup-1.6.0-x64.exe"><b>Baixar para Windows x64 · 1.6.0</b></a>
   &nbsp; · &nbsp; <a href="https://github.com/FelipeStrike01/Glasswave/releases">Todas as versões</a>
   &nbsp; · &nbsp; <a href="docs/windows.md">Guia</a>
   &nbsp; · &nbsp; <a href="#comunidade">Comunidade</a>
@@ -39,7 +39,7 @@ Execute o instalador e abra o Glasswave pelo Iniciar. Use **Ctrl + Alt + Shift +
 
 O projeto tem como alvo Windows 10 e 11 x64. O Windows 11 ainda precisa de validação. Os instaladores disponíveis no GitHub não têm assinatura digital. Confira os arquivos na [página de versões](https://github.com/FelipeStrike01/Glasswave/releases).
 
-[Atalhos e recuperação da barra](docs/windows.md) · [225 ícones em duas versões](docs/icons/README.md) · [Voz e assistente](docs/assistente.md)
+[Atalhos e recuperação da barra](docs/windows.md) · [Ícones personalizados em dois temas](docs/icons/README.md) · [Voz e assistente](docs/assistente.md)
 
 ## Spotify e Discord
 
@@ -85,6 +85,10 @@ npm start
 - `npm run portable` gera a pasta `dist/win-unpacked`.
 - `npm run build` gera o instalador NSIS, o mapa de blocos e o manifesto em `dist/`.
 - [Código do kit](src/integrations) · [Identidade visual](src/brand) · [Validação antes de distribuir](TESTING.md)
+
+## Novidades da versão 1.6.0
+
+Redesenho monocromático das Preferências, transições mais contínuas no Dock e no Iniciar, recuperação aprimorada dos overlays, widget de atalhos no desktop e biblioteca ampliada para 238 aplicativos. Consulte o [histórico completo](CHANGELOG.md) e as [limitações de validação](TESTING.md).
 
 ## Licença
 

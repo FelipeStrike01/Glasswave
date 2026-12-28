@@ -498,6 +498,7 @@ groups.push(["Área de trabalho", [
   ["desktopRecycle", "Lixeira Mond", "Quantidade e tamanho dos itens na Lixeira.", false],
   ["desktopSystem", "Sistema", "Memória e tempo ligado.", false],
   ["desktopWeather", "Clima", "Consulta o Open-Meteo para a cidade escolhida.", false],
+  ["desktopApps", "Atalhos de aplicativos", "Exibe na área de trabalho os atalhos configurados em Widgets.", false],
   ["desktopCity", "Cidade", "Cidade usada para consultar o clima.", "São Paulo", "text"],
   ["desktopColor", "Cor dos widgets", "Cor do texto e dos detalhes.", "auto", {auto: "Automática", white: "Branco", dark: "Escuro", accent: "Cor do Glasswave"}],
   ["desktopLocale", "Idioma dos widgets", "Idioma dos dias e das datas.", "pt-BR", {"pt-BR": "Português", "en-US": "English"}],

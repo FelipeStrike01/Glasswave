@@ -48,6 +48,7 @@ async function page(folder, name, preload = "preload") {
     },
     send: (...a) => win.webContents.send(...a),
     js: (s) => win.webContents.executeJavaScript(s),
+    resize: (width, height) => win.setContentSize(width, height),
   };
 }
 app
@@ -78,7 +79,18 @@ app
           (!i || x >= boxes[i - 1][1]),
       ),
     );
-    console.log("Pílula: 6 atalhos alinhados e travessão recolhido");
+    pill.resize(650, 500);
+    await wait(150);
+    const scaled = await pill.js(`(() => {
+      const card = document.getElementById('card');
+      const rect = card.getBoundingClientRect();
+      return { left: rect.left, width: rect.width, origin: getComputedStyle(card).transformOrigin };
+    })()`);
+    assert(Math.abs(scaled.left) < 1, 'A Ilha escalada deve manter a origem horizontal');
+    assert(Math.abs(scaled.width - 420 * 500 / 592) < 2, 'A Ilha deve caber na altura disponível');
+    pill.resize(960, 720);
+    await wait(100);
+    console.log("Pílula: 6 atalhos alinhados, escala e travessão recolhido");
     const a = await page("assistant", "assistant");
     a.send("view", { phase: "open", motion: true, provider: "local" });
     await wait(60);
@@ -177,6 +189,42 @@ app
       await wait(120);
       assert.equal(await panel.js("document.activeElement.id"), "query");
     }
+    panel.send("panel-data", "apps", [
+      { id: 0, name: "Calculadora", uid: "Microsoft.WindowsCalculator" },
+      { id: 1, name: "Editor", uid: "example.editor" },
+    ]);
+    await wait(100);
+    await panel.js(`(() => {
+      const input = document.getElementById('query');
+      input.value = 'calculadora';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    })()`);
+    assert.match(await panel.js('document.getElementById("searchStatus").textContent'), /Calculadora, Microsoft\.WindowsCalculator/);
+    assert.equal(await panel.js('document.querySelectorAll("#apps button").length'), 1);
+    console.log("Pesquisa: filtro e anúncio de seleção");
+    panel.send("panel-data", "dismiss", 42);
+    await wait(80);
+    assert.equal(await panel.js('document.querySelector("main").inert'), true);
+    panel.send("panel-data", "open", { mode: "search", generation: 43, prefs: config, shortcuts: [], minimized: [] });
+    await wait(80);
+    assert.equal(await panel.js('document.querySelector("main").inert'), false);
+    console.log("Painel: reversão de fechamento");
+    const desktop = await page("desktop", "widget");
+    desktop.send("widget:data", {
+      kind: "Apps", color: "white", accent: "#ffffff", locked: false,
+      locale: "pt-BR", font: "normal", scale: 1,
+      apps: Array.from({ length: 6 }, (_, i) => ({ id: `app${i}`, name: `Aplicativo ${i + 1}`, icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=" })),
+    });
+    desktop.resize(520, 118);
+    await wait(150);
+    const shortcuts = await desktop.js(`(() => {
+      const buttons = [...document.querySelectorAll('.desktop-app')];
+      return buttons.map(b => { const r = b.getBoundingClientRect(); return { top: r.top, bottom: r.bottom }; });
+    })()`);
+    assert.equal(shortcuts.length, 6);
+    assert(shortcuts.every(r => r.top >= 0 && r.bottom <= 118));
+    console.log("Widgets: seis atalhos na área disponível");
     if (process.platform === "win32") {
       const ctl = require("../src/dock/window-control");
       const source = new BrowserWindow({

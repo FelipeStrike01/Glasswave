@@ -16,7 +16,7 @@ Execute `npm ci`, `npm test` e `npm run build` em uma cópia limpa. Faça a veri
 
 ## Atualizações, temas e paleta
 
-- [ ] Conferir os 25 ícones em cada uma das nove páginas de cada tema, incluindo a busca e os botões de navegação. Alternar para Originais.
+- [ ] Conferir todos os ícones em cada página de cada tema, incluindo a busca e os botões de navegação. Alternar para Originais.
 - [ ] Ativar e desativar Wallpaper Engine em Aparência e confirmar a fonte da paleta com uma cena ativa e com o app fechado.
 - [ ] Conferir se o instalador corresponde ao tamanho e ao SHA-512 do arquivo `latest.yml`.
 - [ ] Conferir o estado da versão atual, uma versão anterior e a recuperação após uma consulta offline. O instalador só pode abrir após a confirmação.

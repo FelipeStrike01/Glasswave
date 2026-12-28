@@ -40,8 +40,21 @@
       height: 26px;
       cursor: pointer;
     }
+    button {
+      transition: background-color 120ms ease, outline-color 120ms ease;
+    }
+    button[hidden] {
+      display: none;
+    }
     button:hover {
       background: #fff2;
+    }
+    button:focus-visible {
+      outline: 2px solid #bceae2;
+      outline-offset: -2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      button { transition: none; }
     }
     #close:hover {
       background: #be394a;

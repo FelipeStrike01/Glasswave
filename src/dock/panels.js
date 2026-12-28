@@ -35,6 +35,7 @@ module.exports = function panels({
   nativeTray,
   attach,
   widgets,
+  widgetsChanged = () => {},
 }) {
   let win,
     blur,
@@ -152,13 +153,16 @@ module.exports = function panels({
     launch(item);
   }
   let exiting = false,
-    expiry;
+    expiry,
+    generation = 0;
   function dismiss() {
     if (!mode || !ready || prefs.motion) return close();
     exiting = true;
-    send("dismiss");
+    if (seam) attach(0);
+    send("dismiss", ++generation);
     clearTimeout(expiry);
-    expiry = setTimeout(close, 380);
+    // The renderer reports completion; this only recovers an unresponsive renderer.
+    expiry = setTimeout(close, 1800);
   }
   function close() {
     clearTimeout(expiry);
@@ -191,10 +195,11 @@ module.exports = function panels({
     const stamp = JSON.stringify(b);
     if (stamp === screenKey) return;
     screenKey = stamp;
+    if (floating && seam) { attach(0); send("seam", null); }
     seam = null;
     if (!floating) {
       seam = [b.width, b.height, position.layout.bar];
-      attach({ width: b.width, height: b.height });
+      if (!exiting) attach({ width: b.width, height: b.height, x: b.x - position.bounds.x });
       send("seam", seam);
     }
 
@@ -212,6 +217,7 @@ module.exports = function panels({
   }
   function list() {
     if (mode !== "start" && mode !== "search") return;
+    if (!indexed && indexer) return;
     send(
       "apps",
       apps.map((a, id) => ({
@@ -248,6 +254,8 @@ module.exports = function panels({
         indexer = null;
         for (const done of waiters) done();
         syncWidgets();
+        widgetsChanged();
+        if (!indexed) list();
       }
     });
   }
@@ -276,6 +284,8 @@ module.exports = function panels({
     place();
     send("open", {
       mode,
+      fresh: !win.isVisible(),
+      generation: ++generation,
       seam,
       prefs: {
         motion: prefs.motion,
@@ -291,8 +301,8 @@ module.exports = function panels({
       minimized,
     });
     if (mode === "start" || mode === "search") {
-      list();
       index();
+      list();
     } else if (mode === "mixer") {
       focusAudio = "";
       mixer.start();
@@ -312,10 +322,13 @@ module.exports = function panels({
     if (mode === next && exiting) {
       clearTimeout(expiry);
       exiting = false;
+      if (seam) attach({ width: seam[0], height: seam[1], x: win.getBounds().x - position.bounds.x });
       present();
       return;
     }
     clearTimeout(expiry);
+    if (exiting && seam && mode && mode !== "search" && next !== "search")
+      attach({ width: seam[0], height: seam[1], x: win.getBounds().x - position.bounds.x });
     exiting = false;
     if (mode && mode !== "search" && next !== "search") {
       mixer.stop();
@@ -400,7 +413,7 @@ module.exports = function panels({
     if (!mode || e.sender !== win?.webContents) return;
     if (op === "volume" && mode === "mixer") return mixer.set(id, value);
     if (op === "closed") {
-      if (exiting) close();
+      if (exiting && id === generation) close();
       return;
     }
     if (op === "progress" && seam && Number.isFinite(id)) {

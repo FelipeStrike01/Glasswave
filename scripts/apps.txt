@@ -232,3 +232,17 @@ gitea|Gitea|gitea
 ubuntu|Ubuntu|ubuntu
 itchdotio|itch.io|itch
 retroarch|RetroArch|retroarch
+# Licenciados adicionais
+arc|Arc|arc
+operagx|Opera GX|operagx
+bitcomet|BitComet|bitcomet
+synology|Synology|synology
+raspberrypi|Raspberry Pi|raspberrypi
+archlinux|Arch Linux|archlinux
+archicad|Archicad|archicad
+autocad|AutoCAD|autocad
+postgresql|PostgreSQL|postgres,psql
+sqlite|SQLite|sqlite
+mariadb|MariaDB|mariadb
+redis|Redis|redis
+githubcopilot|GitHub Copilot|githubcopilot

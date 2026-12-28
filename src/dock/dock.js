@@ -38,10 +38,12 @@ module.exports = function createDock(
   prefs,
   widgets = () => {},
   settingsWindow = () => null,
+  widgetsChanged = () => {},
 ) {
   const panels = require("./panels")({
     nativeTray: tray,
     widgets,
+    widgetsChanged,
     attach: (value) => send("attached", value),
     settings: () => control("settings"),
     restore(id) {

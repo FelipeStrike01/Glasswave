@@ -3,6 +3,7 @@ const main = document.querySelector("main"),
   api = window.panels;
 let all = false,
   apps = [],
+  appsLoaded = false,
   shortcuts = [],
   lens,
   prefs = {},
@@ -13,8 +14,10 @@ let seam = null,
   mode = "",
   selection = 0,
   focusAudio = "";
-const spring = new Spring(0, 0.29);
-function enter(target = 1) {
+const spring = new Spring(0, Spring.response.panel);
+let transitionGeneration = 0;
+function enter(target = 1, generation = transitionGeneration) {
+  transitionGeneration = generation;
   cancelAnimationFrame(frame);
   let last = performance.now();
   spring.target = target;
@@ -39,7 +42,7 @@ function enter(target = 1) {
     main.style.setProperty("--rise", (1 - v) * 26 + "px");
     if (seam) api.action("progress", v);
     if (spring.moving) frame = requestAnimationFrame(draw);
-    else if (!target) api.action("closed");
+    else if (!target) api.action("closed", generation);
   }
   draw(last);
 }
@@ -166,8 +169,12 @@ function search() {
       : "No Dock";
   $("all").hidden = !!query || !shortcuts.length;
   $("all").textContent = browse ? "‹ Voltar" : "Todos os apps ›";
+  const terms = query.split(/\s+/).filter(Boolean);
   const matches = apps
-    .filter((a) => clean(a.name + " " + (a.uid || "")).includes(query))
+    .filter((a) => {
+      const haystack = clean(a.name + " " + (a.uid || ""));
+      return terms.every((term) => haystack.includes(term));
+    })
     .sort(
       (a, b) =>
         Number(clean(b.name).startsWith(query)) -
@@ -178,8 +185,10 @@ function search() {
     "apps",
     browse ? matches : shortcuts,
     browse ? "launch" : "shortcut",
-    apps.length
-      ? "Nenhum aplicativo encontrado."
+    appsLoaded
+      ? query
+        ? "Nenhum aplicativo encontrado. Tente outra busca."
+        : "Nenhum aplicativo disponível."
       : "Lendo os aplicativos do Windows…",
   );
   if (!browse && apps.length) {
@@ -234,19 +243,27 @@ function search() {
   $("apps").scrollTop = 0;
   selection = 0;
   highlight();
-  if (mode === "search")
-    $("subtitle").textContent =
-      matches.length + " aplicativo" + (matches.length === 1 ? "" : "s");
+  const count = matches.length + " aplicativo" + (matches.length === 1 ? "" : "s");
+  if (mode === "search") $("subtitle").textContent = appsLoaded ? count : "Buscando aplicativos…";
+  $("searchStatus").textContent = browse
+    ? appsLoaded ? count + " encontrado" + (matches.length === 1 ? "" : "s") : "Lendo os aplicativos do Windows."
+    : "Aplicativos no Dock.";
 }
 $("query").oninput = search;
-function highlight() {
+function highlight(announce = false) {
   const results = $("apps").querySelectorAll("button");
   for (let i = 0; i < results.length; i++)
     results[i].classList.toggle(
       "chosen",
-      i === selection && (mode === "search" || !!$("query").value),
+      i === selection,
     );
-  results[selection]?.scrollIntoView({ block: "nearest" });
+  if (announce && results[selection]) {
+    results[selection].scrollIntoView({ block: "nearest" });
+    const item = results[selection];
+    const parts = [...item.querySelectorAll("strong, small")].map((node) => node.textContent.trim());
+    $("searchStatus").textContent = (parts.length ? parts.join(", ") : item.textContent.trim()) +
+      ", " + (selection + 1) + " de " + results.length;
+  }
 }
 $("query").onkeydown = (e) => {
   const results = $("apps").querySelectorAll("button");
@@ -260,7 +277,7 @@ $("query").onkeydown = (e) => {
     selection =
       (selection + (e.key === "ArrowDown" ? 1 : -1) + results.length) %
       results.length;
-    highlight();
+    highlight(true);
   }
 };
 $("all").onclick = () => {
@@ -282,6 +299,12 @@ function windows(items) {
 }
 api.listen((kind, data) => {
   if (kind === "open") {
+    if (data.fresh) {
+      cancelAnimationFrame(frame);
+      spring.value = 0;
+      spring.velocity = 0;
+    }
+    main.inert = false;
     const switchPage = mode && mode !== data.mode && spring.value > 0;
     mode = data.mode;
     $("mixTab").setAttribute("aria-expanded", String(mode === "mixer"));
@@ -289,18 +312,6 @@ api.listen((kind, data) => {
     seam = data.seam || null;
     main.dataset.mode = mode;
     main.classList.toggle("joined", !!seam);
-    if (
-      switchPage &&
-      !data.prefs.motion &&
-      !matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      $(mode === "search" ? "start" : mode).animate(
-        [
-          { opacity: 0.1, translate: "0 6px" },
-          { opacity: 1, translate: "none" },
-        ],
-        { duration: 180, easing: "ease-out" },
-      );
     const start = mode === "start" || mode === "search";
     prefs = data.prefs;
     shortcuts = data.shortcuts;
@@ -317,6 +328,14 @@ api.listen((kind, data) => {
     main.style.setProperty("--curve", prefs.radius + "px");
     $("start").hidden = !start;
     $("tray").hidden = mode !== "tray";
+    if (switchPage && !prefs.motion && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const page = $(start ? "start" : mode);
+      page.getAnimations().forEach((animation) => animation.cancel());
+      page.animate(
+        [{ opacity: 0, translate: "0 6px" }, { opacity: 1, translate: "none" }],
+        { duration: 180, easing: "ease-out" },
+      );
+    }
     all = false;
     $("query").value = "";
     if (start) {
@@ -331,20 +350,26 @@ api.listen((kind, data) => {
       $("tray").querySelector(".scroll").scrollTop = 0;
     }
     glass();
-    enter();
+    enter(1, data.generation);
   } else if (kind === "focus-query" && (mode === "start" || mode === "search"))
     $("query").focus({ preventScroll: true });
-  else if (kind === "dismiss") enter(0);
+  else if (kind === "dismiss") {
+    main.inert = true;
+    enter(0, data);
+  }
   else if (kind === "audio" && mode === "mixer") audio(data);
   else if (kind === "seam" && mode !== "search") {
     seam = data;
+    main.classList.toggle("joined", !!seam);
     paint();
+    enter(spring.target);
   } else if (kind === "album") {
     prefs.art = data;
     glass();
   } else if (kind === "apps") {
     apps = data;
-    search();
+    appsLoaded = true;
+    if (mode === "start" || mode === "search") search();
   } else if (kind === "icon") {
     if (!apps[data.id]) return;
     apps[data.id].icon = data.icon;

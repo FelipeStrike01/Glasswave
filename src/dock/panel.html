@@ -56,13 +56,16 @@
             type="search"
             placeholder="Buscar aplicativos"
             aria-label="Buscar aplicativos"
+            aria-controls="apps"
+            aria-describedby="searchStatus"
             autocomplete="off"
         /></label>
         <div class="heading">
           <h2 id="subtitle">No Dock</h2>
           <button id="all">Todos os apps ›</button>
         </div>
-        <div id="apps" class="grid scroll"></div>
+        <p id="searchStatus" class="sr-only" role="status" aria-live="polite"></p>
+        <div id="apps" class="grid scroll" aria-label="Aplicativos"></div>
         <div id="searchKeys">
           <span>↑ ↓ &nbsp; Navegar</span><span>Enter &nbsp; Abrir</span
           ><span>Esc &nbsp; Fechar</span>

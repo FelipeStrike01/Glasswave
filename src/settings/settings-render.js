@@ -25,6 +25,7 @@ const presets = [
 let data,
   section = 0,
   timer,
+  selectedNav = 0,
   apps = [],
   page = 0;
 const theme = () => (data.config.iconTheme === "white" ? "white" : "dark");
@@ -41,7 +42,9 @@ function gallery() {
   $("previous").disabled = page === 0;
   $("next").disabled = page >= count - 1;
   $("tiles").replaceChildren(
-    ...rows.map((a) => {
+    ...(galleryState === "error"
+      ? [Object.assign(document.createElement("p"), { textContent: "Não foi possível carregar os ícones. Tente novamente." })]
+      : rows.map((a) => {
       const item = document.createElement("div"),
         img = new Image(),
         label = document.createElement("span");
@@ -51,7 +54,7 @@ function gallery() {
       item.title = a.name;
       item.append(img, label);
       return item;
-    }),
+    })),
   );
   $("hint").textContent =
     data.config.iconTheme === "native"
@@ -70,14 +73,19 @@ $("next").onclick = () => {
   page++;
   gallery();
 };
-let galleryReady = false;
-function loadGallery() {
-  if (galleryReady) return;
-  galleryReady = true;
-  api.call("catalog").then((v) => {
-    apps = v;
-    if (data && section === 5) gallery();
-  });
+let galleryState = "idle";
+async function loadGallery() {
+  if (galleryState === "loading" || galleryState === "ready") return;
+  galleryState = "loading";
+  if (data && section === 5) gallery();
+  try {
+    const result = await api.call("catalog");
+    apps = Array.isArray(result) ? result : [];
+    galleryState = "ready";
+  } catch {
+    galleryState = "error";
+  }
+  if (data && section === 5) gallery();
 }
 function updatePanel() {
   const u = data.update || { phase: "dev" };
@@ -157,12 +165,11 @@ function preview() {
   el.style.backgroundColor =
     (c.palette === "manual" ? c.accent : "#161821") +
     Math.round(c.density * (c.palette === "wall" ? 1.2 : 2.55)).toString(16);
-  document.querySelectorAll("#styles button").forEach((b, i) =>
-    b.classList.toggle(
-      "active",
-      Object.keys(presets[i]).every((k) => c[k] === presets[i][k]),
-    ),
-  );
+  document.querySelectorAll("#styles button").forEach((b, i) => {
+    const active = Object.keys(presets[i]).every((k) => c[k] === presets[i][k]);
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-pressed", String(active));
+  });
 }
 async function execute(op, v, redraw = true) {
   try {
@@ -410,6 +417,8 @@ const simplify = (s) =>
 function draw() {
   const search = simplify($("query").value.trim());
   q("h1").textContent = search ? "Resultados" : data.groups[section][0];
+  const preserveNavFocus = document.activeElement?.dataset?.section != null;
+  if (!preserveNavFocus) selectedNav = section;
   studio(section, search, data.config);
   q("nav").replaceChildren();
   $("content").replaceChildren();
@@ -419,13 +428,17 @@ function draw() {
     b.innerHTML = "<i>" + icon(i) + "</i>" + name;
     b.dataset.section = i;
     b.classList.toggle("active", !search && section === i);
+    if (!search && section === i) b.setAttribute("aria-current", "page");
     b.onclick = () => {
       section = i;
+      selectedNav = i;
       $("query").value = "";
       draw();
+      q('nav [data-section="' + i + '"]')?.focus({ preventScroll: true });
       q("main").scrollTop = 0;
     };
     q("nav").append(b);
+    if (i === selectedNav) b.dataset.focusTarget = "true";
     const list = search
       ? rows.filter((r) => simplify(r[1] + r[2]).includes(search))
       : section === i

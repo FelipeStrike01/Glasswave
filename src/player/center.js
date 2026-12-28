@@ -300,13 +300,14 @@ function createCenter() {
       row.onclick = () => {
         if (innerWidth < 745) expand(false);
         btn.focus();
-        btn.parentElement.animate(
-          [
-            { outline: "2px solid white" },
-            { outline: "2px solid transparent" },
-          ],
-          { duration: 680 },
-        );
+        if (!prefs.motion && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+          btn.parentElement.animate(
+            [
+              { outline: "2px solid white" },
+              { outline: "2px solid transparent" },
+            ],
+            { duration: 680 },
+          );
       };
     } else {
       label(btn, name);

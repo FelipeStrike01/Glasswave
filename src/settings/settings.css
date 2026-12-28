@@ -3,7 +3,7 @@
 }
 body {
   color-scheme: dark;
-  --accent: #9bdec8;
+  --accent: #e2e5e4;
   display: grid;
   grid-template-columns: 218px 1fr;
   background: #191c1d;
@@ -71,7 +71,7 @@ header {
   gap: 10px;
 }
 header svg {
-  background: linear-gradient(145deg, #34d2ec, #564ad4);
+  background: #343939;
   width: 33px;
   height: 33px;
   border-radius: 10px;
@@ -110,8 +110,8 @@ footer button {
   font-weight: 500;
 }
 nav button.active {
-  background: #88b5ff21;
-  color: #c4dfff;
+  background: #ffffff0e;
+  color: #f5f6f6;
 }
 nav button.active svg {
   color: var(--accent);
@@ -149,7 +149,7 @@ h1 {
 }
 #saved {
   font-size: 12px;
-  color: #9bdec8;
+  color: #d4d9d8;
 }
 #preview {
   position: relative;
@@ -180,7 +180,7 @@ h1 {
     inset 0 0 0 1px #ffffff3d,
     0 8px 20px #0004;
   backdrop-filter: blur(24px);
-  transition: 0.22s;
+  transition: transform 180ms ease, background-color 180ms ease, border-radius 180ms ease;
   padding: 0 12px;
   justify-content: center;
 }
@@ -193,7 +193,7 @@ h1 {
   box-shadow:
     0 3px 5px #0003,
     inset 0 1px 1px #fff8;
-  transition: transform 0.2s;
+  transition: transform 180ms ease;
 }
 #mock i:hover {
   transform: translateY(-5px) scale(var(--zoom));
@@ -261,7 +261,7 @@ input[type="checkbox"] {
   border-radius: 14px;
   background: #494f50;
   padding: 3px;
-  transition: 0.16s;
+  transition: background-color 160ms ease;
 }
 input[type="checkbox"]:after {
   content: "";
@@ -271,12 +271,13 @@ input[type="checkbox"]:after {
   box-shadow: 0 1px 2px #0004;
   width: 17px;
   height: 17px;
-  transition: transform 0.19s;
+  transition: transform 160ms ease;
 }
 input:checked {
-  background: #3784e3;
+  background: #d7dcda;
 }
 input:checked:after {
+  background: #252a29;
   transform: translateX(16px);
 }
 input[type="range"] {
@@ -356,7 +357,7 @@ nav .news:after {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #82baff;
+  background: #e2e5e4;
   margin-left: auto;
 }
 .toolbar,
@@ -416,7 +417,7 @@ nav .news:after {
 #tiles img {
   width: clamp(42px, 7.7vh, 76px);
   filter: drop-shadow(0 3px 4px #0004);
-  transition: transform 0.18s;
+  transition: transform 180ms ease;
 }
 #tiles div:hover img {
   transform: translateY(-2px) scale(1.06);
@@ -449,19 +450,19 @@ nav .news:after {
   margin-bottom: 15px;
 }
 #updateAction {
-  background: #9bdec8;
-  color: #101d32;
+  background: #e2e5e4;
+  color: #181b1b;
   padding: 10px 14px;
   font-size: 13px;
   font-weight: 600;
 }
 #updateAction:hover {
-  background: #c7ddff;
+  background: #ffffff;
 }
 #download {
   display: block;
   width: 100%;
-  accent-color: #9ac5ff;
+  accent-color: var(--accent);
   height: 7px;
   margin-top: 14px;
 }
@@ -628,7 +629,8 @@ nav button {
   min-height: 37px;
   margin: 1px 0;
   color: #bec5c4;
-  border-radius: 8px;
+  border-radius: 0;
+  border-bottom: 1px solid #ffffff0d;
 }
 nav button i {
   display: grid;
@@ -641,8 +643,8 @@ nav button.active svg {
   color: inherit;
 }
 nav button.active {
-  background: #ffffff0e;
-  color: #f9fffd;
+  background: #ffffff10;
+  color: #f5f6f6;
   font-weight: 600;
 }
 nav button.active svg {
@@ -672,7 +674,7 @@ main {
 }
 main > * {
   max-width: 860px;
-  margin-inline: auto;
+  margin-inline: 0;
 }
 .title {
   margin-bottom: 3px;
@@ -693,7 +695,7 @@ h3 {
   font-size: 13px;
   letter-spacing: 0.1px;
   font-weight: 550;
-  color: #9bdec8;
+  color: #d4d9d8;
   border-top: 1px solid #fff1;
   padding-top: 18px;
   margin: 4px 0 1px;
@@ -723,10 +725,10 @@ h3:first-child {
   line-height: 1.4;
 }
 input:checked {
-  background: #328366;
+  background: #d7dcda;
 }
 input[type="range"] {
-  accent-color: #9bdec8;
+  accent-color: var(--accent);
 }
 .control select {
   background: #fff1;
@@ -906,8 +908,8 @@ option {
   border: 2px solid transparent;
 }
 #studio .modeSelect button[aria-pressed="true"] {
-  border-color: #9bdec8;
-  background: #a1f4cf14;
+  border-color: #d8dddb;
+  background: #ffffff14;
 }
 .modeSelect button > div {
   height: 100px;
@@ -970,8 +972,7 @@ option {
   color: #ffbcbc;
 }
 nav button.active {
-  outline: 1px solid #fff1;
-  outline-offset: -1px;
+  box-shadow: inset 2px 0 #e2e5e4;
 }
 #content .box h3 + .field {
   padding-top: 8px;
@@ -983,7 +984,7 @@ input[type="range"] {
   appearance: none;
   background: linear-gradient(
     to right,
-    #9bdec8 var(--level, 0%),
+    var(--accent) var(--level, 0%),
     #ffffff27 var(--level, 0%)
   );
   border-radius: 6px;
@@ -1019,7 +1020,10 @@ input[type="range"]::-webkit-slider-thumb {
 }
 .box,
 .provider {
-  background: #202425;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #ffffff20;
+  border-radius: 0;
   box-shadow: none;
 }
 #studio .provider button,
@@ -1036,10 +1040,11 @@ input[type="range"]::-webkit-slider-thumb {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  border-radius: 14px;
-  border: 1px solid #ffffff12;
-  background: #202425;
-  padding: 18px 20px;
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid #ffffff20;
+  background: transparent;
+  padding: 18px 0;
 }
 .kitInfo {
   margin-right: auto;
@@ -1059,7 +1064,7 @@ input[type="range"]::-webkit-slider-thumb {
   gap: 8px;
 }
 #studio .kitActions button:first-child {
-  background: #d5f3e8;
+  background: #e2e5e4;
   color: #121814;
   font-weight: 640;
 }
@@ -1195,6 +1200,115 @@ input[type="range"]::-webkit-slider-thumb {
   }
   .control select {
     max-width: 162px;
+  }
+}
+/* Keep keyboard focus distinct from selected and hover states. */
+:where(button, input, select, summary):focus-visible {
+  outline: 2px solid #f4f6f5;
+  outline-offset: 3px;
+}
+.search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.search input:focus-visible {
+  outline: none;
+}
+nav button.active:focus-visible,
+#studio .swatches button[aria-pressed="true"]:focus-visible {
+  outline: 2px solid #f4f6f5;
+  outline-offset: 3px;
+}
+main, .field > div:first-child, .control {
+  min-width: 0;
+}
+.field small {
+  max-width: 62ch;
+}
+button:disabled {
+  cursor: default;
+}
+dialog {
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+}
+@media (max-width: 700px) {
+  body {
+    grid-template-columns: 176px minmax(0, 1fr);
+  }
+  main {
+    padding-inline: 20px;
+  }
+  .field {
+    flex-wrap: wrap;
+  }
+  .control {
+    margin-left: auto;
+    max-width: 100%;
+  }
+  .control select {
+    max-width: 100%;
+  }
+  .toolbar, .widgetRow, .record {
+    flex-wrap: wrap;
+  }
+  .toolbar h2 {
+    flex-basis: 100%;
+  }
+  #tiles {
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  body {
+    grid-template-columns: 1fr;
+  }
+  aside, main {
+    height: auto;
+  }
+  aside {
+    max-height: 42vh;
+    border-right: 0;
+    border-bottom: 1px solid #ffffff18;
+  }
+  main {
+    overflow: visible;
+    padding: 22px 16px;
+  }
+  .sampleAI, .sampleWidgets {
+    flex-wrap: wrap;
+  }
+  .kitActions {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #mock i:hover, #studio button:active, #studio .swatches button:hover {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  input[type="checkbox"] {
+    appearance: auto;
+    width: auto;
+    height: auto;
+  }
+  input[type="checkbox"]::after {
+    display: none;
+  }
+  input[type="range"] {
+    appearance: auto;
+  }
+  nav button.active, #styles .active,
+  #studio .modeSelect button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  nav button.active:focus-visible, #styles .active:focus-visible,
+  #studio .modeSelect button[aria-pressed="true"]:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
   }
 }
 @media (prefers-contrast: more) {

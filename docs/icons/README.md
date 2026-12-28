@@ -1,6 +1,6 @@
 # Ícones do Glasswave
 
-225 aplicativos em dois temas. Selecione uma imagem para ampliar. Os desenhos vetoriais estão nas pastas [Dark](../../src/icons/dark) e [White](../../src/icons/white).
+O catálogo da versão 1.6.0 contém 238 aplicativos em dois temas. As imagens abaixo são capturas da versão 1.2.0 e não representam a cobertura atual. Consulte os 238 desenhos vetoriais atualizados nas pastas [Dark](../../src/icons/dark) e [White](../../src/icons/white). As capturas serão renovadas em uma próxima atualização.
 
 ## 1 · Essenciais
 

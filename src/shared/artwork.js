@@ -89,7 +89,7 @@ function createCarousel() {
   let haveCover = false,
     nextDir = 1,
     expires = 0;
-  const spring = new Spring(1, 0.53);
+  const spring = new Spring(1, Spring.response.artwork);
   const paint = (canvas, img) => {
     const ctx = canvas.getContext("2d");
     ctx.clearRect(0, 0, canvas.width, canvas.height);

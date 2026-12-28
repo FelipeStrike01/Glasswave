@@ -1,0 +1,6 @@
+/* Six shortcuts share one compact desktop surface. */
+main.apps { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.desktop-app { width: 100%; padding: 6px 2px; border-radius: 12px; }
+.desktop-app:hover { background: #ffffff1a; }
+.desktop-app:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+body.locked .desktop-app { cursor: pointer; }

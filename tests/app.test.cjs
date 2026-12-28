@@ -97,6 +97,19 @@ test("Mola mantém a velocidade na reversão e estabiliza", () => {
   assert.equal(s.value, 0);
   assert(!s.moving);
 });
+test("Parâmetros compartilhados de movimento são finitos e estáveis", () => {
+  assert(Object.isFrozen(Spring.response));
+  for (const response of Object.values(Spring.response)) {
+    assert(Number.isFinite(response) && response > 0 && response < 2);
+    for (const hz of [60, 120, 144]) {
+      const spring = new Spring(0, response);
+      spring.target = 1;
+      for (let i = 0; i < hz * 3; i++) spring.step(1 / hz);
+      assert.equal(spring.value, 1);
+      assert(!spring.moving);
+    }
+  }
+});
 test("O trajeto entre os painéis mantém a expansão", () => {
   const card = { x: 22, y: 10, width: 376, height: 548 };
   assert(hover({ x: 405, y: 250 }, card, false, true, true).inside);

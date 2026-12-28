@@ -10,12 +10,12 @@ const opaque = matchMedia(
   "(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)",
 );
 const motion = {
-  panel: new Spring(0, 0.43),
-  details: new Spring(0, 0.34),
-  full: new Spring(0, 0.33),
-  line: new Spring(1, 0.3),
-  lightX: new Spring(-0.45, 0.26),
-  lightY: new Spring(-0.55, 0.26),
+  panel: new Spring(0, Spring.response.islandPanel),
+  details: new Spring(0, Spring.response.islandDetails),
+  full: new Spring(0, Spring.response.islandFull),
+  line: new Spring(1, Spring.response.islandLine),
+  lightX: new Spring(-0.45, Spring.response.islandLight),
+  lightY: new Spring(-0.55, Spring.response.islandLight),
 };
 let minimized = true,
   open = false,
@@ -23,6 +23,14 @@ let minimized = true,
   last = 0,
   lens,
   lastRect = "";
+let cardScale = 1;
+function resizeCard() {
+  cardScale = Math.min(1, innerWidth / 420, innerHeight / 592);
+  $("card").style.transformOrigin = "0 0";
+  $("card").style.transform = `scale(${cardScale})`;
+  lastRect = "";
+  draw();
+}
 let current = { connected: false },
   pending = null,
   timer,
@@ -82,7 +90,14 @@ function draw() {
   const b = { x, y, width, height, radius, opaque: opaque.matches };
   const key = [x, y, width, height, radius, b.opaque].join();
   if (key !== lastRect) {
-    window.glass.bounds(b);
+    window.glass.bounds({
+      ...b,
+      x: x * cardScale,
+      y: y * cardScale,
+      width: width * cardScale,
+      height: height * cardScale,
+      radius: radius * cardScale,
+    });
     lastRect = key;
   }
   const dissolve = smooth(0, 0.085, 1 - l);
@@ -175,8 +190,8 @@ reduce.onchange = target;
 opaque.onchange = draw;
 document.addEventListener("pointermove", (e) => {
   if (!open || prefs.motion || reduce.matches) return;
-  motion.lightX.target = clamp((e.clientX - 210) / 188, -1, 1);
-  motion.lightY.target = clamp((e.clientY - 284) / 274, -1, 1);
+  motion.lightX.target = clamp((e.clientX / cardScale - 210) / 188, -1, 1);
+  motion.lightY.target = clamp((e.clientY / cardScale - 284) / 274, -1, 1);
   animate();
 });
 function format(n) {
@@ -303,7 +318,8 @@ window.glass.onState(state);
 setInterval(() => {
   if (open && !scrub && (pending ?? current.playing)) progress();
 }, 100);
-draw();
+window.addEventListener("resize", resizeCard);
+resizeCard();
 state(current);
 
 window.glass.options((v) => {

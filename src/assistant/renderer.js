@@ -4,7 +4,7 @@ const $ = (id) => document.getElementById(id),
 const main = document.querySelector("main"),
   form = document.querySelector("form"),
   input = document.querySelector("input");
-const spring = new Spring(0, 0.3);
+const spring = new Spring(0, Spring.response.assistant);
 let raf,
   last = 0,
   reduced = false,

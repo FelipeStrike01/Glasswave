@@ -26,9 +26,13 @@ module.exports = function hover(
   const corridor =
     !minimized && floating && Math.abs(x - 210) < 126 && y >= 0 && y < 54;
   return {
-    inside: edge || corridor || inCard || openArea || reach,
+    // The renderer reports animated bounds asynchronously. Once collapsed,
+    // those bounds can still describe the old card and must not hold it open.
+    inside: floating && minimized && !expanded
+      ? edge
+      : edge || corridor || inCard || openArea || reach,
     intercept:
-      (inCard && !(floating && minimized && card.height <= 5)) ||
+      (inCard && !(floating && minimized && !expanded)) ||
       (handle && !floating) ||
       (reach && x >= 409 && x < 738 && y >= 10 && y < 558),
   };

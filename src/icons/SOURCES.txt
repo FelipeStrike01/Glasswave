@@ -1,5 +1,5 @@
 Glasswave · Simple Icons 11.15.0 · https://github.com/simple-icons/simple-icons/tree/11.15.0
-Brand names and marks belong to their owners. See DISCLAIMER.md and the individual sources below.
+Brand names and marks belong to their owners. See SIMPLE-ICONS-DISCLAIMER.md and the individual sources below.
 
 Google Chrome · https://www.google.com/chrome · https://partnermarketinghub.withgoogle.com/brands/chrome
 Microsoft Edge · https://support.microsoft.com/en-us/help/17171/microsoft-edge-get-to-know · https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks
@@ -186,3 +186,16 @@ Gitea · https://github.com/go-gitea/gitea/blob/e0c753e770a64cda5e3900aa1da3d7e1
 Ubuntu · https://design.ubuntu.com/resources · https://design.ubuntu.com/brand
 Itch.io · https://itch.io/press-kit · https://itch.io/press-kit
 RetroArch · https://github.com/libretro/RetroArch/blob/b01aabf7d1f025999ad0f7812e6e6816d011e631/media/retroarch.svg
+Arc · https://arc.net
+Opera GX · https://brand.opera.com/1472-2/opera-logos/ · https://brand.opera.com
+BitComet · https://en.wikipedia.org/wiki/File:BitComet_logo.svg
+Synology · https://www.synology.com/en-global/company/branding · https://www.synology.com/en-global/company/branding
+Raspberry Pi · https://www.raspberrypi.org/trademark-rules · https://www.raspberrypi.org/trademark-rules
+Arch Linux · https://www.archlinux.org/art · https://wiki.archlinux.org/index.php/DeveloperWiki:TrademarkPolicy#Logo_Usage_Guidelines
+Archicad · https://graphisoft.com/contact-us/press-relations#/documents/archicad-logo-98604
+AutoCAD · https://www.autodesk.com/blogs/autocad
+PostgreSQL · https://wiki.postgresql.org/wiki/Logo · https://www.postgresql.org/about/policies/trademarks/
+SQLite · https://github.com/sqlite/sqlite/blob/43e862723ec680542ca6f608f9963c0993dd7324/art/sqlite370.eps
+MariaDB · https://mariadb.com/about-us/logos/ · https://mariadb.com/about-us/logos/
+Redis · https://www.redislabs.com/brand-guidelines/ · https://www.redislabs.com/brand-guidelines/
+GitHub Copilot · https://primer.style/foundations/icons/copilot-24 · https://spdx.org/licenses/MIT

@@ -30,7 +30,7 @@
           aria-label="Buscar ajustes"
         />
       </div>
-      <nav></nav>
+      <nav aria-label="Seções de ajustes"></nav>
       <footer>
         <details>
           <summary>Gerenciar perfil</summary>
@@ -93,9 +93,9 @@
       </section>
       <div id="hint"></div>
     </main>
-    <dialog>
-      <h2>Restaurar os ajustes?</h2>
-      <p>As alterações atuais serão substituídas pelas opções iniciais.</p>
+    <dialog aria-labelledby="resetTitle" aria-describedby="resetDescription">
+      <h2 id="resetTitle">Restaurar os ajustes?</h2>
+      <p id="resetDescription">As alterações atuais serão substituídas pelas opções iniciais.</p>
       <form method="dialog">
         <button>Cancelar</button><button value="reset">Restaurar</button>
       </form>

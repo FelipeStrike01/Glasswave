@@ -3,7 +3,7 @@ let wallColors = neutral,
   wallImage = null,
   popup = false;
 let previousPalette = neutral;
-const paletteFade = new Spring(1, 0.62);
+const paletteFade = new Spring(1, Spring.response.dockPalette);
 const displayPalette = () =>
   wallColors.map(
     (value, i) =>
@@ -18,7 +18,8 @@ function tint(colors, image) {
   lens?.art(image, wallImage || image);
   animate();
 }
-const popSpring = new Spring(0, 0.285);
+const popSpring = new Spring(0, Spring.response.dockPopup);
+const joinSpring = new Spring(0, Spring.response.dockJoin);
 const $ = (id) => document.getElementById(id);
 const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(v, hi));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -28,10 +29,10 @@ const opaque = matchMedia(
 const nav = document.querySelector("nav"),
   tip = $("tip"),
   card = $("card");
-const reveal = new Spring(0, 0.295);
-const shift = new Spring(0, 0.205),
-  light = new Spring(-0.5, 0.25),
-  labelAlpha = new Spring(0, 0.17);
+const reveal = new Spring(0, Spring.response.dockReveal);
+const shift = new Spring(0, Spring.response.dockPointer),
+  light = new Spring(-0.5, Spring.response.dockLight),
+  labelAlpha = new Spring(0, Spring.response.dockLabel);
 const carousel = createCarousel();
 let lens,
   textureSource = null,
@@ -132,14 +133,19 @@ function tick(t) {
   }
   const playerStart = cursor + 8;
   $("player").style.transform = "translate3d(" + playerStart + "px,0,0)";
-  const length = attached?.width || playerStart + player + pad - left;
-  const edge = attached ? margin + Math.round((base - length) / 2) : left;
+  const join = clamp(advance(joinSpring));
+  const naturalLength = playerStart + player + pad - left;
+  const joinedLength = attached?.width ?? naturalLength;
+  const length = naturalLength + (joinedLength - naturalLength) * join;
+  const joinedEdge = attached?.x ?? margin + (base - joinedLength) / 2;
+  const edge = left + (joinedEdge - left) * join;
+  if (!join && !joinSpring.target) attached = null;
   $("shadow").style.transform = "translate3d(" + edge + "px,0,0)";
   $("shadow").style.width = length + "px";
   const b = {
     x: edge,
     density: prefs.density / 100,
-    seam: attached ? [attached.width, attached.height, 0] : null,
+    seam: attached && join > 0 ? [length, attached.height, 0] : null,
     offset,
     y: height - bottom - bar,
     width: length,
@@ -151,6 +157,8 @@ function tick(t) {
     Math.round(edge),
     Math.round(length),
     Math.round(offset),
+    b.y, b.height, b.radius,
+    !!b.seam,
     b.opaque,
   ].join();
   if (key !== oldSurface) {
@@ -191,13 +199,14 @@ function tick(t) {
 }
 let attached = null;
 window.dock.attached?.((v) => {
-  attached = v;
+  if (v) attached = v;
+  joinSpring.target = v ? 1 : 0;
   card.classList.toggle("joined", !!v);
   point(null);
   animate();
 });
 function point(x, y) {
-  if (attached) x = null;
+  if (joinSpring.target) x = null;
   if (!layout) return;
   const { step, pad, margin, base, height, bottom, bar, growth } = layout;
   if (
@@ -295,7 +304,7 @@ function render(items, metrics) {
         e.stopPropagation();
         window.dock.action(i, true);
       };
-      b = { el, art, name, icon, spring: new Spring(0, 0.205) };
+      b = { el, art, name, icon, spring: new Spring(0, Spring.response.dockPointer) };
     }
     b.el.className = !prefs.dots
       ? ""

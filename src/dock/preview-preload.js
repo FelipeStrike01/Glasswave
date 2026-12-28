@@ -2,18 +2,11 @@ const { ipcRenderer } = require("electron");
 let id;
 const send = (op) => ipcRenderer.send("preview-action", op, id);
 window.addEventListener("DOMContentLoaded", () => {
-  document.onmouseenter = () => send("enter");
-  document.onmouseleave = () => send("exit");
-  document.onpointermove = () => {
-    if (!document.body.dataset.over) {
-      send("enter");
-      document.body.dataset.over = "1";
-    }
-  };
-  document.onpointerleave = () => {
-    delete document.body.dataset.over;
-    send("exit");
-  };
+  let inside = false;
+  const enter = () => { if (!inside) { inside = true; send("enter"); } };
+  window.addEventListener("pointerenter", enter);
+  window.addEventListener("pointerleave", () => { inside = false; send("exit"); });
+  document.addEventListener("pointermove", enter, { passive: true });
   document
     .querySelectorAll("button")
     .forEach((b) => (b.onclick = () => send(b.id)));
@@ -27,5 +20,5 @@ ipcRenderer.on("preview-data", (_, data) => {
   for (const op of ["prev", "next"]) document.getElementById(op).hidden = !many;
   document.getElementById("activate").textContent = data.live
     ? ""
-    : "Mostrar janela";
+    : "Prévia indisponível · Clique para abrir";
 });

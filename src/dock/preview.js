@@ -49,8 +49,11 @@ module.exports = function previews(select, requestClose) {
     if (!ready || !target) return;
     if (!ctl.valid(target)) return hide();
     clear();
-    const display = screen.getPrimaryDisplay(),
-      b = display.bounds;
+    const display = screen.getDisplayNearestPoint({
+        x: Math.round(anchor.x),
+        y: Math.round(anchor.y),
+      }),
+      b = display.workArea;
     const width = 246,
       height = 174;
     win.setBounds({
@@ -62,7 +65,7 @@ module.exports = function previews(select, requestClose) {
           Math.min(anchor.x - width / 2, b.x + b.width - width - 6),
         ),
       ),
-      y: Math.round(anchor.y - height - 5),
+      y: Math.round(Math.max(b.y, Math.min(anchor.y - height - 5, b.y + b.height - height))),
     });
     const handle = win.getNativeWindowHandle().readBigUInt64LE(),
       out = [0],
@@ -85,6 +88,7 @@ module.exports = function previews(select, requestClose) {
         live = update(thumb, props) === 0;
       }
     }
+    if (!live) clear();
     win.webContents.send("preview-data", {
       title: target.title,
       id: target.id,
@@ -103,7 +107,17 @@ module.exports = function previews(select, requestClose) {
     clearTimeout(idle);
     if (!windows.length) return hide();
     const present = !!target;
-    if (present && group[0]?.id === windows[0].id) return;
+    if (present && group[0]?.id === windows[0].id) {
+      const selected = windows.find((w) => w.id === target.id) || windows[0];
+      const changed = group.length !== windows.length ||
+        group.some((w, i) => w.id !== windows[i]?.id) ||
+        selected.title !== target.title || anchor.x !== pos.x || anchor.y !== pos.y;
+      group = windows;
+      target = selected;
+      anchor = pos;
+      if (changed) draw();
+      return;
+    }
     timer = setTimeout(
       () => {
         group = windows;
@@ -173,7 +187,9 @@ module.exports = function previews(select, requestClose) {
       draw();
       return;
     }
+    if (op !== "close" && op !== "activate") return;
     const w = target;
+    if (!ctl.valid(w)) return hide();
     hide();
     if (op === "close") requestClose(w);
     if (op === "activate") select(w, false);

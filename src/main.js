@@ -101,10 +101,10 @@ function setOpen(value) {
   if (!value) details = false;
   emit("expanded", value);
 }
-function toLine() {
+function toLine(lockUntilExit = true) {
   pinned = false;
   emit("pinned", false);
-  locked = true;
+  locked = lockUntilExit;
   revealUntil = 0;
   dragging = false;
   outsideSince = 0;
@@ -113,11 +113,13 @@ function toLine() {
 }
 function place() {
   const area = screen.getPrimaryDisplay().workArea;
+  const scale = Math.min(1, area.width / 420, area.height / 592);
+  const x = Math.max(area.x, Math.round(area.x + (area.width - 420 * scale) / 2));
   const bounds = {
-    x: Math.round(area.x + (area.width - 420) / 2),
+    x,
     y: area.y,
-    width: Math.min(770, Math.floor(area.width / 2) + 210),
-    height: 592,
+    width: Math.min(Math.round(770 * scale), area.x + area.width - x),
+    height: Math.min(area.height, Math.round(592 * scale)),
   };
   pill.setBounds(bounds);
   blur?.position(bounds);
@@ -134,18 +136,27 @@ function observe() {
       if (front && front.processId !== process.pid) {
         inApp = !front.desktop;
         if (!pinned && lastExternal !== null && front.id !== lastExternal)
-          toLine();
+          toLine(false);
         external = front;
         lastExternal = front.id;
       }
     }
     const pos = screen.getCursorScreenPoint(),
       bounds = pill.getBounds();
-    const point = { x: pos.x - bounds.x, y: pos.y - bounds.y };
+    const scale = Math.min(1, bounds.width / 420, bounds.height / 592);
+    const point = { x: (pos.x - bounds.x) / scale, y: (pos.y - bounds.y) / scale };
+    const logicalCard = {
+      ...card,
+      x: card.x / scale,
+      y: card.y / scale,
+      width: card.width / scale,
+      height: card.height / scale,
+      radius: card.radius / scale,
+    };
     const floating = settings.config.islandMode === "pill";
     const { inside, intercept } = overCard(
       point,
-      card,
+      logicalCard,
       minimized,
       expanded,
       details && bounds.width >= 745,
@@ -237,6 +248,8 @@ function start() {
     dir: app.getPath("userData"),
     settings: () => settings.editDesktop(),
     resizeMond: (direction) => settings.resizeMond(direction),
+    library: () => dock?.library() || [],
+    launch: (id) => dock?.widget(id),
     command: (cmd) => {
       if (cmd === "widget-lock") settings.lockDesktop();
       else command(cmd);
@@ -364,7 +377,9 @@ function start() {
       settings.payload,
       (rows) => emit("widgets", rows),
       () => settings.window,
+      () => desktop?.refreshApps(),
     );
+  desktop?.refreshApps();
   pill.webContents.on("did-finish-load", () => dock?.refreshWidgets());
   connect();
 }

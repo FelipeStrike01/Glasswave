@@ -137,7 +137,7 @@ fs.writeFileSync(
 );
 fs.writeFileSync(
   path.join(dir, "SOURCES.txt"),
-  "Glasswave · Simple Icons 11.15.0 · https://github.com/simple-icons/simple-icons/tree/11.15.0\nBrand names and marks belong to their owners. See DISCLAIMER.md and the individual sources below.\n\n" +
+  "Glasswave · Simple Icons 11.15.0 · https://github.com/simple-icons/simple-icons/tree/11.15.0\nBrand names and marks belong to their owners. See SIMPLE-ICONS-DISCLAIMER.md and the individual sources below.\n\n" +
     sources.join("\n") +
     "\n",
 );
